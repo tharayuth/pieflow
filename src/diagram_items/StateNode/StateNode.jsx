@@ -1,0 +1,58 @@
+import { useCallback } from "react";
+import { Handle, Position } from "reactflow";
+import { useDispatch, useSelector } from "react-redux";
+
+import {} from "../../reducers/createDiagramSlice";
+
+const handleStyle = { left: 10 };
+
+function StateNode({ data, isConnectable }) {
+  const onChange = useCallback((evt) => {
+    // console.log(evt.target.value);
+  }, []);
+
+  const dispatch = useDispatch();
+  // const selectingTab = useSelector(getSelectingTab);
+  // const needSave = useSelector(getNeedSave);
+
+  return (
+    <div
+      className="state-node"
+      style={{
+        display: "flex",
+        // backgroundColor: "yellow",
+        justifyContent: "center",
+        alignItems: "center",
+        paddingLeft: 10,
+        paddingRight: 10,
+      }}
+    >
+      <Handle
+        type="target"
+        position={Position.Left}
+        isConnectable={isConnectable}
+      />
+      {/* <div>
+        <label htmlFor="text">Text:</label>
+        <input id="text" name="text" onChange={onChange} className="nodrag" />
+      </div> */}
+      <div
+        onClick={() => {
+          console.log("HI");
+
+          // dispatch(setTest());
+        }}
+      >
+        {data?.title}
+      </div>
+      <Handle
+        type="source"
+        position={Position.Right}
+        id="b"
+        isConnectable={isConnectable}
+      />
+    </div>
+  );
+}
+
+export default StateNode;

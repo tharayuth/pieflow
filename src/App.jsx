@@ -6,9 +6,24 @@ import Flow from "./FlowEg/Flow";
 
 function App() {
   return (
-    <>
-      <Flow />
-    </>
+    <div
+      style={{
+        display: "flex",
+        height: "100%",
+        width: "100%",
+        flexDirection: "column",
+      }}
+    >
+      <div style={{ display: "flex", height: 20, backgroundColor: "grey" }}>
+        TOP
+      </div>
+      <div style={{ display: "flex", height: "100%", width: "100%" }}>
+        <div style={{ display: "flex", height: "100%", width: "100%" }}>
+          <Flow />
+        </div>
+        <div style={{ backgroundColor: "grey" }}>Right</div>
+      </div>
+    </div>
   );
 }
 
