@@ -17,7 +17,7 @@ const stateNode = {
       text: "ฉบับร่าง",
       style: {
         position: "absolute",
-        bottom: -15,
+        bottom: -30,
         border: "1px dashed gray",
         backgroundColor: "white",
         fontSize: "0.8em",
@@ -58,7 +58,7 @@ const initialState = {
             text: "รออนุมัติ",
             style: {
               position: "absolute",
-              bottom: -15,
+              bottom: -30,
               border: "1px solid #D58503",
               backgroundColor: "orange",
               fontSize: "0.8em",

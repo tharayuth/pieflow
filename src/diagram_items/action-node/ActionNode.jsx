@@ -4,10 +4,12 @@ import { useDispatch, useSelector } from "react-redux";
 
 import {} from "../../reducers/createDiagramSlice";
 import "./action-node.css";
+import SourceHandle from "../node-handle/SourceHandle";
 
 const handleStyle = { left: 10 };
 
-function ActionNode({ data, isConnectable }) {
+function ActionNode(props) {
+  const { data, isConnectable } = props;
   const onChange = useCallback((evt) => {
     // console.log(evt.target.value);
   }, []);
@@ -26,6 +28,7 @@ function ActionNode({ data, isConnectable }) {
         alignItems: "center",
         paddingLeft: 10,
         paddingRight: 10,
+        borderColor: props?.selected ? "blue" : null,
       }}
     >
       <Handle
@@ -54,7 +57,7 @@ function ActionNode({ data, isConnectable }) {
       >
         {data?.title}
       </div>
-      <Handle
+      <SourceHandle
         type="source"
         position={Position.Right}
         id="b"
@@ -67,6 +70,10 @@ function ActionNode({ data, isConnectable }) {
           backgroundColor: "grey",
           borderColor: "grey",
         }}
+        nodeId={props.id}
+        nodeType={props.type}
+        xPos={props.xPos}
+        yPos={props.yPos}
       />
     </div>
   );

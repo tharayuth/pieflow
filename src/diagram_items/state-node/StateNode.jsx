@@ -1,13 +1,28 @@
-import { useCallback } from "react";
-import { Handle, Position } from "reactflow";
+import { useCallback, useEffect } from "react";
+import { Handle, Position, useReactFlow } from "reactflow";
 import { useDispatch, useSelector } from "react-redux";
 
 import {} from "../../reducers/createDiagramSlice";
 import "./state-node.css";
+import SourceHandle from "../node-handle/SourceHandle";
 
 const handleStyle = { left: 10 };
 
-function StateNode({ data, isConnectable }) {
+const testActionNode = {
+  id: "node-99",
+  type: "ActionNode",
+  // position: { x: 400, y: 100 },
+  data: {
+    value: 123,
+    title: "บันทึก",
+  },
+};
+
+function StateNode(props) {
+  const { data, isConnectable } = props;
+
+  const reactFlowInstance = useReactFlow();
+
   const onChange = useCallback((evt) => {
     // console.log(evt.target.value);
   }, []);
@@ -15,6 +30,10 @@ function StateNode({ data, isConnectable }) {
   const dispatch = useDispatch();
   // const selectingTab = useSelector(getSelectingTab);
   // const needSave = useSelector(getNeedSave);
+
+  useEffect(() => {
+    console.log("props?.selected", props?.selected);
+  }, [props]);
 
   return (
     <div
@@ -26,6 +45,7 @@ function StateNode({ data, isConnectable }) {
         alignItems: "center",
         paddingLeft: 10,
         paddingRight: 10,
+        borderColor: props?.selected ? "blue" : null,
       }}
     >
       <Handle
@@ -45,8 +65,7 @@ function StateNode({ data, isConnectable }) {
       </div> */}
       <div
         onClick={() => {
-          console.log("HI");
-
+          // console.log(props);
           // dispatch(setTest());
         }}
       >
@@ -57,7 +76,7 @@ function StateNode({ data, isConnectable }) {
           style={
             data?.status?.style || {
               position: "absolute",
-              bottom: -15,
+              bottom: -30,
               border: "1px solid green",
               backgroundColor: "white",
               fontSize: "0.8em",
@@ -70,12 +89,29 @@ function StateNode({ data, isConnectable }) {
           {data?.status?.text}
         </div>
       )}
-      <Handle
+      <SourceHandle
         type="source"
         position={Position.Right}
         id="b"
         isConnectable={isConnectable}
         style={{ height: 30, borderRadius: 0, backgroundColor: "grey" }}
+        nodeId={props.id}
+        nodeType={props.type}
+        xPos={props.xPos}
+        yPos={props.yPos}
+      />
+
+      <Handle
+        type="source"
+        position={Position.Bottom}
+        isConnectable={isConnectable}
+        id="c"
+        // style={{
+        //   width: 30,
+        //   borderRadius: 0,
+        //   backgroundColor: "grey",
+        //   borderColor: "white",
+        // }}
       />
     </div>
   );

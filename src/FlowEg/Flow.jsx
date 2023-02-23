@@ -90,8 +90,10 @@ function Flow() {
   const flow1 = useRef(null);
 
   useMemo(() => {
-    if (flow1.current?.getEdges())
-      console.log("getEdges", flow1.current.getEdges());
+    if (flow1.current?.getEdges()) {
+      console.log("getEdges1", flow1.current.getEdges());
+      console.log("getEdges2", edges);
+    }
   }, [edges]);
 
   // const onEdgesChange = useCallback(
@@ -145,6 +147,20 @@ function Flow() {
                 // onChange={(event) => setHidden(event.target.checked)}
                 className="react-flow__ishidden"
               />
+              <button
+                onClick={() => {
+                  console.log("getEdges1", flow1.current.getEdges());
+                }}
+              >
+                getEdges
+              </button>
+              <button
+                onClick={() => {
+                  console.log("getNodes", flow1.current.getNodes());
+                }}
+              >
+                getNodes
+              </button>
             </label>
           </div>
         </div>
