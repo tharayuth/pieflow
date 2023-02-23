@@ -1,0 +1,13 @@
+.action-node {
+    height: 10px;
+    border: 2px solid grey;
+    padding: 5px;
+    border-radius: 0px;
+    background: white;
+  }
+  
+.action-node label {
+  display: block;
+  color: #777;
+  font-size: 12px;
+}

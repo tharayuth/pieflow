@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { useState, useCallback } from "react";
+import { useEffect, useMemo } from "react";
+import { useState, useCallback, useRef } from "react";
 
 import { useDispatch, useSelector } from "react-redux";
 import ReactFlow, {
@@ -9,20 +9,22 @@ import ReactFlow, {
   applyNodeChanges,
   addEdge,
   MarkerType,
+  useEdgesState,
 } from "reactflow";
 import "reactflow/dist/style.css";
 
 import {
   setNodes,
   getNodes,
-  setEdges,
+  // setEdges,
   getEdges,
+  setFlowInstance,
 } from "../reducers/createDiagramSlice";
 
-import "../diagram_items/StateNode/state-node.css";
-import StateNode from "../diagram_items/StateNode/StateNode";
+import StateNode from "../diagram_items/state-node/StateNode";
+import ActionNode from "../diagram_items/action-node/ActionNode";
 
-const nodeTypes = { stateNode: StateNode };
+const nodeTypes = { StateNode, ActionNode };
 
 const initialEdges = [
   //   { id: "1-2", source: "1", target: "2", label: "to the", type: "step" },
@@ -58,63 +60,94 @@ const defaultEdgeOptions = {
     type: MarkerType.ArrowClosed,
     width: 20,
     height: 20,
-    color: "#FF0072",
+    // color: "#FF0072",
   },
   style: {
     strokeWidth: 1,
-    stroke: "#FF0072",
+    // stroke: "#FF0072",
   },
 };
+
+const snapGrid = [10, 10];
 
 function Flow() {
   const dispatch = useDispatch();
   const nodes = useSelector(getNodes);
-  const edges = useSelector(getEdges);
+  // const edges = useSelector(getEdges);
+  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+
   // const isCollapse = useSelector(getProductIsCollapse({ tabIdx, idx }));
 
   const onNodesChange = useCallback((changes) => {
     dispatch(setNodes({ changes }));
   }, []);
-  const onEdgesChange = useCallback(
-    (changes) => dispatch(setEdges({ changes })),
+
+  const onEdgesChangeLocal = useCallback((changes) => {
+    console.log("changes", changes);
+    onEdgesChange(changes);
+  }, []);
+
+  const flow1 = useRef(null);
+
+  useMemo(() => {
+    if (flow1.current?.getEdges())
+      console.log("getEdges", flow1.current.getEdges());
+  }, [edges]);
+
+  // const onEdgesChange = useCallback(
+  //   (changes) => dispatch(setEdges({ changes })),
+  //   []
+  // );
+
+  // const onConnect = useCallback((params) => dispatch(setEdges({ params })), []);
+
+  const onConnect = useCallback(
+    (params) =>
+      setEdges((eds) => {
+        const t = addEdge({ ...params, animated: false }, eds);
+        console.log(t);
+        return t;
+      }),
     []
   );
 
-  const onConnect = useCallback((params) => dispatch(setEdges({ params })), []);
-
-  // useEffect(() => {
-  //   const upNode = [
-  //     {
-  //       id: "node-1",
-  //       type: "stateNode",
-  //       position: { x: 200, y: 100 },
-  //       data: { value: 123, title: "Node 1" },
-  //     },
-  //     {
-  //       id: "node-2",
-  //       type: "stateNode",
-  //       position: { x: 300, y: 300 },
-  //       data: { value: 123, title: "Node 2" },
-  //     },
-  //   ];
-  //   setNodes(upNode);
-  // }, []);
-
+  const onInit = (reactFlowInstance) => {
+    flow1.current = reactFlowInstance;
+    // dispatch(setFlowInstance({ reactFlowInstance: reactFlowInstance }));
+    // console.log("reactFlowInstance", reactFlowInstance.getEdges());
+  };
   return (
     <div style={{ height: "100%", width: "100%" }}>
       <ReactFlow
         // fitView
         nodes={nodes}
         edges={edges}
-        onEdgesChange={onEdgesChange}
+        onEdgesChange={onEdgesChangeLocal}
         onNodesChange={onNodesChange}
         onConnect={onConnect}
         nodeTypes={nodeTypes}
         proOptions={{ hideAttribution: true }}
         defaultEdgeOptions={defaultEdgeOptions}
+        snapToGrid={true}
+        snapGrid={snapGrid}
+        onInit={onInit}
       >
         <Background />
         <Controls />
+        <div style={{ position: "absolute", left: 10, top: 10, zIndex: 4 }}>
+          <div>
+            <label htmlFor="ishidden">
+              isHidden
+              <input
+                id="ishidden"
+                type="checkbox"
+                // checked={hidden}
+                // onChange={(event) => setHidden(event.target.checked)}
+                className="react-flow__ishidden"
+              />
+            </label>
+          </div>
+        </div>
       </ReactFlow>
     </div>
   );

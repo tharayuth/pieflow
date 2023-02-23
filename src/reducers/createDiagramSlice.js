@@ -8,25 +8,79 @@ import ReactFlow, {
 
 const stateNode = {
   id: "node-1",
-  type: "stateNode",
+  type: "StateNode",
   position: { x: 200, y: 100 },
-  data: { value: 123, title: "Node 1" },
+  data: {
+    value: 123,
+    title: "กรอกแบบฟอร์ม",
+    status: {
+      text: "ฉบับร่าง",
+      style: {
+        position: "absolute",
+        bottom: -15,
+        border: "1px dashed gray",
+        backgroundColor: "white",
+        fontSize: "0.8em",
+        color: "black",
+        paddingLeft: 5,
+        paddingRight: 5,
+      },
+    },
+  },
 };
 
 //========= initialState =============
 
 const initialState = {
   selectingTab: 0,
-  nodes: [
-    stateNode,
-    {
-      id: "node-2",
-      type: "stateNode",
-      position: { x: 300, y: 300 },
-      data: { value: 123, title: "Node 2" },
-    },
-  ],
-  edges: [],
+
+  flow: {
+    // flowInstance: null,
+    nodes: [
+      stateNode,
+      {
+        id: "node-2",
+        type: "ActionNode",
+        position: { x: 400, y: 100 },
+        data: {
+          value: 123,
+          title: "บันทึก",
+        },
+      },
+      {
+        id: "node-3",
+        type: "StateNode",
+        position: { x: 600, y: 100 },
+        data: {
+          value: 123,
+          title: "รอหัวหน้าส่วนอนุมัติ",
+          status: {
+            text: "รออนุมัติ",
+            style: {
+              position: "absolute",
+              bottom: -15,
+              border: "1px solid #D58503",
+              backgroundColor: "orange",
+              fontSize: "0.8em",
+              color: "white",
+              paddingLeft: 5,
+              paddingRight: 5,
+            },
+          },
+        },
+      },
+      {
+        id: "node-4",
+        type: "ActionNode",
+        position: { x: 800, y: 100 },
+        data: {
+          value: 123,
+          title: "อนุมัติ",
+        },
+      },
+    ],
+    edges: [],
+  },
 };
 
 //console.log(current(state)); //จะดูค่าใน state ต้องใช้ current(state)
@@ -38,22 +92,29 @@ export const createDiagramSlice = createSlice({
     //   const { tabIdx, idx, calTxt } = action.payload;
     //   state.compareTabs[tabIdx].products[idx].calTxt = calTxt;
     // },
+
+    // setFlowInstance: (state, action) => {
+    //   const { reactFlowInstance } = action.payload;
+    //   state.flow.flowInstance = reactFlowInstance;
+    // },
+
     setNodes: (state, action) => {
       const { changes } = action.payload;
-      state.nodes = applyNodeChanges(changes, current(state).nodes);
+      state.flow.nodes = applyNodeChanges(changes, current(state).flow.nodes);
     },
     setEdges: (state, action) => {
       const { changes, params } = action.payload;
       if (!params)
         // Add or Change edge
-        state.edges = applyNodeChanges(changes, current(state).edges);
-      else state.edges = addEdge(params, current(state).edges);
+        state.flow.edges = applyNodeChanges(changes, current(state).flow.edges);
+      else state.flow.edges = addEdge(params, current(state).flow.edges);
     },
   },
 });
 
-export const getNodes = (state) => state.createDiagram.nodes;
-export const getEdges = (state) => state.createDiagram.edges;
+export const getNodes = (state) => state.createDiagram.flow.nodes;
+export const getEdges = (state) => state.createDiagram.flow.edges;
 
-export const { setNodes, setEdges } = createDiagramSlice.actions;
+export const { setNodes, setEdges, setFlowInstance } =
+  createDiagramSlice.actions;
 export default createDiagramSlice.reducer;

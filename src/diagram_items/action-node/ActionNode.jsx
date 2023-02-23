@@ -3,10 +3,11 @@ import { Handle, Position } from "reactflow";
 import { useDispatch, useSelector } from "react-redux";
 
 import {} from "../../reducers/createDiagramSlice";
+import "./action-node.css";
 
 const handleStyle = { left: 10 };
 
-function StateNode({ data, isConnectable }) {
+function ActionNode({ data, isConnectable }) {
   const onChange = useCallback((evt) => {
     // console.log(evt.target.value);
   }, []);
@@ -17,7 +18,7 @@ function StateNode({ data, isConnectable }) {
 
   return (
     <div
-      className="state-node"
+      className="action-node"
       style={{
         display: "flex",
         // backgroundColor: "yellow",
@@ -31,6 +32,14 @@ function StateNode({ data, isConnectable }) {
         type="target"
         position={Position.Left}
         isConnectable={isConnectable}
+        style={{
+          height: 12,
+          width: 0,
+          left: -6,
+          borderRadius: 0,
+          backgroundColor: "grey",
+          borderColor: "grey",
+        }}
       />
       {/* <div>
         <label htmlFor="text">Text:</label>
@@ -50,9 +59,17 @@ function StateNode({ data, isConnectable }) {
         position={Position.Right}
         id="b"
         isConnectable={isConnectable}
+        style={{
+          height: 12,
+          width: 0,
+          right: -6,
+          borderRadius: 0,
+          backgroundColor: "grey",
+          borderColor: "grey",
+        }}
       />
     </div>
   );
 }
 
-export default StateNode;
+export default ActionNode;
