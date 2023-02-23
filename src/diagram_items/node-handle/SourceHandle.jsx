@@ -49,6 +49,19 @@ function SourceHandle(props) {
       data: {
         // value: 123,
         title: nodeType === "StateNode" ? "Action" : "State",
+        status: nodeType && {
+          text: "status",
+          style: {
+            position: "absolute",
+            bottom: -30,
+            border: "1px dashed gray",
+            backgroundColor: "white",
+            fontSize: "0.8em",
+            color: "black",
+            paddingLeft: 5,
+            paddingRight: 5,
+          },
+        },
       },
     };
 

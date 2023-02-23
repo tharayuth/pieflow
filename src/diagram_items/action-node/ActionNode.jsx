@@ -28,7 +28,7 @@ function ActionNode(props) {
         alignItems: "center",
         paddingLeft: 10,
         paddingRight: 10,
-        borderColor: props?.selected ? "blue" : null,
+        borderColor: props?.selected ? "#98DEE6" : null,
       }}
     >
       <Handle
