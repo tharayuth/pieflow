@@ -1,5 +1,5 @@
-import { useCallback, useEffect } from "react";
-import { Handle, Position, useReactFlow } from "reactflow";
+import { useCallback, useEffect, useState } from "react";
+import { Handle, Position, useReactFlow, NodeToolbar } from "reactflow";
 import { useDispatch, useSelector } from "react-redux";
 
 import {} from "../../reducers/createDiagramSlice";
@@ -23,6 +23,7 @@ function StateNode(props) {
   // const nodeId = useNodeId();
 
   const reactFlowInstance = useReactFlow();
+  const [toolbarVisible, setToolbarVisible] = useState(false);
 
   const onChange = useCallback((evt) => {
     // console.log(evt.target.value);
@@ -48,7 +49,14 @@ function StateNode(props) {
         paddingRight: 10,
         borderColor: props?.selected ? "#98DEE6" : null,
       }}
+      onMouseEnter={() => setToolbarVisible(true)}
+      onMouseLeave={() => setToolbarVisible(false)}
     >
+      <NodeToolbar isVisible={toolbarVisible} position={Position.Top}>
+        <div style={{ position: "absolute", bottom: -13, right: -80 }}>
+          <button>select</button>
+        </div>
+      </NodeToolbar>
       <Handle
         type="target"
         position={Position.Left}
