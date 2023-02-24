@@ -20,6 +20,7 @@ const testActionNode = {
 
 function StateNode(props) {
   const { data, isConnectable } = props;
+  // const nodeId = useNodeId();
 
   const reactFlowInstance = useReactFlow();
 
