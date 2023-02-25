@@ -228,7 +228,7 @@ function Flow() {
     flow1.current = reactFlowInstance;
 
     flow1.current.test = () => {
-      alert("hi");
+      alert("his");
     };
     // dispatch(setFlowInstance({ reactFlowInstance: reactFlowInstance }));
     // console.log("reactFlowInstance", reactFlowInstance.getEdges());
