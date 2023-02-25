@@ -16,7 +16,7 @@ import "reactflow/dist/style.css";
 import {
   setNodes,
   getNodes,
-  // setEdges,
+  setEdges,
   getEdges,
   setFlowInstance,
 } from "../reducers/createDiagramSlice";
@@ -28,33 +28,6 @@ import ActionNode from "../diagram_items/action-node/ActionNode";
 import RoleNode from "../diagram_items/role-node/RoleNode";
 
 const nodeTypes = { StateNode, ActionNode, RoleNode };
-
-const initialEdges = [
-  //   { id: "1-2", source: "1", target: "2", label: "to the", type: "step" },
-];
-
-const initialNodes = [
-  // {
-  //   id: "1",
-  //   position: { x: 0, y: 0 },
-  //   data: {
-  //     label:
-  //       "Hello Hello Hello Hello Hello Hello Hello Hello Hello Hello Hello ",
-  //   },
-  //   type: "input",
-  // },
-  // {
-  //   id: "2",
-  //   position: { x: 100, y: 100 },
-  //   data: { label: "World" },
-  // },
-  // {
-  //   id: "node-1",
-  //   type: "textUpdater",
-  //   position: { x: 50, y: 50 },
-  //   data: { value: 123 },
-  // },
-];
 
 const defaultEdgeOptions = {
   // style: { strokeWidth: 3, stroke: "black" },
@@ -77,8 +50,8 @@ const snapGrid = [10, 10];
 function Flow() {
   const dispatch = useDispatch();
   const nodes = useSelector(getNodes);
-  // const edges = useSelector(getEdges);
-  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+  const edges = useSelector(getEdges);
+  // const [edges, setEdges, onEdgesChange] = useEdgesState([]);
 
   const globalFunc = useContext(GlobalFuncontext);
 
@@ -90,7 +63,8 @@ function Flow() {
 
   const onEdgesChangeLocal = useCallback((changes) => {
     console.log("changes", changes);
-    onEdgesChange(changes);
+    // onEdgesChange(changes);
+    dispatch(setEdges({ changes }));
   }, []);
 
   const flow1 = useRef(null);
@@ -194,33 +168,31 @@ function Flow() {
   };
 
   const onConnect = useCallback(
-    (params) =>
-      setEdges((eds) => {
-        let paramsTmp = { ...params };
-        const targetNode = flow1.current.getNode(params?.target);
+    (params) => {
+      let paramsTmp = { ...params };
+      const targetNode = flow1.current.getNode(params?.target);
 
-        if (targetNode.type === "RoleNode") {
-          paramsTmp = {
-            ...paramsTmp,
-            type: "straight",
-            style: {
-              strokeDasharray: 5,
-              stroke: "grey",
-            },
-            markerEnd: {},
-            markerStart: {
-              type: MarkerType.ArrowClosed,
-              width: 20,
-              height: 20,
-              // color: "#FF0072",
-            },
-          };
-        }
+      if (targetNode.type === "RoleNode") {
+        paramsTmp = {
+          ...paramsTmp,
+          type: "straight",
+          style: {
+            strokeDasharray: 5,
+            stroke: "grey",
+          },
+          markerEnd: {},
+          markerStart: {
+            type: MarkerType.ArrowClosed,
+            width: 20,
+            height: 20,
+            // color: "#FF0072",
+          },
+        };
+      }
 
-        const t = addEdge({ ...paramsTmp }, eds);
-        console.log("params", paramsTmp);
-        return t;
-      }),
+      dispatch(setEdges({ params: paramsTmp }));
+    },
+
     []
   );
 
@@ -230,8 +202,6 @@ function Flow() {
     flow1.current.test = () => {
       alert("his");
     };
-    // dispatch(setFlowInstance({ reactFlowInstance: reactFlowInstance }));
-    // console.log("reactFlowInstance", reactFlowInstance.getEdges());
   };
 
   useEffect(() => {
