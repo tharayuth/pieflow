@@ -6,6 +6,29 @@ import ReactFlow, {
   addEdge,
 } from "reactflow";
 
+const roleNode = {
+  id: "role-node-1",
+  type: "RoleNode",
+  position: { x: 300, y: 400 },
+  data: {
+    value: 123,
+    title: "Role",
+    // status: {
+    //   text: "ฉบับร่าง",
+    //   style: {
+    //     position: "absolute",
+    //     bottom: -30,
+    //     border: "1px dashed gray",
+    //     backgroundColor: "white",
+    //     fontSize: "0.8em",
+    //     color: "black",
+    //     paddingLeft: 5,
+    //     paddingRight: 5,
+    //   },
+    // },
+  },
+};
+
 const stateNode = {
   id: "node-1",
   type: "StateNode",
@@ -38,6 +61,7 @@ const initialState = {
     // flowInstance: null,
     nodes: [
       stateNode,
+      roleNode,
       {
         id: "node-2",
         type: "ActionNode",

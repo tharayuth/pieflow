@@ -71,8 +71,9 @@ function SourceHandle(props) {
     reactFlowInstance.addEdges({
       id: "node-" + crypto.randomUUID(),
       source: nodeId,
-      sourceHandle: "b",
+      sourceHandle: "right",
       target: newNodeID,
+      targetHandle: "left",
       // label: "to the",
       // type: "step",
     });
@@ -84,7 +85,7 @@ function SourceHandle(props) {
     <Handle
       type="source"
       position={Position.Right}
-      id="b"
+      id="right"
       isConnectable={isConnectable}
       style={style}
       onClick={async (d) => {

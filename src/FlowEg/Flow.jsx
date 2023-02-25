@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from "react";
-import { useState, useCallback, useRef } from "react";
+import { useState, useCallback, useRef, useContext } from "react";
 
 import { useDispatch, useSelector } from "react-redux";
 import ReactFlow, {
@@ -21,10 +21,13 @@ import {
   setFlowInstance,
 } from "../reducers/createDiagramSlice";
 
+import { GlobalFuncontext } from "../utils/GlobalFuncontext";
+
 import StateNode from "../diagram_items/state-node/StateNode";
 import ActionNode from "../diagram_items/action-node/ActionNode";
+import RoleNode from "../diagram_items/role-node/RoleNode";
 
-const nodeTypes = { StateNode, ActionNode };
+const nodeTypes = { StateNode, ActionNode, RoleNode };
 
 const initialEdges = [
   //   { id: "1-2", source: "1", target: "2", label: "to the", type: "step" },
@@ -56,6 +59,7 @@ const initialNodes = [
 const defaultEdgeOptions = {
   // style: { strokeWidth: 3, stroke: "black" },
   // type: "floating",
+  // type: "straight",
   markerEnd: {
     type: MarkerType.ArrowClosed,
     width: 20,
@@ -75,6 +79,8 @@ function Flow() {
   const nodes = useSelector(getNodes);
   // const edges = useSelector(getEdges);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+
+  const globalFunc = useContext(GlobalFuncontext);
 
   // const isCollapse = useSelector(getProductIsCollapse({ tabIdx, idx }));
 
@@ -106,6 +112,8 @@ function Flow() {
 
   const markNextNodes = async (thisNode, allEdges, count) => {
     return new Promise(async (resolve, reject) => {
+      if (markedNodesID.current.has(thisNode.id)) resolve();
+
       markedNodesID.current.add(thisNode.id);
 
       console.log("markNextNodes", count);
@@ -134,16 +142,24 @@ function Flow() {
     });
   };
 
-  // const markNextNodes = async (thisNode, allEdges, count) => {
-  //   return new Promise((resolve, reject) => {
-  //     setTimeout(() => {
-  //       console.log("hello");
-  //       resolve();
-  //     }, 1000);
-  //   });
-  // };
-  const selectAll = async () => {
+  const selectAll = async (clickedNodeId) => {
     console.log("getNodes", flow1.current.getNodes());
+
+    // const clickedNode = flow1.current.getNode(clickedNodeId);
+    console.log("clickedNodeId", clickedNodeId);
+    await flow1.current.setNodes(
+      applyNodeChanges(
+        [
+          {
+            id: clickedNodeId,
+            type: "select",
+            selected: true,
+          },
+        ],
+        flow1.current.getNodes()
+      )
+    );
+
     markedNodesID.current = new Set();
 
     const selectedNode = getSelectedNode();
@@ -180,8 +196,29 @@ function Flow() {
   const onConnect = useCallback(
     (params) =>
       setEdges((eds) => {
-        const t = addEdge({ ...params, animated: false }, eds);
-        console.log(t);
+        let paramsTmp = { ...params };
+        const targetNode = flow1.current.getNode(params?.target);
+
+        if (targetNode.type === "RoleNode") {
+          paramsTmp = {
+            ...paramsTmp,
+            type: "straight",
+            style: {
+              strokeDasharray: 5,
+              stroke: "grey",
+            },
+            markerEnd: {},
+            markerStart: {
+              type: MarkerType.ArrowClosed,
+              width: 20,
+              height: 20,
+              // color: "#FF0072",
+            },
+          };
+        }
+
+        const t = addEdge({ ...paramsTmp }, eds);
+        console.log("params", paramsTmp);
         return t;
       }),
     []
@@ -189,9 +226,18 @@ function Flow() {
 
   const onInit = (reactFlowInstance) => {
     flow1.current = reactFlowInstance;
+
+    flow1.current.test = () => {
+      alert("hi");
+    };
     // dispatch(setFlowInstance({ reactFlowInstance: reactFlowInstance }));
     // console.log("reactFlowInstance", reactFlowInstance.getEdges());
   };
+
+  useEffect(() => {
+    globalFunc.current = { ...globalFunc.current, selectAll };
+  }, []);
+
   return (
     <div style={{ height: "100%", width: "100%" }}>
       <ReactFlow
@@ -202,7 +248,7 @@ function Flow() {
         onNodesChange={onNodesChange}
         onConnect={onConnect}
         nodeTypes={nodeTypes}
-        proOptions={{ hideAttribution: true }}
+        // proOptions={{ hideAttribution: true }}
         defaultEdgeOptions={defaultEdgeOptions}
         snapToGrid={true}
         snapGrid={snapGrid}

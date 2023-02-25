@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useContext } from "react";
 import { Handle, Position, useReactFlow, NodeToolbar } from "reactflow";
 import { useDispatch, useSelector } from "react-redux";
 
 import {} from "../../reducers/createDiagramSlice";
 import "./state-node.css";
 import SourceHandle from "../node-handle/SourceHandle";
+import { GlobalFuncontext } from "../../utils/GlobalFuncontext";
 
 const handleStyle = { left: 10 };
 
@@ -24,6 +25,8 @@ function StateNode(props) {
 
   const reactFlowInstance = useReactFlow();
   const [toolbarVisible, setToolbarVisible] = useState(false);
+
+  const globalFunc = useContext(GlobalFuncontext);
 
   const onChange = useCallback((evt) => {
     // console.log(evt.target.value);
@@ -53,12 +56,15 @@ function StateNode(props) {
       onMouseLeave={() => setToolbarVisible(false)}
     >
       <NodeToolbar isVisible={toolbarVisible} position={Position.Top}>
-        <div style={{ position: "absolute", bottom: -13, right: -80 }}>
-          <button>select</button>
+        <div style={{ position: "absolute", bottom: -13 }}>
+          <button onClick={() => globalFunc.current.selectAll(props.id)}>
+            select
+          </button>
         </div>
       </NodeToolbar>
       <Handle
         type="target"
+        id="left"
         position={Position.Left}
         isConnectable={isConnectable}
         style={{
@@ -101,7 +107,7 @@ function StateNode(props) {
       <SourceHandle
         type="source"
         position={Position.Right}
-        id="b"
+        // id="right"
         isConnectable={isConnectable}
         style={{ height: 30, borderRadius: 0, backgroundColor: "grey" }}
         nodeId={props.id}
@@ -112,15 +118,15 @@ function StateNode(props) {
 
       <Handle
         type="source"
+        position={Position.Top}
+        isConnectable={isConnectable}
+        id="top"
+      />
+      <Handle
+        type="source"
         position={Position.Bottom}
         isConnectable={isConnectable}
-        id="c"
-        // style={{
-        //   width: 30,
-        //   borderRadius: 0,
-        //   backgroundColor: "grey",
-        //   borderColor: "white",
-        // }}
+        id="bottom"
       />
     </div>
   );
