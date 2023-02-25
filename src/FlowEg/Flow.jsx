@@ -90,25 +90,14 @@ function Flow() {
 
       markedNodesID.current.add(thisNode.id);
 
-      console.log("markNextNodes", count);
-      console.log("markedNodesID", markedNodesID.current);
-
       const targetNodesSelect = [];
       const edges = await Promise.all(
         allEdges.map(async (edge) => {
           if (edge.source === thisNode.id) {
-            // targetNodesSelect.push({
-            //   id: edge.target,
-            //   type: "select",
-            //   selected: true,
-            // });
-
             const nextNode = await flow1.current.getNode(edge.target);
             console.log("nextNode", nextNode);
             await markNextNodes(nextNode, allEdges, count + 1);
           }
-          // selectedTargets.add(edge.target);
-          // return edge.source === thisNode.id;
         })
       );
 
@@ -144,27 +133,33 @@ function Flow() {
 
         await markNextNodes(node, flow1.current.getEdges(), 0);
       })
-    );
+    ).then(async () => {
+      console.log("===Final markedNodesID.current", markedNodesID.current);
 
-    console.log("===Final markedNodesID.current", markedNodesID.current);
+      const markedNodesIDArray = Array.from(markedNodesID.current);
 
-    const markedNodesIDArray = Array.from(markedNodesID.current);
+      const changes = [];
 
-    const changes = [];
+      await Promise.all(
+        markedNodesIDArray.map((nodeId) => {
+          changes.push({
+            id: nodeId,
+            type: "select",
+            selected: true,
+          });
+        })
+      ).then(() => {
+        console.log(
+          "changes",
+          changes,
+          markedNodesIDArray,
+          markedNodesID.current
+        );
 
-    markedNodesIDArray.map((nodeId) => {
-      changes.push({
-        id: nodeId,
-        type: "select",
-        selected: true,
+        console.log("changes", changes);
+        dispatch(setNodes({ changes }));
       });
     });
-
-    console.log("changes", changes, markedNodesIDArray, markedNodesID.current);
-
-    const tmpNewNodes = applyNodeChanges(changes, flow1.current.getNodes());
-
-    flow1.current.setNodes(tmpNewNodes);
   };
 
   const onConnect = useCallback(
@@ -254,33 +249,6 @@ function Flow() {
               <button
                 onClick={() => {
                   selectAll();
-                  // console.log("getNodes", flow1.current.getNodes());
-                  // const allEdges = flow1.current.getEdges();
-                  // const getSelectedNode = () => {
-                  //   const selectedNode = flow1.current
-                  //     .getNodes()
-                  //     .filter((node) => {
-                  //       return node?.selected;
-                  //     });
-                  //   return selectedNode;
-                  // };
-                  // const getTargetEdges = () => {
-                  //   const selectedNode = getSelectedNode();
-                  //   console.log("selectedNode", selectedNode);
-                  //   let selectedTargets = new Set();
-                  //   selectedNode.map((node) => {
-                  //     const nodeId = node.id;
-                  //     console.log("nodeId", nodeId);
-                  //     const edges = allEdges.filter((edge) => {
-                  //       if (edge?.target && edge.source === nodeId)
-                  //         selectedTargets.add(edge.target);
-                  //       return edge.source === nodeId;
-                  //     });
-                  //     // selectedEdges = [...selectedEdges, ...edges];
-                  //   });
-                  //   console.log("All selectedTargets", selectedTargets);
-                  // };
-                  // console.log("getSelectedNode", getTargetEdges());
                 }}
               >
                 Select Child

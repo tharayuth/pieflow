@@ -30,9 +30,9 @@ function SourceHandle(props) {
   // const selectingTab = useSelector(getSelectingTab);
   // const needSave = useSelector(getNeedSave);
 
-  useEffect(() => {
-    console.log("props?.selected", props?.selected);
-  }, [props]);
+  // useEffect(() => {
+  //   console.log("props?.selected", props?.selected);
+  // }, [props]);
 
   const newNode = async () => {
     const newNodeID = "node-" + crypto.randomUUID();
@@ -67,7 +67,7 @@ function SourceHandle(props) {
 
     await reactFlowInstance.addNodes(nodeProps);
 
-    console.log("nodeId", nodeId);
+    // console.log("nodeId", nodeId);
     reactFlowInstance.addEdges({
       id: "node-" + crypto.randomUUID(),
       source: nodeId,
@@ -78,7 +78,7 @@ function SourceHandle(props) {
       // type: "step",
     });
     // d.target.getAttribute("data-nodeid")
-    console.log(reactFlowInstance.getNode(nodeId), props);
+    // console.log(reactFlowInstance.getNode(nodeId), props);
   };
 
   return (

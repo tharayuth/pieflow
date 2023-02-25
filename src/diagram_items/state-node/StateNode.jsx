@@ -36,9 +36,9 @@ function StateNode(props) {
   // const selectingTab = useSelector(getSelectingTab);
   // const needSave = useSelector(getNeedSave);
 
-  useEffect(() => {
-    console.log("props?.selected", props?.selected);
-  }, [props]);
+  // useEffect(() => {
+  //   console.log("props?.selected", props?.selected);
+  // }, [props]);
 
   return (
     <div
