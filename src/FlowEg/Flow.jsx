@@ -158,19 +158,11 @@ function Flow() {
       })
     ).then(async () => {
       console.log("===Final markedNodesID.current", markedNodesID.current);
-<<<<<<< HEAD
 
       const markedNodesIDArray = Array.from(markedNodesID.current);
 
       const changes = [];
 
-=======
-
-      const markedNodesIDArray = Array.from(markedNodesID.current);
-
-      const changes = [];
-
->>>>>>> f2ebea23b732ad72e411dc88fb24bc12569f84c5
       await Promise.all(
         markedNodesIDArray.map((nodeId) => {
           changes.push({
