@@ -12,7 +12,7 @@ const roleNode = {
   position: { x: 300, y: 400 },
   data: {
     value: 123,
-    title: "Role",
+    title: "Roles",
     // status: {
     //   text: "ฉบับร่าง",
     //   style: {
@@ -59,6 +59,7 @@ const initialState = {
 
   flow: {
     // flowInstance: null,
+    nodesInClipboard: [],
     nodes: [
       stateNode,
       roleNode,
@@ -133,12 +134,66 @@ export const createDiagramSlice = createSlice({
         state.flow.edges = applyNodeChanges(changes, current(state).flow.edges);
       else state.flow.edges = addEdge(params, current(state).flow.edges);
     },
+    copyNodeToClipboard: (state, action) => {
+      const selectedNodes = current(state.flow.nodes).filter((n) => {
+        return n?.selected;
+      });
+
+      console.log("selectedNodes", selectedNodes);
+      state.flow.nodesInClipboard = selectedNodes;
+    },
+    pasteNodeFromClipboard: (state, action) => {
+      if (current(state.flow.nodesInClipboard).length > 0) {
+        let currentNodes = [...current(state.flow.nodes)];
+        currentNodes = currentNodes.map((nodeData) => {
+          return { ...nodeData, selected: false };
+        });
+
+        const newNode = current(state.flow.nodesInClipboard).map((nodeData) => {
+          return {
+            ...nodeData,
+            id: "node-" + crypto.randomUUID(),
+            position: {
+              x: nodeData.position.x + 20,
+              y: nodeData.position.y + 20,
+            },
+          };
+        });
+
+        console.log("pasteNodeFromClipboard", newNode);
+        state.flow.nodes = [...currentNodes, ...newNode];
+
+        state.flow.nodesInClipboard = current(state.flow.nodesInClipboard).map(
+          (nodeData) => {
+            return {
+              ...nodeData,
+              position: {
+                x: nodeData.position.x + 20,
+                y: nodeData.position.y + 20,
+              },
+            };
+          }
+        );
+      }
+      // const { nodeId } = action.payload;
+
+      // const node = state.flow.nodes.find((n) => {
+      //   return nodeId === n.id;
+      // });
+      // console.log("node copy", current(node));
+      // state.flow.nodesInClipboard = current(node);
+    },
   },
 });
 
 export const getNodes = (state) => state.createDiagram.flow.nodes;
 export const getEdges = (state) => state.createDiagram.flow.edges;
 
-export const { setNodes, setEdges, setFlowInstance } =
-  createDiagramSlice.actions;
+export const {
+  setNodes,
+  setEdges,
+  setFlowInstance,
+  copyNodeToClipboard,
+  pasteNodeFromClipboard,
+} = createDiagramSlice.actions;
 export default createDiagramSlice.reducer;

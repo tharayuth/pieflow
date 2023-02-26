@@ -53,6 +53,7 @@ function RoleNode(props) {
         borderColor: props?.selected ? "#98DEE6" : null,
         borderRadius: 0,
       }}
+      onClick={() => console.log("RoleNode", props.id)}
       onMouseEnter={() => setToolbarVisible(true)}
       onMouseLeave={() => setToolbarVisible(false)}
     >

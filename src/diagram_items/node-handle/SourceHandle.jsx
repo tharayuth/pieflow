@@ -7,16 +7,6 @@ import {} from "../../reducers/createDiagramSlice";
 
 const handleStyle = { left: 10 };
 
-const testActionNode = {
-  id: "node-99",
-  // type: "ActionNode",
-  // position: { x: 400, y: 100 },
-  // data: {
-  //   value: 123,
-  //   title: "บันทึก",
-  // },
-};
-
 function SourceHandle(props) {
   const { data, isConnectable, style, nodeId, nodeType } = props;
 
@@ -38,7 +28,6 @@ function SourceHandle(props) {
     const newNodeID = "node-" + crypto.randomUUID();
 
     let nodeProps = {
-      ...testActionNode,
       id: newNodeID,
       type: nodeType === "StateNode" ? "ActionNode" : "StateNode",
       position: {

@@ -10,6 +10,7 @@ import ReactFlow, {
   addEdge,
   MarkerType,
   useEdgesState,
+  useKeyPress,
 } from "reactflow";
 import "reactflow/dist/style.css";
 
@@ -19,6 +20,8 @@ import {
   setEdges,
   getEdges,
   setFlowInstance,
+  copyNodeToClipboard,
+  pasteNodeFromClipboard,
 } from "../reducers/createDiagramSlice";
 
 import { GlobalFuncontext } from "../utils/GlobalFuncontext";
@@ -55,7 +58,27 @@ function Flow() {
 
   const globalFunc = useContext(GlobalFuncontext);
 
-  // const isCollapse = useSelector(getProductIsCollapse({ tabIdx, idx }));
+  const spacePressed = useKeyPress("Space");
+  const cmdAndCPressed = useKeyPress(["Meta+c", "Strg+c"]);
+  const cmdAndVPressed = useKeyPress(["Meta+v", "Strg+v"]);
+
+  useEffect(() => {
+    console.log("space pressed", spacePressed);
+  }, [spacePressed]);
+
+  useEffect(() => {
+    if (cmdAndCPressed) {
+      console.log("copyNodeToClipboard", cmdAndCPressed);
+      dispatch(copyNodeToClipboard({}));
+      dispatch(pasteNodeFromClipboard({}));
+    }
+  }, [cmdAndCPressed]);
+
+  // useEffect(() => {
+  //   if (cmdAndVPressed) {
+  //     dispatch(pasteNodeFromClipboard({}));
+  //   }
+  // }, [cmdAndVPressed]);
 
   const onNodesChange = useCallback((changes) => {
     dispatch(setNodes({ changes }));
