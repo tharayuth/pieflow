@@ -60,13 +60,9 @@ function Flow() {
 
   const globalFunc = useContext(GlobalFuncontext);
 
-  const spacePressed = useKeyPress("Space");
+  // const spacePressed = useKeyPress("Space");
   const cmdAndCPressed = useKeyPress(["Meta+c", "Strg+c"]);
-  const cmdAndVPressed = useKeyPress(["Meta+v", "Strg+v"]);
-
-  useEffect(() => {
-    console.log("space pressed", spacePressed);
-  }, [spacePressed]);
+  // const cmdAndVPressed = useKeyPress(["Meta+v", "Strg+v"]);
 
   useEffect(() => {
     if (cmdAndCPressed) {

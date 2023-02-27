@@ -7,18 +7,6 @@ import "./role-node.css";
 import SourceHandle from "../node-handle/SourceHandle";
 import { GlobalFuncontext } from "../../utils/GlobalFuncontext";
 
-const handleStyle = { left: 10 };
-
-const testActionNode = {
-  id: "node-99",
-  type: "ActionNode",
-  // position: { x: 400, y: 100 },
-  data: {
-    value: 123,
-    title: "บันทึก",
-  },
-};
-
 function RoleNode(props) {
   const { data, isConnectable } = props;
   // const nodeId = useNodeId();
@@ -33,25 +21,12 @@ function RoleNode(props) {
   }, []);
 
   const dispatch = useDispatch();
-  // const selectingTab = useSelector(getSelectingTab);
-  // const needSave = useSelector(getNeedSave);
-
-  useEffect(() => {
-    console.log("props?.selected", props?.selected);
-  }, [props]);
 
   return (
     <div
       className="role-node"
       style={{
-        display: "flex",
-        // backgroundColor: "yellow",
-        justifyContent: "center",
-        alignItems: "center",
-        paddingLeft: 10,
-        paddingRight: 10,
-        borderColor: props?.selected ? "#98DEE6" : null,
-        borderRadius: 0,
+        border: props?.selected ? "1.5px solid #98DEE6" : "1px solid grey",
       }}
       onClick={() => console.log("RoleNode", props.id)}
       onMouseEnter={() => setToolbarVisible(true)}
@@ -92,39 +67,39 @@ function RoleNode(props) {
         <label htmlFor="text">Text:</label>
         <input id="text" name="text" onChange={onChange} className="nodrag" />
       </div> */}
-      <div
-        onClick={() => {
-          // console.log(props);
-          // dispatch(setTest());
-        }}
-      >
-        {data?.title}
+      <div style={{ padding: 0, margin: 0 }}>
+        <div
+          className="role-node-title"
+          style={{}}
+          onClick={() => {
+            // console.log(props);
+            // dispatch(setTest());
+          }}
+        >
+          Form Perrmission
+        </div>
+        <div
+          className="role-node-edit-title"
+          onClick={() => {
+            // console.log(props);
+            // dispatch(setTest());
+          }}
+        >
+          แก้ไขได้
+        </div>
+        <div className="role-node-list">ผู้จัดการแผนก</div>
+        <div className="role-node-list">ผู้จัดการสาขา</div>
+        <div
+          className="role-node-edit-title"
+          onClick={() => {
+            // console.log(props);
+            // dispatch(setTest());
+          }}
+        >
+          อ่านได้อย่างเดียว
+        </div>
+        <div className="role-node-list">รองผู้จัดการ</div>
       </div>
-
-      {/* <SourceHandle
-        type="source"
-        position={Position.Right}
-        id="b"
-        isConnectable={isConnectable}
-        style={{ height: 30, borderRadius: 0, backgroundColor: "grey" }}
-        nodeId={props.id}
-        nodeType={props.type}
-        xPos={props.xPos}
-        yPos={props.yPos}
-      /> */}
-
-      {/* <Handle
-        type="source"
-        position={Position.Bottom}
-        isConnectable={isConnectable}
-        id="c"
-        // style={{
-        //   width: 30,
-        //   borderRadius: 0,
-        //   backgroundColor: "grey",
-        //   borderColor: "white",
-        // }}
-      /> */}
     </div>
   );
 }

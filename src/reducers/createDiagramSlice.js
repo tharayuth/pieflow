@@ -125,13 +125,13 @@ export const createDiagramSlice = createSlice({
 
     setNodes: (state, action) => {
       const { changes } = action.payload;
-      console.log("changes", changes);
+      // console.log("changes", changes);
       state.flow.nodes = applyNodeChanges(changes, current(state).flow.nodes);
     },
     setEdges: (state, action) => {
       const { changes, params } = action.payload;
       if (!params) {
-        console.log("changes", changes);
+        // console.log("changes", changes);
         const current_edges = current(state).flow.edges;
 
         state.flow.edges = applyNodeChanges(
