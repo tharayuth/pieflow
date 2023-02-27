@@ -7,10 +7,28 @@ import "./App.css";
 
 import Flow from "./FlowEg/Flow";
 
+import io from "socket.io-client";
+import { feathers } from "@feathersjs/feathers";
+import socketio from "@feathersjs/socketio-client";
+
+const socket = io("https://m887gn-3030.preview.csb.app");
+const fclient = feathers();
+
+fclient.configure(socketio(socket));
+const messageService = fclient.service("messages");
+messageService.on("created", (message) =>
+  console.log("Created a message", message)
+);
+
+// Use the messages service from the server
+messageService.create({
+  text: "Message from client",
+});
+
 function App() {
   const globalFunc = useRef();
 
-  globalFunc.current = { test: () => alert("test") };
+  globalFunc.current = { test: () => alert("test"), fclient: fclient };
 
   return (
     <ReactFlowProvider>

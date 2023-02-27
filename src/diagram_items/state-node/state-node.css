@@ -1,10 +1,12 @@
 .state-node {
     height: 50px;
-    border: 2px solid grey;
+    border: 1px solid grey;
     padding: 5px;
     border-radius: 5px;
     background: white;
+    border: 1px solid #0f548c;
   }
+
   
 .state-node label {
   display: block;

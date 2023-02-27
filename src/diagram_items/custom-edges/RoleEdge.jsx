@@ -1,5 +1,5 @@
 import React from "react";
-import { getBezierPath, getStraightPath, MarkerType } from "reactflow";
+import { getBezierPath, getStraightPath } from "reactflow";
 
 export default function RoleEdge(props) {
   const {

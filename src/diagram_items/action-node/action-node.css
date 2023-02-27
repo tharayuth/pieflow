@@ -1,9 +1,10 @@
 .action-node {
     height: 10px;
-    border: 2px solid grey;
+    border: 1px solid grey;
     padding: 5px;
     border-radius: 0px;
     background: white;
+    border: 1px solid #0f548c;
   }
   
 .action-node label {

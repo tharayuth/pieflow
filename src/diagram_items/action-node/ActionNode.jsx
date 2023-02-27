@@ -4,6 +4,8 @@ import { useDispatch, useSelector } from "react-redux";
 
 import {} from "../../reducers/createDiagramSlice";
 import "./action-node.css";
+import "../../css/fluent.css";
+
 import SourceHandle from "../node-handle/SourceHandle";
 import { GlobalFuncontext } from "../../utils/GlobalFuncontext";
 
@@ -20,7 +22,9 @@ function ActionNode(props) {
 
   return (
     <div
-      className="action-node"
+      className={`${
+        props?.selected ? "node-selected" : ""
+      } shadow8 action-node`}
       style={{
         display: "flex",
         // backgroundColor: "yellow",
@@ -28,7 +32,6 @@ function ActionNode(props) {
         alignItems: "center",
         paddingLeft: 10,
         paddingRight: 10,
-        borderColor: props?.selected ? "#98DEE6" : null,
       }}
       onMouseEnter={() => setToolbarVisible(true)}
       onMouseLeave={() => setToolbarVisible(false)}
@@ -50,8 +53,8 @@ function ActionNode(props) {
           width: 0,
           // left: -6,
           borderRadius: 0,
-          backgroundColor: "grey",
-          borderColor: "grey",
+          backgroundColor: "#0f548c",
+          borderColor: "#0f548c",
         }}
       />
       {/* <div>
@@ -60,8 +63,6 @@ function ActionNode(props) {
       </div> */}
       <div
         onClick={() => {
-          
-
           // dispatch(setTest());
         }}
       >
@@ -77,8 +78,9 @@ function ActionNode(props) {
           width: 0,
           // right: -6,
           borderRadius: 0,
-          backgroundColor: "grey",
-          borderColor: "grey",
+          backgroundColor: "#0f548c",
+          border: "1px solid #0f548c",
+          borderColor: "#0f548c",
         }}
         nodeId={props.id}
         nodeType={props.type}

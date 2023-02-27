@@ -2,8 +2,14 @@ import { useCallback, useEffect, useState, useContext } from "react";
 import { Handle, Position, useReactFlow, NodeToolbar } from "reactflow";
 import { useDispatch, useSelector } from "react-redux";
 
+import { Card } from "@fluentui/react-components/unstable";
+
+import { ClipboardTextEdit24Regular, Eye24Filled } from "@fluentui/react-icons";
+
 import {} from "../../reducers/createDiagramSlice";
 import "./role-node.css";
+import "../../css/fluent.css";
+
 import SourceHandle from "../node-handle/SourceHandle";
 import { GlobalFuncontext } from "../../utils/GlobalFuncontext";
 
@@ -22,10 +28,10 @@ function RoleNode(props) {
 
   return (
     <div
-      className="role-node"
-      style={{
-        border: props?.selected ? "1.5px solid #98DEE6" : "1px solid grey",
-      }}
+      className={`${props?.selected ? "node-selected" : ""} shadow8 role-node`}
+      // style={{
+      //   border: props?.selected ? "1.5px solid #98DEE6" : "1px solid #0f548c",
+      // }}
       onClick={() => console.log("RoleNode", props.id)}
       onMouseEnter={() => setToolbarVisible(true)}
       onMouseLeave={() => setToolbarVisible(false)}
@@ -68,12 +74,11 @@ function RoleNode(props) {
       <div style={{ padding: 0, margin: 0 }}>
         <div
           className="role-node-title"
-          style={{}}
           onClick={() => {
             // dispatch(setTest());
           }}
         >
-          Form Perrmission
+          Form Permission
         </div>
         <div
           className="role-node-edit-title"
@@ -81,7 +86,7 @@ function RoleNode(props) {
             // dispatch(setTest());
           }}
         >
-          แก้ไขได้
+          <ClipboardTextEdit24Regular style={{ height: 15 }} /> แก้ไขได้
         </div>
         <div className="role-node-list">ผู้จัดการแผนก</div>
         <div className="role-node-list">ผู้จัดการสาขา</div>
@@ -91,6 +96,7 @@ function RoleNode(props) {
             // dispatch(setTest());
           }}
         >
+          <Eye24Filled style={{ height: 15 }} />
           อ่านได้อย่างเดียว
         </div>
         <div className="role-node-list">รองผู้จัดการ</div>

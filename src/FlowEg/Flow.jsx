@@ -14,6 +14,9 @@ import ReactFlow, {
 } from "reactflow";
 import "reactflow/dist/style.css";
 
+import { FluentProvider, teamsLightTheme } from "@fluentui/react-components";
+import { Button } from "@fluentui/react-components";
+
 import {
   setNodes,
   getNodes,
@@ -63,6 +66,24 @@ function Flow() {
   // const spacePressed = useKeyPress("Space");
   const cmdAndCPressed = useKeyPress(["Meta+c", "Strg+c"]);
   // const cmdAndVPressed = useKeyPress(["Meta+v", "Strg+v"]);
+  const messageService = useRef();
+
+  useEffect(() => {
+    // if(globalFunc.fclient)
+    if (globalFunc?.fclient) {
+      messageService.current = globalFunc.fclient.service("messages");
+      messageService.current.on("created", (message) =>
+        console.log("Created a message", message)
+      );
+      messageService.current.create({
+        text: "Message from client",
+      });
+    }
+  }, [globalFunc]);
+
+  // useEffect(() => {
+
+  // }, [third])
 
   useEffect(() => {
     if (cmdAndCPressed) {
@@ -189,7 +210,7 @@ function Flow() {
             strokeDasharray: 5,
             stroke: "grey",
           },
-          markerEnd: {},
+          markerEnd: { type: null },
           markerStart: {
             type: MarkerType.ArrowClosed,
             width: 20,
@@ -234,43 +255,58 @@ function Flow() {
         snapGrid={snapGrid}
         onInit={onInit}
       >
-        <Background />
-        <Controls />
-        <div style={{ position: "absolute", left: 10, top: 10, zIndex: 4 }}>
-          <div>
-            <label htmlFor="ishidden">
-              isHidden
-              <input
-                id="ishidden"
-                type="checkbox"
-                // checked={hidden}
-                // onChange={(event) => setHidden(event.target.checked)}
-                className="react-flow__ishidden"
-              />
-              <button
-                onClick={() => {
-                  console.log("getEdges1", flow1.current.getEdges());
-                }}
-              >
-                getEdges
-              </button>
-              <button
-                onClick={() => {
-                  console.log("getNodes", flow1.current.getNodes());
-                }}
-              >
-                getNodes
-              </button>
-              <button
-                onClick={() => {
-                  selectAll();
-                }}
-              >
-                Select Child
-              </button>
-            </label>
-          </div>
-        </div>
+        <FluentProvider theme={teamsLightTheme}>
+          <Background />
+          <Controls />
+          <div style={{ position: "absolute", left: 10, top: 10, zIndex: 4 }}>
+            <div>
+              <label htmlFor="ishidden">
+                isHidden
+                <input
+                  id="ishidden"
+                  type="checkbox"
+                  // checked={hidden}
+                  // onChange={(event) => setHidden(event.target.checked)}
+                  className="react-flow__ishidden"
+                />
+                <button
+                  onClick={() => {
+                    console.log("getEdges1", flow1.current.getEdges());
+                  }}
+                >
+                  getEdges
+                </button>
+                <button
+                  onClick={() => {
+                    console.log("getNodes", flow1.current.getNodes());
+                  }}
+                >
+                  getNodes
+                </button>
+                <Button
+                  appearance="primary"
+                  size="small"
+                  onClick={() => {
+                    messageService.current.create({
+                      text: "Message from client2",
+                    });
+                  }}
+                >
+                  Save
+                </Button>
+                <Button
+                  appearance="primary"
+                  size="small"
+                  onClick={() => {
+                    selectAll();
+                  }}
+                >
+                  Sub
+                </Button>
+              </label>
+            </div>
+          </div>{" "}
+        </FluentProvider>
       </ReactFlow>
     </div>
   );

@@ -2,8 +2,19 @@ import { useCallback, useEffect, useState, useContext } from "react";
 import { Handle, Position, useReactFlow, NodeToolbar } from "reactflow";
 import { useDispatch, useSelector } from "react-redux";
 
+import { FluentProvider, teamsLightTheme } from "@fluentui/react-components";
+import { Toolbar, ToolbarButton, Tooltip } from "@fluentui/react-components";
+
+import {
+  TextUnderline24Regular,
+  TextBold24Regular,
+  TextItalic24Regular,
+  Highlight24Filled,
+} from "@fluentui/react-icons";
+
 import {} from "../../reducers/createDiagramSlice";
 import "./state-node.css";
+import "../../css/fluent.css";
 import SourceHandle from "../node-handle/SourceHandle";
 import { GlobalFuncontext } from "../../utils/GlobalFuncontext";
 
@@ -40,7 +51,7 @@ function StateNode(props) {
 
   return (
     <div
-      className="state-node"
+      className={`${props?.selected ? "node-selected" : ""} shadow8 state-node`}
       style={{
         display: "flex",
         // backgroundColor: "yellow",
@@ -48,83 +59,128 @@ function StateNode(props) {
         alignItems: "center",
         paddingLeft: 10,
         paddingRight: 10,
-        borderColor: props?.selected ? "#98DEE6" : null,
       }}
       onMouseEnter={() => setToolbarVisible(true)}
       onMouseLeave={() => setToolbarVisible(false)}
     >
-      <NodeToolbar isVisible={toolbarVisible} position={Position.Top}>
-        <div style={{ position: "absolute", bottom: -13 }}>
-          <button onClick={() => globalFunc.current.selectAll(props.id)}>
+      {" "}
+      <FluentProvider theme={teamsLightTheme}>
+        <NodeToolbar isVisible={toolbarVisible} position={Position.Top}>
+          <div style={{ position: "absolute", bottom: -13 }}>
+            {/* <button onClick={() => globalFunc.current.selectAll(props.id)}>
             select
-          </button>
-        </div>
-      </NodeToolbar>
-      <Handle
-        type="target"
-        id="left"
-        position={Position.Left}
-        isConnectable={isConnectable}
-        style={{
-          height: 30,
-          borderRadius: 0,
-          backgroundColor: "grey",
-          borderColor: "white",
-        }}
-      />
-      {/* <div>
+          </button> */}
+            <Toolbar
+              aria-label="with Tooltip"
+              {...props}
+              size="small"
+              style={
+                {
+                  // border: "2px solid black",
+                  // borderRadius: "8px",
+                }
+              }
+            >
+              <Tooltip
+                content="เลือก sub ทั้งหมด"
+                relationship="description"
+                withArrow
+              >
+                <ToolbarButton
+                  appearance="primary"
+                  aria-label="Highlight"
+                  icon={<TextBold24Regular />}
+                  onClick={() => globalFunc.current.selectAll(props.id)}
+                />
+              </Tooltip>
+
+              <Tooltip
+                content="เลือก sub ทั้งหมด"
+                relationship="description"
+                withArrow
+              >
+                <ToolbarButton
+                  appearance="primary"
+                  aria-label="Highlight"
+                  icon={<TextBold24Regular />}
+                  onClick={() => globalFunc.current.selectAll(props.id)}
+                />
+              </Tooltip>
+            </Toolbar>
+          </div>
+        </NodeToolbar>
+        <Handle
+          type="target"
+          id="left"
+          position={Position.Left}
+          isConnectable={isConnectable}
+          style={{
+            height: 30,
+            borderRadius: 0,
+            backgroundColor: "#0f548c",
+            borderColor: "#0f548c",
+          }}
+        />
+        {/* <div>
         <label htmlFor="text">Text:</label>
         <input id="text" name="text" onChange={onChange} className="nodrag" />
       </div> */}
-      <div
-        onClick={() => {
-          // dispatch(setTest());
-        }}
-      >
-        {data?.title}
-      </div>
-      {data?.status?.text && (
         <div
-          style={
-            data?.status?.style || {
-              position: "absolute",
-              bottom: -30,
-              border: "1px solid green",
-              backgroundColor: "white",
-              fontSize: "0.8em",
-              // color: "green",
-              paddingLeft: 5,
-              paddingRight: 5,
-            }
-          }
+          onClick={() => {
+            // dispatch(setTest());
+          }}
         >
-          {data?.status?.text}
+          {data?.title}
         </div>
-      )}
-      <SourceHandle
-        type="source"
-        position={Position.Right}
-        // id="right"
-        isConnectable={isConnectable}
-        style={{ height: 30, borderRadius: 0, backgroundColor: "grey" }}
-        nodeId={props.id}
-        nodeType={props.type}
-        xPos={props.xPos}
-        yPos={props.yPos}
-      />
+        {data?.status?.text && (
+          <div
+            style={
+              data?.status?.style || {
+                position: "absolute",
+                bottom: -30,
+                border: "1px solid green",
+                backgroundColor: "white",
+                fontSize: "0.8em",
+                // color: "green",
+                paddingLeft: 5,
+                paddingRight: 5,
+              }
+            }
+          >
+            {data?.status?.text}
+          </div>
+        )}
+        <SourceHandle
+          type="source"
+          position={Position.Right}
+          // id="right"
+          isConnectable={isConnectable}
+          style={{
+            height: 30,
+            borderRadius: 0,
+            border: "1px solid #0f548c",
+            backgroundColor: "#0f548c",
+            borderColor: "#0f548c",
+          }}
+          nodeId={props.id}
+          nodeType={props.type}
+          xPos={props.xPos}
+          yPos={props.yPos}
+        />
 
-      <Handle
-        type="source"
-        position={Position.Top}
-        isConnectable={isConnectable}
-        id="top"
-      />
-      <Handle
-        type="source"
-        position={Position.Bottom}
-        isConnectable={isConnectable}
-        id="bottom"
-      />
+        <Handle
+          type="source"
+          position={Position.Top}
+          isConnectable={isConnectable}
+          id="top"
+        />
+        <Handle
+          type="source"
+          position={Position.Bottom}
+          isConnectable={isConnectable}
+          id="bottom"
+        />
+      </FluentProvider>
     </div>
   );
 }
