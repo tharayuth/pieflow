@@ -125,14 +125,23 @@ export const createDiagramSlice = createSlice({
 
     setNodes: (state, action) => {
       const { changes } = action.payload;
+      console.log("changes", changes);
       state.flow.nodes = applyNodeChanges(changes, current(state).flow.nodes);
     },
     setEdges: (state, action) => {
       const { changes, params } = action.payload;
-      if (!params)
-        // Add or Change edge
-        state.flow.edges = applyNodeChanges(changes, current(state).flow.edges);
-      else state.flow.edges = addEdge(params, current(state).flow.edges);
+      if (!params) {
+        console.log("changes", changes);
+        const current_edges = current(state).flow.edges;
+
+        state.flow.edges = applyNodeChanges(
+          changes,
+          current_edges.map((edge) => {
+            // if(edge.id === changes.)
+            return edge;
+          })
+        );
+      } else state.flow.edges = addEdge(params, current(state).flow.edges);
     },
     copyNodeToClipboard: (state, action) => {
       const selectedNodes = current(state.flow.nodes).filter((n) => {

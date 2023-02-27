@@ -29,8 +29,10 @@ import { GlobalFuncontext } from "../utils/GlobalFuncontext";
 import StateNode from "../diagram_items/state-node/StateNode";
 import ActionNode from "../diagram_items/action-node/ActionNode";
 import RoleNode from "../diagram_items/role-node/RoleNode";
+import RoleEdge from "../diagram_items/custom-edges/RoleEdge";
 
 const nodeTypes = { StateNode, ActionNode, RoleNode };
+const edgeTypes = { RoleEdge };
 
 const defaultEdgeOptions = {
   // style: { strokeWidth: 3, stroke: "black" },
@@ -193,7 +195,7 @@ function Flow() {
       if (targetNode.type === "RoleNode") {
         paramsTmp = {
           ...paramsTmp,
-          type: "straight",
+          type: "RoleEdge",
           style: {
             strokeDasharray: 5,
             stroke: "grey",
@@ -236,6 +238,7 @@ function Flow() {
         onNodesChange={onNodesChange}
         onConnect={onConnect}
         nodeTypes={nodeTypes}
+        edgeTypes={edgeTypes}
         // proOptions={{ hideAttribution: true }}
         defaultEdgeOptions={defaultEdgeOptions}
         snapToGrid={true}
