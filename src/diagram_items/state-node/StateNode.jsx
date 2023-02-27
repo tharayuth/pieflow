@@ -28,16 +28,14 @@ function StateNode(props) {
 
   const globalFunc = useContext(GlobalFuncontext);
 
-  const onChange = useCallback((evt) => {
-    // console.log(evt.target.value);
-  }, []);
+  const onChange = useCallback((evt) => {}, []);
 
   const dispatch = useDispatch();
   // const selectingTab = useSelector(getSelectingTab);
   // const needSave = useSelector(getNeedSave);
 
   // useEffect(() => {
-  //   console.log("props?.selected", props?.selected);
+  //
   // }, [props]);
 
   return (
@@ -80,7 +78,6 @@ function StateNode(props) {
       </div> */}
       <div
         onClick={() => {
-          // console.log(props);
           // dispatch(setTest());
         }}
       >

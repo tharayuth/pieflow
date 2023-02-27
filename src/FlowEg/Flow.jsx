@@ -66,7 +66,6 @@ function Flow() {
 
   useEffect(() => {
     if (cmdAndCPressed) {
-      console.log("copyNodeToClipboard", cmdAndCPressed);
       dispatch(copyNodeToClipboard({}));
       dispatch(pasteNodeFromClipboard({}));
     }
@@ -83,7 +82,6 @@ function Flow() {
   }, []);
 
   const onEdgesChangeLocal = useCallback((changes) => {
-    console.log("changes", changes);
     // onEdgesChange(changes);
     dispatch(setEdges({ changes }));
   }, []);
@@ -94,7 +92,6 @@ function Flow() {
   useMemo(() => {
     if (flow1.current?.getEdges()) {
       console.log("getEdges1", flow1.current.getEdges());
-      console.log("getEdges2", edges);
     }
   }, [edges]);
 
@@ -116,7 +113,7 @@ function Flow() {
         allEdges.map(async (edge) => {
           if (edge.source === thisNode.id) {
             const nextNode = await flow1.current.getNode(edge.target);
-            console.log("nextNode", nextNode);
+
             await markNextNodes(nextNode, allEdges, count + 1);
           }
         })
@@ -130,7 +127,7 @@ function Flow() {
     console.log("getNodes", flow1.current.getNodes());
 
     // const clickedNode = flow1.current.getNode(clickedNodeId);
-    console.log("clickedNodeId", clickedNodeId);
+
     await flow1.current.setNodes(
       applyNodeChanges(
         [
@@ -150,13 +147,10 @@ function Flow() {
     await Promise.all(
       selectedNode.map(async (node) => {
         const nodeId = node.id;
-        console.log("nodeId", nodeId, node);
 
         await markNextNodes(node, flow1.current.getEdges(), 0);
       })
     ).then(async () => {
-      console.log("===Final markedNodesID.current", markedNodesID.current);
-
       const markedNodesIDArray = Array.from(markedNodesID.current);
 
       const changes = [];
@@ -177,7 +171,6 @@ function Flow() {
           markedNodesID.current
         );
 
-        console.log("changes", changes);
         dispatch(setNodes({ changes }));
       });
     });

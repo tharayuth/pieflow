@@ -27,8 +27,8 @@ export default function RoleEdge(props) {
     targetPosition,
   });
 
-  //   console.log(" MarkerType.ArrowClosed", markerStart);
-  //   console.log("props", props);
+  //
+  //
   return (
     <>
       <path

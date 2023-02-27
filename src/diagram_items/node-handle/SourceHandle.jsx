@@ -13,7 +13,7 @@ function SourceHandle(props) {
   const reactFlowInstance = useReactFlow();
 
   const onChange = useCallback((evt) => {
-    // console.log(evt.target.value);
+    
   }, []);
 
   const dispatch = useDispatch();
@@ -21,7 +21,7 @@ function SourceHandle(props) {
   // const needSave = useSelector(getNeedSave);
 
   // useEffect(() => {
-  //   console.log("props?.selected", props?.selected);
+  //   
   // }, [props]);
 
   const newNode = async () => {
@@ -56,7 +56,7 @@ function SourceHandle(props) {
 
     await reactFlowInstance.addNodes(nodeProps);
 
-    // console.log("nodeId", nodeId);
+    
     reactFlowInstance.addEdges({
       id: "node-" + crypto.randomUUID(),
       source: nodeId,

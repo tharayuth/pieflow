@@ -11,9 +11,7 @@ const handleStyle = { left: 10 };
 
 function ActionNode(props) {
   const { data, isConnectable } = props;
-  const onChange = useCallback((evt) => {
-    // console.log(evt.target.value);
-  }, []);
+  const onChange = useCallback((evt) => {}, []);
   const [toolbarVisible, setToolbarVisible] = useState(false);
   const dispatch = useDispatch();
   // const selectingTab = useSelector(getSelectingTab);
@@ -62,7 +60,7 @@ function ActionNode(props) {
       </div> */}
       <div
         onClick={() => {
-          console.log("HI");
+          
 
           // dispatch(setTest());
         }}

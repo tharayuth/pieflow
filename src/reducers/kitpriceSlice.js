@@ -34,10 +34,10 @@ const initialState = {
 const saveStateToLocal = (state) => {
   try {
     const serializedState = JSON.stringify(current(state));
-    // console.log(serializedState);
+    
     localStorage.setItem("save_state", serializedState);
   } catch (e) {
-    // console.log("saveState Error", e);
+    
   }
 };
 
@@ -84,7 +84,7 @@ export const kitpriceSlice = createSlice({
         return c ? c : false;
       });
       state.compareTabs[tabIdx].calValuesSorted = calValuesSorted;
-      // console.log("calValuesSorted", calValuesSorted);
+      
       state.compareTabs[tabIdx].bestPrice = Math.max(...calValuesArray);
       // if (!current(state).needSave) state.needSave = true;
     },
@@ -126,7 +126,7 @@ export const kitpriceSlice = createSlice({
     setProductPriceDetail: (state, action) => {
       const { tabIdx, idx, priceDetailObj } = action.payload;
       state.compareTabs[tabIdx].products[idx].priceDetail = priceDetailObj;
-      // console.log("products[idx]", state.compareTabs[tabIdx].products[idx]);
+      
 
       if (!current(state).needSave) state.needSave = true;
     },
@@ -191,7 +191,7 @@ export const kitpriceSlice = createSlice({
         state.compareTabs = JSON.parse(serializedState).compareTabs;
         // console.log(JSON.parse(serializedState));
       } catch (e) {
-        // console.log("loadState Error", e);
+        
       }
     },
   },

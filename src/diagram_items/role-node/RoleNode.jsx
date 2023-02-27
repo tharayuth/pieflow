@@ -16,9 +16,7 @@ function RoleNode(props) {
 
   const globalFunc = useContext(GlobalFuncontext);
 
-  const onChange = useCallback((evt) => {
-    // console.log(evt.target.value);
-  }, []);
+  const onChange = useCallback((evt) => {}, []);
 
   const dispatch = useDispatch();
 
@@ -72,7 +70,6 @@ function RoleNode(props) {
           className="role-node-title"
           style={{}}
           onClick={() => {
-            // console.log(props);
             // dispatch(setTest());
           }}
         >
@@ -81,7 +78,6 @@ function RoleNode(props) {
         <div
           className="role-node-edit-title"
           onClick={() => {
-            // console.log(props);
             // dispatch(setTest());
           }}
         >
@@ -92,7 +88,6 @@ function RoleNode(props) {
         <div
           className="role-node-edit-title"
           onClick={() => {
-            // console.log(props);
             // dispatch(setTest());
           }}
         >
