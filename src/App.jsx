@@ -1,15 +1,24 @@
 import { useState, useRef } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import ReactFlow, { ReactFlowProvider, useReactFlow } from "reactflow";
 import { GlobalFuncontext } from "./utils/GlobalFuncontext";
 
 import reactLogo from "./assets/react.svg";
 import "./App.css";
+import "./css/reactflow.css";
 
 import Flow from "./FlowEg/Flow";
 
 import io from "socket.io-client";
 import { feathers } from "@feathersjs/feathers";
 import socketio from "@feathersjs/socketio-client";
+
+import {
+  getIsShowRightPanel,
+  toggleRightPanel,
+} from "./reducers/createDiagramSlice";
+import RightPanel from "./FlowEg/RightPanel/RightPanel";
+import { FluentProvider, teamsLightTheme } from "@fluentui/react-components";
 
 const socket = io("https://m887gn-3030.preview.csb.app");
 const fclient = feathers();
@@ -28,6 +37,8 @@ messageService.create({
 function App() {
   const globalFunc = useRef();
 
+  const dispatch = useDispatch();
+
   globalFunc.current = { test: () => alert("test"), fclient: fclient };
 
   return (
@@ -41,14 +52,18 @@ function App() {
             flexDirection: "column",
           }}
         >
-          <div style={{ display: "flex", height: 20, backgroundColor: "grey" }}>
+          <div
+            style={{ display: "flex", height: 20, backgroundColor: "#bdbdbd" }}
+          >
             TOP
           </div>
           <div style={{ display: "flex", height: "100%", width: "100%" }}>
             <div style={{ display: "flex", height: "100%", width: "100%" }}>
               <Flow />
             </div>
-            <div style={{ backgroundColor: "grey" }}>Right</div>
+            <FluentProvider theme={teamsLightTheme}>
+              <RightPanel />
+            </FluentProvider>
           </div>
         </div>
       </GlobalFuncontext.Provider>

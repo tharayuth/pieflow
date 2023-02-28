@@ -6,7 +6,7 @@ import { Card } from "@fluentui/react-components/unstable";
 
 import { ClipboardTextEdit24Regular, Eye24Filled } from "@fluentui/react-icons";
 
-import {} from "../../reducers/createDiagramSlice";
+import { setSettingItem } from "../../reducers/createDiagramSlice";
 import "./role-node.css";
 import "../../css/fluent.css";
 
@@ -14,7 +14,7 @@ import SourceHandle from "../node-handle/SourceHandle";
 import { GlobalFuncontext } from "../../utils/GlobalFuncontext";
 
 function RoleNode(props) {
-  const { data, isConnectable } = props;
+  const { id, data, isConnectable } = props;
   // const nodeId = useNodeId();
 
   const reactFlowInstance = useReactFlow();
@@ -32,7 +32,10 @@ function RoleNode(props) {
       // style={{
       //   border: props?.selected ? "1.5px solid #98DEE6" : "1px solid #0f548c",
       // }}
-      onClick={() => console.log("RoleNode", props.id)}
+      onClick={() => {
+        console.log("CLICK : ", "RoleNode", id);
+        // dispatch(setSettingItem({ itemProps: props }));
+      }}
       onMouseEnter={() => setToolbarVisible(true)}
       onMouseLeave={() => setToolbarVisible(false)}
     >

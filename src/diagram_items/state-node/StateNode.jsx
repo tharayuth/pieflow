@@ -12,7 +12,7 @@ import {
   Highlight24Filled,
 } from "@fluentui/react-icons";
 
-import {} from "../../reducers/createDiagramSlice";
+import { setSettingItem } from "../../reducers/createDiagramSlice";
 import "./state-node.css";
 import "../../css/fluent.css";
 import SourceHandle from "../node-handle/SourceHandle";
@@ -31,7 +31,7 @@ const testActionNode = {
 };
 
 function StateNode(props) {
-  const { data, isConnectable } = props;
+  const { data, isConnectable, id } = props;
   // const nodeId = useNodeId();
 
   const reactFlowInstance = useReactFlow();
@@ -59,6 +59,10 @@ function StateNode(props) {
         alignItems: "center",
         paddingLeft: 10,
         paddingRight: 10,
+      }}
+      onClick={() => {
+        console.log("CLICK : ", "StateNode", id);
+        // dispatch(setSettingItem({ itemProps: props }));
       }}
       onMouseEnter={() => setToolbarVisible(true)}
       onMouseLeave={() => setToolbarVisible(false)}

@@ -2,7 +2,7 @@ import { useCallback, useState, useContext } from "react";
 import { Handle, Position, NodeToolbar } from "reactflow";
 import { useDispatch, useSelector } from "react-redux";
 
-import {} from "../../reducers/createDiagramSlice";
+import { setSettingItem } from "../../reducers/createDiagramSlice";
 import "./action-node.css";
 import "../../css/fluent.css";
 
@@ -12,7 +12,7 @@ import { GlobalFuncontext } from "../../utils/GlobalFuncontext";
 const handleStyle = { left: 10 };
 
 function ActionNode(props) {
-  const { data, isConnectable } = props;
+  const { id, data, isConnectable } = props;
   const onChange = useCallback((evt) => {}, []);
   const [toolbarVisible, setToolbarVisible] = useState(false);
   const dispatch = useDispatch();
@@ -35,6 +35,10 @@ function ActionNode(props) {
       }}
       onMouseEnter={() => setToolbarVisible(true)}
       onMouseLeave={() => setToolbarVisible(false)}
+      onClick={() => {
+        console.log("CLICK : ", "ActionNode", id);
+        // dispatch(setSettingItem({ itemProps: props }));
+      }}
     >
       <NodeToolbar isVisible={toolbarVisible} position={Position.Top}>
         <div style={{ position: "absolute", bottom: -13 }}>

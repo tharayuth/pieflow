@@ -11,8 +11,11 @@ import ReactFlow, {
   MarkerType,
   useEdgesState,
   useKeyPress,
+  Panel,
 } from "reactflow";
 import "reactflow/dist/style.css";
+
+import "../css/reactflow.css";
 
 import { FluentProvider, teamsLightTheme } from "@fluentui/react-components";
 import { Button } from "@fluentui/react-components";
@@ -25,6 +28,8 @@ import {
   setFlowInstance,
   copyNodeToClipboard,
   pasteNodeFromClipboard,
+  toggleRightPanel,
+  getIsShowRightPanel,
 } from "../reducers/createDiagramSlice";
 
 import { GlobalFuncontext } from "../utils/GlobalFuncontext";
@@ -249,7 +254,7 @@ function Flow() {
         onConnect={onConnect}
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
-        // proOptions={{ hideAttribution: true }}
+        proOptions={{ hideAttribution: true }}
         defaultEdgeOptions={defaultEdgeOptions}
         snapToGrid={true}
         snapGrid={snapGrid}
@@ -306,6 +311,16 @@ function Flow() {
               </label>
             </div>
           </div>{" "}
+          {/* <Panel position="top-right">
+            <div
+              // style={{ border: "1px solid blue", width: 100, height: "50%" }}
+              onClick={() => {
+                dispatch(toggleRightPanel());
+              }}
+            >
+              Haha
+            </div>
+          </Panel> */}
         </FluentProvider>
       </ReactFlow>
     </div>

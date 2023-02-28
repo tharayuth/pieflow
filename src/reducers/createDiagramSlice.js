@@ -56,7 +56,7 @@ const stateNode = {
 
 const initialState = {
   selectingTab: 0,
-
+  flowState: { isShowRightPanel: true, settingItem: {} },
   flow: {
     // flowInstance: null,
     nodesInClipboard: [],
@@ -108,6 +108,14 @@ const initialState = {
   },
 };
 
+const getIfSelecting1Node = (state) => {
+  const selectedNodes = state.flow.nodes.filter((n) => {
+    return n?.selected;
+  });
+  if (selectedNodes.length == 1) return selectedNodes[0];
+  else return null;
+};
+
 //console.log(current(state)); //จะดูค่าใน state ต้องใช้ current(state)
 export const createDiagramSlice = createSlice({
   name: "createDiagram",
@@ -127,6 +135,9 @@ export const createDiagramSlice = createSlice({
       const { changes } = action.payload;
 
       state.flow.nodes = applyNodeChanges(changes, current(state).flow.nodes);
+
+      const select1node = getIfSelecting1Node(state);
+      if (select1node) state.flowState.settingItem = select1node;
     },
     setEdges: (state, action) => {
       const { changes, params } = action.payload;
@@ -181,19 +192,32 @@ export const createDiagramSlice = createSlice({
           }
         );
       }
-      // const { nodeId } = action.payload;
+    },
+    toggleRightPanel: (state, action) => {
+      console.log("current isShowRightPanel", state.flowState.isShowRightPanel);
+      if (action?.payload?.force) state.flowState.isShowRightPanel = true;
+      else state.flowState.isShowRightPanel = !state.flowState.isShowRightPanel;
+    },
+    setSettingItem: (state, action) => {
+      console.log("action", action);
+      if (action.payload?.itemProps) {
+        const node = state.flow.nodes.find((n) => {
+          return n.id === action.payload?.itemProps?.id;
+        });
+        state.flowState.settingItem = node;
 
-      // const node = state.flow.nodes.find((n) => {
-      //   return nodeId === n.id;
-      // });
-      // console.log("node copy", current(node));
-      // state.flow.nodesInClipboard = current(node);
+        console.log("node", node);
+      } // else state.flowState.settingItem = {};
     },
   },
 });
 
 export const getNodes = (state) => state.createDiagram.flow.nodes;
 export const getEdges = (state) => state.createDiagram.flow.edges;
+export const getSettingItem = (state) =>
+  state.createDiagram.flowState.settingItem;
+export const getIsShowRightPanel = (state) =>
+  state.createDiagram.flowState.isShowRightPanel;
 
 export const {
   setNodes,
@@ -201,5 +225,7 @@ export const {
   setFlowInstance,
   copyNodeToClipboard,
   pasteNodeFromClipboard,
+  toggleRightPanel,
+  setSettingItem,
 } = createDiagramSlice.actions;
 export default createDiagramSlice.reducer;
