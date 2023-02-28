@@ -78,6 +78,11 @@ const initialState = {
               type: "button",
               label: "Not Approve",
               info: "ไม่อนุมัติ",
+              style: {
+                color: "white",
+                border: "1px solid #da3b01",
+                background: "#da3b01",
+              },
             },
           ],
           value: 123,
@@ -239,6 +244,14 @@ export const createDiagramSlice = createSlice({
       console.log("action.payload", action.payload);
       state.flow.nodes[nodeIdx].data.actions[actionIdx] = { ...newAction };
     },
+    setActionButtonStyle: (state, action) => {
+      const { nodeIdx, actionIdx, newActionButtonStyle } = action.payload;
+
+      console.log("action.payload", action.payload);
+      state.flow.nodes[nodeIdx].data.actions[actionIdx].style = {
+        ...newActionButtonStyle,
+      };
+    },
   },
 });
 
@@ -266,5 +279,6 @@ export const {
   toggleRightPanel,
   setSettingItem,
   setAction,
+  setActionButtonStyle,
 } = createDiagramSlice.actions;
 export default createDiagramSlice.reducer;

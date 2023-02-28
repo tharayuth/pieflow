@@ -104,7 +104,11 @@ function ActionNode(props) {
                         padding: 5,
                       }}
                     >
-                      <Button size={"small"} icon={<CalendarMonthRegular />}>
+                      <Button
+                        style={{ ...action?.style }}
+                        size={"small"}
+                        icon={<CalendarMonthRegular />}
+                      >
                         {action.label}
                       </Button>
                     </div>

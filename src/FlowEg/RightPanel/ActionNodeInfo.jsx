@@ -36,11 +36,26 @@ import {
   getSettingItem,
   getActionsByNodeId,
   setAction,
+  setActionButtonStyle,
 } from "../../reducers/createDiagramSlice";
 
 import { GlobalFuncontext } from "../../utils/GlobalFuncontext";
 
 const CalendarMonth = bundleIcon(CalendarMonthFilled, CalendarMonthRegular);
+
+const buttonStyles = [
+  { border: "1px solid #d1d1d1" },
+  { border: "1px solid #252525", background: "#252525", color: "white" },
+  {
+    border: "1px solid #0f6cbd",
+    background: "#0f6cbd",
+    color: "white",
+  },
+  { border: "1px solid #da3b01", background: "#da3b01", color: "white" },
+  { border: "1px solid #0f7c0f", background: "#0f7c0f", color: "white" },
+  { border: "1px solid #fde300", background: "#fde300", color: "black" },
+  { border: "1px solid #ff8c00", background: "#ff8c00", color: "white" },
+];
 
 function ActionNodeInfo() {
   const dispatch = useDispatch();
@@ -100,9 +115,46 @@ function ActionNodeInfo() {
                     padding: 5,
                   }}
                 >
-                  <Button icon={<CalendarMonthRegular />}>
+                  <Button
+                    style={{ ...action?.style }}
+                    icon={<CalendarMonthRegular />}
+                  >
                     {action.label}
                   </Button>
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "center",
+                  }}
+                >
+                  {buttonStyles.map((sty) => {
+                    return (
+                      <div
+                        style={{
+                          display: "flex",
+                          justifyContent: "center",
+                          width: 20,
+                          height: 20,
+                          borderRadius: 4,
+                          cursor: "pointer",
+                          ["&:hover"]: { background: "red" },
+                          ...sty,
+                        }}
+                        onClick={() => {
+                          dispatch(
+                            setActionButtonStyle({
+                              nodeIdx,
+                              actionIdx,
+                              newActionButtonStyle: sty,
+                            })
+                          );
+                        }}
+                      >
+                        A
+                      </div>
+                    );
+                  })}
                 </div>
                 <div>
                   <Label size={"small"}>Label :</Label>
@@ -126,6 +178,7 @@ function ActionNodeInfo() {
                     }
                   />
                 </div>
+
                 <div style={{ height: "20px" }}></div>
               </>
             );
