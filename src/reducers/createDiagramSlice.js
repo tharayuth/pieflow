@@ -68,6 +68,18 @@ const initialState = {
         type: "ActionNode",
         position: { x: 400, y: 100 },
         data: {
+          actions: [
+            {
+              type: "button",
+              label: "Approve",
+              info: "อนุมัติ",
+            },
+            {
+              type: "button",
+              label: "Not Approve",
+              info: "ไม่อนุมัติ",
+            },
+          ],
           value: 123,
           title: "บันทึก",
         },
@@ -114,6 +126,18 @@ const getIfSelecting1Node = (state) => {
   });
   if (selectedNodes.length == 1) return selectedNodes[0];
   else return null;
+};
+
+const findNode = (state, nodeId) => {
+  console.log("findNode", state);
+
+  let nodeIdx = -1;
+  const foundNode = state.flow.nodes.find((n) => {
+    nodeIdx = nodeIdx + 1;
+    return n?.id === nodeId;
+  });
+  console.log("found", foundNode);
+  return [foundNode, nodeIdx];
 };
 
 //console.log(current(state)); //จะดูค่าใน state ต้องใช้ current(state)
@@ -209,6 +233,12 @@ export const createDiagramSlice = createSlice({
         console.log("node", node);
       } // else state.flowState.settingItem = {};
     },
+    setAction: (state, action) => {
+      const { nodeIdx, actionIdx, newAction } = action.payload;
+
+      console.log("action.payload", action.payload);
+      state.flow.nodes[nodeIdx].data.actions[actionIdx] = { ...newAction };
+    },
   },
 });
 
@@ -219,6 +249,14 @@ export const getSettingItem = (state) =>
 export const getIsShowRightPanel = (state) =>
   state.createDiagram.flowState.isShowRightPanel;
 
+export const getActionsByNodeId =
+  ({ nodeId }) =>
+  (state) => {
+    const [foundNode, nodeIdx] = findNode(state.createDiagram, nodeId);
+    // console.log("getActionsByNodeId", nodeId, foundNode);
+    return [foundNode?.data?.actions, nodeIdx];
+  };
+
 export const {
   setNodes,
   setEdges,
@@ -227,5 +265,6 @@ export const {
   pasteNodeFromClipboard,
   toggleRightPanel,
   setSettingItem,
+  setAction,
 } = createDiagramSlice.actions;
 export default createDiagramSlice.reducer;

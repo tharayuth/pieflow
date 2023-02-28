@@ -8,7 +8,15 @@ import {
   CalendarMonthFilled,
   CalendarMonthRegular,
 } from "@fluentui/react-icons";
-import { makeStyles, Button } from "@fluentui/react-components";
+import {
+  makeStyles,
+  shorthands,
+  useId,
+  Input,
+  Label,
+  Button,
+  Divider,
+} from "@fluentui/react-components";
 
 import "reactflow/dist/style.css";
 import "../../css/reactflow.css";
@@ -26,6 +34,8 @@ import {
   toggleRightPanel,
   getIsShowRightPanel,
   getSettingItem,
+  getActionsByNodeId,
+  setAction,
 } from "../../reducers/createDiagramSlice";
 
 import { GlobalFuncontext } from "../../utils/GlobalFuncontext";
@@ -38,13 +48,28 @@ function ActionNodeInfo() {
   const settingItem = useSelector(getSettingItem);
   const globalFunc = useContext(GlobalFuncontext);
 
-  const isShowRightPanel = useSelector(getIsShowRightPanel);
+  const [actions, nodeIdx] = useSelector(
+    getActionsByNodeId({ nodeId: settingItem.id })
+  );
+
+  const inputId = useId("input");
+
+  const handleChange = (e, value, actionIdx, label) => {
+    console.log("value", value);
+    dispatch(
+      setAction({
+        nodeIdx,
+        actionIdx,
+        newAction: { ...actions[actionIdx], [label]: value.value },
+      })
+    );
+  };
 
   return (
     <>
       <div
         style={{
-          width: "100%",
+          // width: "100%",
           border: "1px solid #424242",
           background: "#115ea3",
           color: "white",
@@ -56,8 +81,7 @@ function ActionNodeInfo() {
       </div>
       <div
         style={{
-          // width: "100%",
-          height: 200,
+          // height: 200,
           border: "1px solid #424242",
           // background: "#115ea3",
           // color: "white",
@@ -65,19 +89,47 @@ function ActionNodeInfo() {
           padding: 5,
         }}
       >
-        <div
-          style={{
-            // width: "100%",
-            // height: 200,
-            border: "1px solid #424242",
-            // background: "#115ea3",
-            // color: "white",
-            fontSize: "0.9em",
-            padding: 5,
-          }}
-        >
-          <Button icon={<CalendarMonthRegular />}>Default</Button>
-        </div>
+        {Array.isArray(actions) &&
+          actions.map((action, actionIdx) => {
+            return (
+              <>
+                <Divider>{`Action  ${actionIdx + 1}`}</Divider>
+                <div
+                  style={{
+                    fontSize: "0.9em",
+                    padding: 5,
+                  }}
+                >
+                  <Button icon={<CalendarMonthRegular />}>
+                    {action.label}
+                  </Button>
+                </div>
+                <div>
+                  <Label size={"small"}>Label :</Label>
+                  <Input
+                    size={"small"}
+                    style={{ width: "100%" }}
+                    value={action.label}
+                    onChange={(e, value) =>
+                      handleChange(e, value, actionIdx, "label")
+                    }
+                  />
+                </div>
+                <div>
+                  <Label size={"small"}>Info :</Label>
+                  <Input
+                    size={"small"}
+                    style={{ width: "100%" }}
+                    value={action.info}
+                    onChange={(e, value) =>
+                      handleChange(e, value, actionIdx, "info")
+                    }
+                  />
+                </div>
+                <div style={{ height: "20px" }}></div>
+              </>
+            );
+          })}
       </div>
     </>
   );

@@ -18,18 +18,6 @@ import "../../css/fluent.css";
 import SourceHandle from "../node-handle/SourceHandle";
 import { GlobalFuncontext } from "../../utils/GlobalFuncontext";
 
-const handleStyle = { left: 10 };
-
-const testActionNode = {
-  id: "node-99",
-  type: "ActionNode",
-  // position: { x: 400, y: 100 },
-  data: {
-    value: 123,
-    title: "บันทึก",
-  },
-};
-
 function StateNode(props) {
   const { data, isConnectable, id } = props;
   // const nodeId = useNodeId();

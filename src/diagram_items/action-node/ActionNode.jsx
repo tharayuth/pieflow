@@ -2,7 +2,25 @@ import { useCallback, useState, useContext } from "react";
 import { Handle, Position, NodeToolbar } from "reactflow";
 import { useDispatch, useSelector } from "react-redux";
 
-import { setSettingItem } from "../../reducers/createDiagramSlice";
+import { FluentProvider, teamsLightTheme } from "@fluentui/react-components";
+import {
+  bundleIcon,
+  CalendarMonthFilled,
+  CalendarMonthRegular,
+} from "@fluentui/react-icons";
+import {
+  makeStyles,
+  shorthands,
+  useId,
+  Input,
+  Label,
+  Button,
+} from "@fluentui/react-components";
+
+import {
+  setSettingItem,
+  getActionsByNodeId,
+} from "../../reducers/createDiagramSlice";
 import "./action-node.css";
 import "../../css/fluent.css";
 
@@ -19,6 +37,10 @@ function ActionNode(props) {
   // const selectingTab = useSelector(getSelectingTab);
   // const needSave = useSelector(getNeedSave);
   const globalFunc = useContext(GlobalFuncontext);
+
+  const [actions, nodeIdx] = useSelector(
+    getActionsByNodeId({ nodeId: props.id })
+  );
 
   return (
     <div
@@ -40,69 +62,89 @@ function ActionNode(props) {
         // dispatch(setSettingItem({ itemProps: props }));
       }}
     >
-      <NodeToolbar isVisible={toolbarVisible} position={Position.Top}>
-        <div style={{ position: "absolute", bottom: -13 }}>
-          <button onClick={() => globalFunc.current.selectAll(props.id)}>
-            select
-          </button>
-        </div>
-      </NodeToolbar>
-      <Handle
-        type="target"
-        id="left"
-        position={Position.Left}
-        isConnectable={isConnectable}
-        style={{
-          height: 12,
-          width: 0,
-          // left: -6,
-          borderRadius: 0,
-          backgroundColor: "#0f548c",
-          borderColor: "#0f548c",
-        }}
-      />
-      {/* <div>
+      {" "}
+      <FluentProvider theme={teamsLightTheme}>
+        <NodeToolbar isVisible={toolbarVisible} position={Position.Top}>
+          <div style={{ position: "absolute", bottom: -13 }}>
+            <button onClick={() => globalFunc.current.selectAll(props.id)}>
+              select
+            </button>
+          </div>
+        </NodeToolbar>
+        <Handle
+          type="target"
+          id="left"
+          position={Position.Left}
+          isConnectable={isConnectable}
+          style={{
+            height: 12,
+            width: 0,
+            // left: -6,
+            borderRadius: 0,
+            backgroundColor: "#0f548c",
+            borderColor: "#0f548c",
+          }}
+        />
+        {/* <div>
         <label htmlFor="text">Text:</label>
         <input id="text" name="text" onChange={onChange} className="nodrag" />
       </div> */}
-      <div
-        onClick={() => {
-          // dispatch(setTest());
-        }}
-      >
-        {data?.title}
-      </div>
-      <SourceHandle
-        type="source"
-        position={Position.Right}
-        id="right"
-        isConnectable={isConnectable}
-        style={{
-          height: 12,
-          width: 0,
-          // right: -6,
-          borderRadius: 0,
-          backgroundColor: "#0f548c",
-          border: "1px solid #0f548c",
-          borderColor: "#0f548c",
-        }}
-        nodeId={props.id}
-        nodeType={props.type}
-        xPos={props.xPos}
-        yPos={props.yPos}
-      />
-      <Handle
-        type="source"
-        position={Position.Top}
-        isConnectable={isConnectable}
-        id="top"
-      />
-      <Handle
-        type="source"
-        position={Position.Bottom}
-        isConnectable={isConnectable}
-        id="bottom"
-      />
+        <div
+          onClick={() => {
+            // dispatch(setTest());
+          }}
+        >
+          {data?.actions && Array(data?.actions) && data?.actions.length > 0
+            ? actions.map((action, actionIdx) => {
+                return (
+                  <>
+                    <div
+                      style={{
+                        fontSize: "0.9em",
+                        padding: 5,
+                      }}
+                    >
+                      <Button size={"small"} icon={<CalendarMonthRegular />}>
+                        {action.label}
+                      </Button>
+                    </div>
+                  </>
+                );
+              })
+            : data?.title}
+        </div>
+        <SourceHandle
+          type="source"
+          position={Position.Right}
+          id="right"
+          isConnectable={isConnectable}
+          style={{
+            height: 12,
+            width: 0,
+            // right: -6,
+            borderRadius: 0,
+            backgroundColor: "#0f548c",
+            border: "1px solid #0f548c",
+            borderColor: "#0f548c",
+          }}
+          nodeId={props.id}
+          nodeType={props.type}
+          xPos={props.xPos}
+          yPos={props.yPos}
+        />
+        <Handle
+          type="source"
+          position={Position.Top}
+          isConnectable={isConnectable}
+          id="top"
+        />
+        <Handle
+          type="source"
+          position={Position.Bottom}
+          isConnectable={isConnectable}
+          id="bottom"
+        />
+      </FluentProvider>
     </div>
   );
 }
