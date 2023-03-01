@@ -20,6 +20,7 @@ import {
 
 import "reactflow/dist/style.css";
 import "../../css/reactflow.css";
+import "../../css/action-styles.css";
 
 import { FluentProvider, teamsLightTheme } from "@fluentui/react-components";
 
@@ -131,6 +132,7 @@ function ActionNodeInfo() {
                   {buttonStyles.map((sty) => {
                     return (
                       <div
+                        className="action-style1 action-style1:hover"
                         style={{
                           display: "flex",
                           justifyContent: "center",
@@ -138,7 +140,7 @@ function ActionNodeInfo() {
                           height: 20,
                           borderRadius: 4,
                           cursor: "pointer",
-                          ...sty,
+                          // ...sty,
                         }}
                         onClick={() => {
                           dispatch(
