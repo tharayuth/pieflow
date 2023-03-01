@@ -17,6 +17,8 @@ import {
   Button,
 } from "@fluentui/react-components";
 
+import ButtonDynamic from "../button-dynamic/ButtonDynamic";
+
 import {
   setSettingItem,
   getActionsByNodeId,
@@ -65,9 +67,9 @@ function ActionNode(props) {
       {" "}
       <FluentProvider theme={teamsLightTheme}>
         <NodeToolbar isVisible={toolbarVisible} position={Position.Top}>
-          <div style={{ position: "absolute", bottom: -13 }}>
+          <div style={{ position: "absolute", bottom: -13, left: 50 }}>
             <button onClick={() => globalFunc.current.selectAll(props.id)}>
-              select
+              se
             </button>
           </div>
         </NodeToolbar>
@@ -104,13 +106,20 @@ function ActionNode(props) {
                         padding: 5,
                       }}
                     >
-                      <Button
-                        style={{ ...action?.style }}
+                      <ButtonDynamic
+                        className={action?.styleName}
+                        size="small"
+                        iconName={action?.iconName}
+                      >
+                        {action.label}
+                      </ButtonDynamic>
+                      {/* <Button
+                        className={action?.styleName}
                         size={"small"}
                         icon={<CalendarMonthRegular />}
                       >
                         {action.label}
-                      </Button>
+                      </Button> */}
                     </div>
                   </>
                 );

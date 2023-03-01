@@ -78,11 +78,8 @@ const initialState = {
               type: "button",
               label: "Not Approve",
               info: "ไม่อนุมัติ",
-              style: {
-                color: "white",
-                border: "1px solid #da3b01",
-                background: "#da3b01",
-              },
+              styleName: "action-style1",
+              iconName: null,
             },
           ],
           value: 123,
@@ -134,14 +131,14 @@ const getIfSelecting1Node = (state) => {
 };
 
 const findNode = (state, nodeId) => {
-  console.log("findNode", state);
+  // console.log("findNode", state);
 
   let nodeIdx = -1;
   const foundNode = state.flow.nodes.find((n) => {
     nodeIdx = nodeIdx + 1;
     return n?.id === nodeId;
   });
-  console.log("found", foundNode);
+  // console.log("found", foundNode);
   return [foundNode, nodeIdx];
 };
 
@@ -245,12 +242,13 @@ export const createDiagramSlice = createSlice({
       state.flow.nodes[nodeIdx].data.actions[actionIdx] = { ...newAction };
     },
     setActionButtonStyle: (state, action) => {
-      const { nodeIdx, actionIdx, newActionButtonStyle } = action.payload;
-
-      console.log("action.payload", action.payload);
-      state.flow.nodes[nodeIdx].data.actions[actionIdx].style = {
-        ...newActionButtonStyle,
-      };
+      const { nodeIdx, actionIdx, styleName } = action.payload;
+      state.flow.nodes[nodeIdx].data.actions[actionIdx].styleName = styleName;
+    },
+    setActionButtonIcon: (state, action) => {
+      const { nodeIdx, actionIdx, iconName } = action.payload;
+      console.log("setActionButtonIcon", action.payload);
+      state.flow.nodes[nodeIdx].data.actions[actionIdx].iconName = iconName;
     },
   },
 });
@@ -280,5 +278,6 @@ export const {
   setSettingItem,
   setAction,
   setActionButtonStyle,
+  setActionButtonIcon,
 } = createDiagramSlice.actions;
 export default createDiagramSlice.reducer;

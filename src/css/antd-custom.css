@@ -1,0 +1,22 @@
+input,
+textarea {
+  border-radius: 0px !important;
+  border: 1px solid rgb(159, 158, 158) !important;
+  color: rgb(50, 49, 48) !important;
+}
+
+input,
+textarea:hover {
+  /* border: 2px solid #0078d4; */
+}
+
+input,
+textarea:focus {
+  border: 1px solid #0078d4 !important;
+}
+
+button {
+  border-radius: 3px !important;
+  border: 1px solid rgb(159, 158, 158) !important;
+  color: rgb(50, 49, 48) !important;
+}

@@ -9,7 +9,7 @@ import "../../css/reactflow.css";
 import { FluentProvider, teamsLightTheme } from "@fluentui/react-components";
 import { Button } from "@fluentui/react-components";
 
-import ActionNodeInfo from "./ActionNodeInfo";
+import ActionNodeInfo from "./ActionNodeInfo/ActionNodeInfo";
 
 import {
   setNodes,

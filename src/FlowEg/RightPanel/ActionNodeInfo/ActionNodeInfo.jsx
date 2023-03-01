@@ -1,0 +1,344 @@
+import { useEffect, useMemo } from "react";
+import { useState, useCallback, useRef, useContext } from "react";
+
+import { Button, Space, Input, Collapse } from "antd";
+
+import { useDispatch, useSelector } from "react-redux";
+// import { DefaultButton, PrimaryButton } from "@fluentui/react";
+
+import {
+  makeStyles,
+  shorthands,
+  Combobox,
+  // ComboboxProps,
+  Option,
+  useId,
+  // Input,
+  Label,
+  // Button,
+  Divider,
+} from "@fluentui/react-components";
+
+import "reactflow/dist/style.css";
+import "../../../css/reactflow.css";
+import "../../../css/action-styles.css";
+import "../../../css/antd-custom.css";
+import "../../../css/global.css";
+
+import ButtonDynamic from "../../../diagram_items/button-dynamic/ButtonDynamic";
+
+import {
+  setNodes,
+  getNodes,
+  setEdges,
+  getEdges,
+  setFlowInstance,
+  copyNodeToClipboard,
+  pasteNodeFromClipboard,
+  toggleRightPanel,
+  getIsShowRightPanel,
+  getSettingItem,
+  getActionsByNodeId,
+  setAction,
+  setActionButtonStyle,
+  setActionButtonIcon,
+} from "../../../reducers/createDiagramSlice";
+
+import { GlobalFuncontext } from "../../../utils/GlobalFuncontext";
+
+import { Clock24Regular } from "@fluentui/react-icons";
+
+import {
+  CloseCircleOutlined,
+  CheckCircleOutlined,
+  MenuOutlined,
+} from "@ant-design/icons";
+
+const { Panel } = Collapse;
+const { TextArea } = Input;
+
+const iconList = {
+  CloseCircleOutlined: <CloseCircleOutlined />,
+  CheckCircleOutlined: <CheckCircleOutlined />,
+};
+
+const useStyles = makeStyles({
+  root: {
+    // Stack the label above the field with a gap
+    display: "grid",
+    gridTemplateRows: "repeat(1fr)",
+    justifyItems: "start",
+    ...shorthands.gap("2px"),
+    maxWidth: "50px",
+    // height: "500px",
+    width: "50px",
+  },
+  combo: { width: "50px", maxWidth: "50px" },
+});
+
+function ActionNodeInfo() {
+  const dispatch = useDispatch();
+
+  const daysComboId = useId("combo-default");
+  const daysComboOptions = ["hours", "days"];
+
+  const settingItem = useSelector(getSettingItem);
+  const globalFunc = useContext(GlobalFuncontext);
+
+  const [editingStyle, setEditingStyle] = useState();
+
+  const [actions, nodeIdx] = useSelector(
+    getActionsByNodeId({ nodeId: settingItem.id })
+  );
+
+  const styles = useStyles();
+
+  const handleChange = (e, actionIdx, label) => {
+    dispatch(
+      setAction({
+        nodeIdx,
+        actionIdx,
+        newAction: { ...actions[actionIdx], [label]: e.target.value },
+      })
+    );
+  };
+
+  const iconComponents = (actionIdx) => {
+    const x = [];
+    Object.entries(iconList).forEach(([key, value]) => {
+      console.log("value", key, value);
+
+      x.push(
+        <div
+          style={{ margin: "1px" }}
+          onClick={() => {
+            dispatch(
+              setActionButtonIcon({
+                nodeIdx,
+                actionIdx,
+                iconName: key,
+              })
+            );
+          }}
+        >
+          {value}
+        </div>
+      );
+      // return <CheckboxChecked24Regular />;
+    });
+    return x;
+  };
+
+  return (
+    <>
+      <div
+        style={{
+          // width: "100%",
+          border: "1px solid #424242",
+          background: "#115ea3",
+          color: "white",
+          fontSize: "0.9em",
+          padding: 5,
+        }}
+      >
+        Action Node
+      </div>
+      {/* <div>
+        <PrimaryButton>Hello</PrimaryButton>
+        <DefaultButton>Standard</DefaultButton>
+      </div> */}
+      <div
+        style={{
+          display: "flex",
+          // height: 200,
+          // border: "1px solid #424242",
+          // background: "#115ea3",
+          // color: "white",
+          fontSize: "0.9em",
+          padding: 5,
+        }}
+      >
+        <Clock24Regular /> Time : 2 days
+      </div>
+      <div
+        style={{
+          // height: 200,
+          // border: "1px solid #424242",
+          // background: "#115ea3",
+          // color: "white",
+          fontSize: "0.9em",
+          padding: 5,
+        }}
+      >
+        {Array.isArray(actions) &&
+          actions.map((action, actionIdx) => {
+            console.log("action-", action);
+            return (
+              <div
+                style={{
+                  border: `2px solid ${
+                    editingStyle === actionIdx ? "#71afe5" : "#E5E5E5"
+                  }`,
+                  borderRadius: 5,
+                  padding: 10,
+                  marginBottom: 10,
+                  // border: actionIdx == editingStyle ? "1px dashed grey" : null,
+                }}
+              >
+                {/* <Divider
+                  style={{
+                    marginBottom: 10,
+                  }}
+                >{`${action.info}`}</Divider> */}
+
+                <div
+                  style={{
+                    width: "100%",
+                    // justifyContent: "center",
+                    display: "flex",
+                    fontSize: "0.9em",
+                    // marginTop: 20,
+                    // marginBottom: 20,
+                  }}
+                >
+                  <ButtonDynamic
+                    className={action?.styleName}
+                    iconName={action?.iconName}
+                    onClick={() => {
+                      if (actionIdx !== editingStyle)
+                        setEditingStyle(actionIdx);
+                      else setEditingStyle(null);
+                    }}
+                    // icon={action?.iconName ? iconList24[action.iconName] : null}
+                  >
+                    {action.label}
+                  </ButtonDynamic>
+                  {/* <Button
+                    // style={{ ...action?.style }}
+                    className={action?.styleName}
+                    icon={action?.iconName ? iconList24[action.iconName] : null}
+                  >
+                    {action.label}
+                  </Button> */}
+                </div>
+                {/* <div className="hide-wrapper"> */}
+                <div
+                  className={editingStyle !== actionIdx ? "hide" : "unhide"}
+                  // style={{
+                  //   display: editingStyle !== actionIdx ? "none" : "",
+                  //   marginTop: 20,
+                  // }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "center",
+                      marginTop: 10,
+                      marginBottom: 10,
+                    }}
+                  >
+                    {[1, 2, 3, 4, 5, 6, 7].map((i) => {
+                      return (
+                        <div
+                          className={`action-style${i}`}
+                          style={{
+                            display: "flex",
+                            justifyContent: "center",
+                            width: 20,
+                            height: 20,
+                            borderRadius: 4,
+                            cursor: "pointer",
+                            // ...sty,
+                          }}
+                          onClick={() => {
+                            dispatch(
+                              setActionButtonStyle({
+                                nodeIdx,
+                                actionIdx,
+                                styleName: `action-style${i}`,
+                              })
+                            );
+                          }}
+                        >
+                          A
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div
+                    style={{
+                      // width: "50%",
+                      flexWrap: "wrap",
+                      justifyContent: "center",
+                      display: "flex",
+                      fontSize: "1.3em",
+                      marginLeft: 20,
+                      marginRight: 20,
+                      // marginBottom: 5,
+                      // background: "yellow",
+                      // height: 100,
+                    }}
+                  >
+                    {iconComponents(actionIdx).map(
+                      (iconComponent) => iconComponent
+                    )}
+                    {/* {(Object.entries(iconList).forEach(([key, value]) => {
+                    console.log("value", key, value);
+
+                    return <CheckboxChecked24Regular />;
+                  })} */}
+                    {/* <CheckboxChecked24Regular />
+                  <CheckmarkCircle24Regular /> */}
+                  </div>
+                  <div>
+                    <Label size={"small"}>Label :</Label>
+                    <Input
+                      size={"small"}
+                      style={{
+                        width: "100%",
+                      }}
+                      value={action.label}
+                      onChange={(e) => {
+                        console.log("e", e);
+                        handleChange(e, actionIdx, "label");
+                      }}
+                    />
+                  </div>
+                  <div>
+                    <Label size={"small"}>Info :</Label>
+                    <TextArea
+                      value={action.info}
+                      onChange={(e) => handleChange(e, actionIdx, "info")}
+                      rows={3}
+                    />
+                    {/* <Input
+                      size={"small"}
+                      style={{ width: "100%" }}
+                      value={action.info}
+                      onChange={(e) => handleChange(e, actionIdx, "info")}
+                    /> */}
+                  </div>
+                </div>
+                <div
+                  style={{
+                    // border: "1px dashed grey",
+                    display: editingStyle === actionIdx ? "none" : null,
+                    marginTop: "5px",
+                    padding: 2,
+                  }}
+                >
+                  {/* <span style={{ color: "blue" }}>
+                    Action{actionIdx + 1} :{" "}
+                  </span> */}
+                  <MenuOutlined style={{ marginRight: 5 }} /> {action?.info}
+                </div>
+                {/* <div style={{ height: "15px" }}></div> */}
+              </div>
+            );
+          })}
+      </div>
+    </>
+  );
+}
+
+export default ActionNodeInfo;
