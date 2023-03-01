@@ -140,7 +140,7 @@ function ActionNodeInfo() {
                           height: 20,
                           borderRadius: 4,
                           cursor: "pointer",
-                          // ...sty,
+                          ...sty,
                         }}
                         onClick={() => {
                           dispatch(
