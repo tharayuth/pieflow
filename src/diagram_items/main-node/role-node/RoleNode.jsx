@@ -6,12 +6,11 @@ import { Card } from "@fluentui/react-components/unstable";
 
 import { ClipboardTextEdit24Regular, Eye24Filled } from "@fluentui/react-icons";
 
-import { setSettingItem } from "../../reducers/createDiagramSlice";
+import { setSettingItem } from "../../../reducers/createDiagramSlice";
 import "./role-node.css";
-import "../../css/fluent.css";
+import "../../../css/fluent.css";
 
-import SourceHandle from "../node-handle/SourceHandle";
-import { GlobalFuncontext } from "../../utils/GlobalFuncontext";
+import { GlobalFuncontext } from "../../../utils/GlobalFuncontext";
 
 function RoleNode(props) {
   const { id, data, isConnectable } = props;

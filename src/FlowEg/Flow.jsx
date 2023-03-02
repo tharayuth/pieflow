@@ -40,9 +40,9 @@ import {
 
 import { GlobalFuncontext } from "../utils/GlobalFuncontext";
 
-import StateNode from "../diagram_items/state-node/StateNode";
-import ActionNode from "../diagram_items/action-node/ActionNode";
-import RoleNode from "../diagram_items/role-node/RoleNode";
+import StateNode from "../diagram_items/main-node/state-node/StateNode";
+import ActionNode from "../diagram_items/main-node/action-node/ActionNode";
+import RoleNode from "../diagram_items/main-node/role-node/RoleNode";
 import RoleEdge from "../diagram_items/custom-edges/RoleEdge";
 import SubNode from "../diagram_items/sub-node/SubNode";
 
