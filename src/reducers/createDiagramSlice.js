@@ -80,7 +80,7 @@ const initialState = {
               label: "Not Approve",
               info: "ไม่อนุมัติ",
               styleName: "action-style4",
-              iconName: null,
+              icon_name: null,
             },
           ],
           value: 123,
@@ -247,9 +247,9 @@ export const createDiagramSlice = createSlice({
       state.flow.nodes[nodeIdx].data.actions[actionIdx].styleName = styleName;
     },
     setActionButtonIcon: (state, action) => {
-      const { nodeIdx, actionIdx, iconName } = action.payload;
+      const { nodeIdx, actionIdx, icon_name } = action.payload;
       console.log("setActionButtonIcon", action.payload);
-      state.flow.nodes[nodeIdx].data.actions[actionIdx].iconName = iconName;
+      state.flow.nodes[nodeIdx].data.actions[actionIdx].icon_name = icon_name;
     },
   },
 });

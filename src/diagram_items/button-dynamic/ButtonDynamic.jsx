@@ -20,15 +20,15 @@ const iconList = {
 
 function ButtonDynamic(props) {
   const dispatch = useDispatch();
-  const icon = props?.iconName
+  const icon = props?.icon_name
     ? props?.size === "small"
-      ? iconList[props.iconName]
-      : iconList[props.iconName]
+      ? iconList[props.icon_name]
+      : iconList[props.icon_name]
     : null;
 
   return (
     <Button {...props} icon={icon}>
-      {/* {console.log("action.iconName", action.iconName)} */}
+      {/* {console.log("action.icon_name", action.icon_name)} */}
       {/* {action.label} */}
     </Button>
   );

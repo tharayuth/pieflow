@@ -115,38 +115,37 @@ function ActionNode(props) {
           {data?.actions && Array(data?.actions) && data?.actions.length > 0
             ? actions.map((action, actionIdx) => {
                 return (
-                  <>
-                    <div
-                      style={{
-                        fontSize: "0.9em",
-                        padding: 5,
-                      }}
+                  <div
+                    key={actionIdx}
+                    style={{
+                      fontSize: "0.9em",
+                      padding: 5,
+                    }}
+                  >
+                    <Popover
+                      placement="left"
+                      trigger="hover"
+                      style={{ border: "1px solid black" }}
+                      // title={"text"}
+                      content={<div>{action?.info}</div>}
+                      // trigger="click"
                     >
-                      <Popover
-                        placement="left"
-                        trigger="hover"
-                        style={{ border: "1px solid black" }}
-                        // title={"text"}
-                        content={<div>{action?.info}</div>}
-                        // trigger="click"
+                      <ButtonDynamic
+                        className={action?.styleName}
+                        size="small"
+                        icon_name={action?.icon_name}
                       >
-                        <ButtonDynamic
-                          className={action?.styleName}
-                          size="small"
-                          iconName={action?.iconName}
-                        >
-                          {action.label}
-                        </ButtonDynamic>
-                      </Popover>
-                      {/* <Button
+                        {action.label}
+                      </ButtonDynamic>
+                    </Popover>
+                    {/* <Button
                         className={action?.styleName}
                         size={"small"}
                         icon={<CalendarMonthRegular />}
                       >
                         {action.label}
                       </Button> */}
-                    </div>
-                  </>
+                  </div>
                 );
               })
             : data?.title}

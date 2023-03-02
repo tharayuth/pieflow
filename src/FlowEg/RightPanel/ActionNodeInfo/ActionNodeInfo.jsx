@@ -117,7 +117,7 @@ function ActionNodeInfo() {
               setActionButtonIcon({
                 nodeIdx,
                 actionIdx,
-                iconName: key,
+                icon_name: key,
               })
             );
           }}
@@ -176,10 +176,10 @@ function ActionNodeInfo() {
             console.log("action-", action);
             return (
               <div
+                key={actionIdx}
                 style={{
-                  border: `2px solid ${
-                    editingStyle === actionIdx ? "#71afe5" : "#E5E5E5"
-                  }`,
+                  border: `2px solid ${editingStyle === actionIdx ? "#71afe5" : "#E5E5E5"
+                    }`,
                   borderRadius: 5,
                   padding: 10,
                   marginBottom: 10,
@@ -204,20 +204,20 @@ function ActionNodeInfo() {
                 >
                   <ButtonDynamic
                     className={action?.styleName}
-                    iconName={action?.iconName}
+                    icon_name={action?.icon_name}
                     onClick={() => {
                       if (actionIdx !== editingStyle)
                         setEditingStyle(actionIdx);
                       else setEditingStyle(null);
                     }}
-                    // icon={action?.iconName ? iconList24[action.iconName] : null}
+                  // icon={action?.icon_name ? iconList24[action.icon_name] : null}
                   >
                     {action.label}
                   </ButtonDynamic>
                   {/* <Button
                     // style={{ ...action?.style }}
                     className={action?.styleName}
-                    icon={action?.iconName ? iconList24[action.iconName] : null}
+                    icon={action?.icon_name ? iconList24[action.icon_name] : null}
                   >
                     {action.label}
                   </Button> */}
@@ -225,10 +225,10 @@ function ActionNodeInfo() {
                 {/* <div className="hide-wrapper"> */}
                 <div
                   className={editingStyle !== actionIdx ? "hide" : "unhide"}
-                  // style={{
-                  //   display: editingStyle !== actionIdx ? "none" : "",
-                  //   marginTop: 20,
-                  // }}
+                // style={{
+                //   display: editingStyle !== actionIdx ? "none" : "",
+                //   marginTop: 20,
+                // }}
                 >
                   <div
                     style={{
