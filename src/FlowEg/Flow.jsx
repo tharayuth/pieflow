@@ -4,7 +4,7 @@ import { useState, useCallback, useRef, useContext } from "react";
 import io from "socket.io-client";
 import { feathers } from "@feathersjs/feathers";
 import socketio from "@feathersjs/socketio-client";
-import authentication from '@feathersjs/authentication-client'
+import authentication from "@feathersjs/authentication-client";
 
 import { useDispatch, useSelector } from "react-redux";
 import ReactFlow, {
@@ -35,6 +35,7 @@ import {
   pasteNodeFromClipboard,
   toggleRightPanel,
   getIsShowRightPanel,
+  createNodeIndex,
 } from "../reducers/createDiagramSlice";
 
 import { GlobalFuncontext } from "../utils/GlobalFuncontext";
@@ -43,8 +44,9 @@ import StateNode from "../diagram_items/state-node/StateNode";
 import ActionNode from "../diagram_items/action-node/ActionNode";
 import RoleNode from "../diagram_items/role-node/RoleNode";
 import RoleEdge from "../diagram_items/custom-edges/RoleEdge";
+import SubNode from "../diagram_items/sub-node/SubNode";
 
-const nodeTypes = { StateNode, ActionNode, RoleNode };
+const nodeTypes = { StateNode, ActionNode, RoleNode, SubNode };
 const edgeTypes = { RoleEdge };
 
 const defaultEdgeOptions = {
@@ -78,33 +80,33 @@ function Flow() {
   // const cmdAndVPressed = useKeyPress(["Meta+v", "Strg+v"]);
   // const messageService2 = useRef();
 
-  const socket = io("http://localhost:3030");
-  const fclient = feathers();
-  fclient.configure(socketio(socket));
-  fclient.configure(authentication())
-  const messageService = fclient.service("messages");
+  // const socket = io("http://localhost:3030");
+  // const fclient = feathers();
+  // fclient.configure(socketio(socket));
+  // fclient.configure(authentication());
+  // const messageService = fclient.service("messages");
 
-  useEffect(() => {
-    // if(globalFunc.fclient)
-    // if (globalFunc?.fclient) {
-    // messageService = globalFunc.fclient.service("messages");
-    
-    messageService.on("created", (message) =>
-      console.log("Created a messageB", message)
-    );
+  // useEffect(() => {
+  //   // if(globalFunc.fclient)
+  //   // if (globalFunc?.fclient) {
+  //   // messageService = globalFunc.fclient.service("messages");
 
-    messageService.create({
-      text: "Message from client2",
-    });
+  //   messageService.on("created", (message) =>
+  //     console.log("Created a messageB", message)
+  //   );
 
-    getMessage();
+  //   messageService.create({
+  //     text: "Message from client2",
+  //   });
 
-    fclient.io.on('disconnect', (reason) => {
-      // Show offline message
-      console.log("disconnect", reason)
-    })
-    // }
-  }, []);
+  //   getMessage();
+
+  //   fclient.io.on("disconnect", (reason) => {
+  //     // Show offline message
+  //     console.log("disconnect", reason);
+  //   });
+  //   // }
+  // }, []);
 
   // useEffect(() => {
 
@@ -123,35 +125,44 @@ function Flow() {
   //   }
   // }, [cmdAndVPressed]);
 
-  const findMessage = async () =>{
-    const findMessage = await messageService.find({ query: {  } })
-    console.log("FIND message", findMessage)
+  useEffect(() => {
+    console.log("Allnode", nodes);
+    dispatch(createNodeIndex());
+  }, []);
 
-  }
+  const findMessage = async () => {
+    const findMessage = await messageService.find({ query: {} });
+    console.log("FIND message", findMessage);
+  };
 
-  const getMessage = async () =>{
-    const getMessage = await messageService.get('63ff8d197b1526be0260b7c5')
-    console.log("GET message", getMessage)
+  const getMessage = async () => {
+    const getMessage = await messageService.get("63ff8d197b1526be0260b7c5");
+    console.log("GET message", getMessage);
+  };
 
-  }
+  const removeMessage = async () => {
+    const removeMessage = await messageService.remove(
+      "63ff8d197b1526be0260b7c5",
+      {}
+    );
+    console.log("REMOVE message", removeMessage);
+  };
 
-  const removeMessage = async () =>{
-    const removeMessage = await messageService.remove('63ff8d197b1526be0260b7c5', {})
-    console.log("REMOVE message", removeMessage)
+  const updateMessage = async () => {
+    const updateMessage = await messageService.update(
+      "63ff8d197b1526be0260b7c5",
+      { text: "read" }
+    );
+    console.log("UPDATE message", updateMessage);
+  };
 
-  }
-
-  const updateMessage = async () =>{
-    const updateMessage = await messageService.update('63ff8d197b1526be0260b7c5', { text: 'read' })
-    console.log("UPDATE message", updateMessage)
-
-  }
-
-  const patchMessage = async () =>{
-    const patchMessage = await messageService.patch('63ff8d197b1526be0260b7c5', { text: 'read' })
-    console.log("PATCH message", patchMessage)
-
-  }
+  const patchMessage = async () => {
+    const patchMessage = await messageService.patch(
+      "63ff8d197b1526be0260b7c5",
+      { text: "read" }
+    );
+    console.log("PATCH message", patchMessage);
+  };
 
   const onNodesChange = useCallback((changes) => {
     dispatch(setNodes({ changes }));
@@ -342,7 +353,7 @@ function Flow() {
                   appearance="primary"
                   size="small"
                   onClick={() => {
-                    console.log('Message from client2');
+                    console.log("Message from client2");
                     messageService.create({
                       text: "Message from client2",
                     });

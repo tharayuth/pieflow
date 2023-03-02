@@ -1,0 +1,15 @@
+.sub-node {
+    height: 50px;
+    border: 1px solid grey;
+    padding: 5px;
+    border-radius: 5px;
+    background: white;
+    border: 1px solid #0f548c;
+  }
+
+  
+.sub-node label {
+  display: block;
+  color: #777;
+  font-size: 12px;
+}

@@ -42,6 +42,7 @@ import {
   setAction,
   setActionButtonStyle,
   setActionButtonIcon,
+  setNodeName,
 } from "../../../reducers/createDiagramSlice";
 
 import { GlobalFuncontext } from "../../../utils/GlobalFuncontext";
@@ -53,6 +54,8 @@ import {
   CheckCircleOutlined,
   MenuOutlined,
   InfoCircleOutlined,
+  ThunderboltOutlined,
+  EditOutlined,
 } from "@ant-design/icons";
 
 const { Panel } = Collapse;
@@ -86,9 +89,10 @@ function ActionNodeInfo() {
   const settingItem = useSelector(getSettingItem);
   const globalFunc = useContext(GlobalFuncontext);
 
-  const [editingStyle, setEditingStyle] = useState();
+  const [editingStyle, setEditingStyle] = useState(false);
+  const [editingName, setEditingName] = useState(false);
 
-  const [actions, nodeIdx] = useSelector(
+  const [actions, nodeIdx, node] = useSelector(
     getActionsByNodeId({ nodeId: settingItem.id })
   );
 
@@ -105,11 +109,11 @@ function ActionNodeInfo() {
   };
 
   const iconComponents = (actionIdx) => {
-    const x = [];
+    const iconComponentsLocal = [];
     Object.entries(iconList).forEach(([key, value]) => {
-      console.log("value", key, value);
+      // console.log("value", key, value);
 
-      x.push(
+      iconComponentsLocal.push(
         <div
           style={{ margin: "1px" }}
           onClick={() => {
@@ -127,7 +131,7 @@ function ActionNodeInfo() {
       );
       // return <CheckboxChecked24Regular />;
     });
-    return x;
+    return iconComponentsLocal;
   };
 
   return (
@@ -142,7 +146,74 @@ function ActionNodeInfo() {
           padding: 5,
         }}
       >
-        Action Node
+        {editingName ? (
+          <div style={{ display: "flex", alignItems: "center" }}>
+            <ThunderboltOutlined />
+            <Input
+              size={"small"}
+              style={{
+                flex: 1,
+                width: "100%",
+                height: 28,
+              }}
+              value={node?.data?.name}
+              onChange={(e) => {
+                dispatch(
+                  setNodeName({
+                    nodeIdx,
+                    name: e.target.value,
+                    nodeId: settingItem.id,
+                  })
+                );
+              }}
+            />
+            <Button
+              size="small"
+              type="text"
+              style={{
+                background: "#13a10e",
+                margin: 2,
+                border: "1px solid #13a10e",
+              }}
+              onClick={() => setEditingName(false)}
+              icon={
+                <CheckCircleOutlined
+                  style={{
+                    // background: "#13a10e",
+                    padding: 3,
+                    color: "white",
+                    border: "1px solid #13a10e",
+                  }}
+                />
+              }
+            />
+          </div>
+        ) : (
+          <div style={{ display: "flex", alignItems: "center" }}>
+            <ThunderboltOutlined />
+            <div style={{ flex: 1, marginLeft: 5 }}>{node?.data?.name}</div>
+            <Button
+              size="small"
+              type="text"
+              style={{
+                // background: "#13a10e",
+                margin: 2,
+                border: "1px solid #115ea3",
+              }}
+              onClick={() => setEditingName(true)}
+              icon={
+                <EditOutlined
+                  style={{
+                    // background: "#13a10e",
+                    padding: 3,
+                    color: "white",
+                    border: "1px solid #115ea3",
+                  }}
+                />
+              }
+            />
+          </div>
+        )}
       </div>
       {/* <div>
         <PrimaryButton>Hello</PrimaryButton>
@@ -173,16 +244,18 @@ function ActionNodeInfo() {
       >
         {Array.isArray(actions) &&
           actions.map((action, actionIdx) => {
-            console.log("action-", action);
+            // console.log("action-", action);
             return (
               <div
                 key={actionIdx}
                 style={{
-                  border: `2px solid ${editingStyle === actionIdx ? "#71afe5" : "#E5E5E5"
-                    }`,
+                  border: `2px solid ${
+                    editingStyle === actionIdx ? "#71afe5" : "#E5E5E5"
+                  }`,
                   borderRadius: 5,
                   padding: 10,
                   marginBottom: 10,
+                  background: `${editingStyle === actionIdx ? "#ebf3fc" : ""}`,
                   // border: actionIdx == editingStyle ? "1px dashed grey" : null,
                 }}
               >
@@ -210,7 +283,7 @@ function ActionNodeInfo() {
                         setEditingStyle(actionIdx);
                       else setEditingStyle(null);
                     }}
-                  // icon={action?.icon_name ? iconList24[action.icon_name] : null}
+                    // icon={action?.icon_name ? iconList24[action.icon_name] : null}
                   >
                     {action.label}
                   </ButtonDynamic>
@@ -225,10 +298,10 @@ function ActionNodeInfo() {
                 {/* <div className="hide-wrapper"> */}
                 <div
                   className={editingStyle !== actionIdx ? "hide" : "unhide"}
-                // style={{
-                //   display: editingStyle !== actionIdx ? "none" : "",
-                //   marginTop: 20,
-                // }}
+                  // style={{
+                  //   display: editingStyle !== actionIdx ? "none" : "",
+                  //   marginTop: 20,
+                  // }}
                 >
                   <div
                     style={{
@@ -300,7 +373,7 @@ function ActionNodeInfo() {
                       }}
                       value={action.label}
                       onChange={(e) => {
-                        console.log("e", e);
+                        // console.log("e", e);
                         handleChange(e, actionIdx, "label");
                       }}
                     />

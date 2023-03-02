@@ -2,23 +2,11 @@ import { useCallback, useState, useContext } from "react";
 import { Handle, Position, NodeToolbar } from "reactflow";
 import { useDispatch, useSelector } from "react-redux";
 
-// import {
-//   bundleIcon,
-//   CalendarMonthFilled,
-//   CalendarMonthRegular,
-// } from "@fluentui/react-icons";
-// import {
-//   makeStyles,
-//   shorthands,
-//   useId,
-//   Input,
-//   Label,
-//   Button,
-// } from "@fluentui/react-components";
-
 import { Popover } from "antd";
 
 import ButtonDynamic from "../button-dynamic/ButtonDynamic";
+
+import { ThunderboltOutlined } from "@ant-design/icons";
 
 import {
   setSettingItem,
@@ -26,6 +14,7 @@ import {
 } from "../../reducers/createDiagramSlice";
 import "./action-node.css";
 import "../../css/fluent.css";
+import "../../css/global.css";
 
 import SourceHandle from "../node-handle/SourceHandle";
 import { GlobalFuncontext } from "../../utils/GlobalFuncontext";
@@ -51,6 +40,7 @@ function ActionNode(props) {
         props?.selected ? "node-selected" : ""
       } shadow8 action-node`}
       style={{
+        position: "relative",
         // display: "flex",
         // background: "yellow",
         padding: 0,
@@ -62,13 +52,11 @@ function ActionNode(props) {
       }}
     >
       <div
-        style={{
-          display: "flex",
-          // background: "black",
-          border: "1px solid black",
-        }}
+        className="node-title1"
+        style={{ position: "absolute", top: -30, background: "white" }}
       >
-        sss
+        <ThunderboltOutlined />
+        {data?.name}
       </div>
       <div
         style={{
@@ -112,8 +100,9 @@ function ActionNode(props) {
           // style={{ background: "blue" }}
         >
           {/* <div style={{ background: "blue" }}>sss</div> */}
+          {console.log("data", data)}
           {data?.actions && Array(data?.actions) && data?.actions.length > 0
-            ? actions.map((action, actionIdx) => {
+            ? data?.actions.map((action, actionIdx) => {
                 return (
                   <div
                     key={actionIdx}

@@ -60,14 +60,18 @@ const initialState = {
   flow: {
     // flowInstance: null,
     nodesInClipboard: [],
+    nodeIndex: {},
     nodes: [
       stateNode,
       roleNode,
       {
-        id: "node-2",
-        type: "ActionNode",
-        position: { x: 400, y: 100 },
+        id: "node-subnode-1",
+        type: "SubNode",
+        position: { x: 234, y: 353 },
         data: {
+          title: "บันทึก",
+          parent: "node-2",
+          name: "Action",
           actions: [
             {
               type: "button",
@@ -84,7 +88,31 @@ const initialState = {
             },
           ],
           value: 123,
+        },
+      },
+      {
+        id: "node-2",
+        type: "ActionNode",
+        position: { x: 400, y: 100 },
+        data: {
           title: "บันทึก",
+          name: "Action",
+          actions: [
+            {
+              type: "button",
+              label: "Approve",
+              styleName: "action-style3",
+              info: "อนุมัติ",
+            },
+            {
+              type: "button",
+              label: "Not Approve",
+              info: "ไม่อนุมัติ",
+              styleName: "action-style4",
+              icon_name: null,
+            },
+          ],
+          value: 123,
         },
       },
       {
@@ -134,13 +162,26 @@ const getIfSelecting1Node = (state) => {
 const findNode = (state, nodeId) => {
   // console.log("findNode", state);
 
-  let nodeIdx = -1;
-  const foundNode = state.flow.nodes.find((n) => {
-    nodeIdx = nodeIdx + 1;
-    return n?.id === nodeId;
-  });
+  // let nodeIdx = -1;
+  // const foundNode = state.flow.nodes.find((n) => {
+  //   nodeIdx = nodeIdx + 1;
+  //   return n?.id === nodeId;
+  // });
+
+  const nodeIdx = state.flow.nodeIndex[nodeId];
+  const foundNode = state.flow.nodes[nodeIdx];
+
   // console.log("found", foundNode);
   return [foundNode, nodeIdx];
+};
+
+const genNodeIndex = (state) => {
+  // state.flow.nodeIndex = {}
+  state.flow.nodes.map((node, idx) => {
+    state.flow.nodeIndex = { ...state.flow.nodeIndex, [node.id]: idx };
+  });
+
+  console.log("state.flow.nodeIndex", state.flow.nodeIndex);
 };
 
 //console.log(current(state)); //จะดูค่าใน state ต้องใช้ current(state)
@@ -158,13 +199,26 @@ export const createDiagramSlice = createSlice({
     //   state.flow.flowInstance = reactFlowInstance;
     // },
 
+    createNodeIndex: (state, action) => {
+      // const { changes } = action.payload;
+      genNodeIndex(state);
+    },
+
     setNodes: (state, action) => {
       const { changes } = action.payload;
+
+      console.log("Node CHANGE : ", changes);
 
       state.flow.nodes = applyNodeChanges(changes, current(state).flow.nodes);
 
       const select1node = getIfSelecting1Node(state);
       if (select1node) state.flowState.settingItem = select1node;
+
+      const removeOrAdd = changes.find((chg) => {
+        return chg?.type === "remove" || chg?.type === "add";
+      });
+
+      if (removeOrAdd) genNodeIndex(state);
     },
     setEdges: (state, action) => {
       const { changes, params } = action.payload;
@@ -219,6 +273,7 @@ export const createDiagramSlice = createSlice({
           }
         );
       }
+      genNodeIndex(state);
     },
     toggleRightPanel: (state, action) => {
       console.log("current isShowRightPanel", state.flowState.isShowRightPanel);
@@ -235,6 +290,12 @@ export const createDiagramSlice = createSlice({
 
         console.log("node", node);
       } // else state.flowState.settingItem = {};
+    },
+    setNodeName: (state, action) => {
+      const { nodeIdx, name } = action.payload;
+
+      console.log("action.payload", action.payload);
+      state.flow.nodes[nodeIdx].data.name = name;
     },
     setAction: (state, action) => {
       const { nodeIdx, actionIdx, newAction } = action.payload;
@@ -266,7 +327,7 @@ export const getActionsByNodeId =
   (state) => {
     const [foundNode, nodeIdx] = findNode(state.createDiagram, nodeId);
     // console.log("getActionsByNodeId", nodeId, foundNode);
-    return [foundNode?.data?.actions, nodeIdx];
+    return [foundNode?.data?.actions, nodeIdx, foundNode];
   };
 
 export const {
@@ -280,5 +341,7 @@ export const {
   setAction,
   setActionButtonStyle,
   setActionButtonIcon,
+  setNodeName,
+  createNodeIndex,
 } = createDiagramSlice.actions;
 export default createDiagramSlice.reducer;
