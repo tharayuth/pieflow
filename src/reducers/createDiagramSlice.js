@@ -160,8 +160,6 @@ const getIfSelecting1Node = (state) => {
 };
 
 const findNode = (state, nodeId) => {
-  // console.log("findNode", state);
-
   // let nodeIdx = -1;
   // const foundNode = state.flow.nodes.find((n) => {
   //   nodeIdx = nodeIdx + 1;
@@ -171,7 +169,6 @@ const findNode = (state, nodeId) => {
   const nodeIdx = state.flow.nodeIndex[nodeId];
   const foundNode = state.flow.nodes[nodeIdx];
 
-  // console.log("found", foundNode);
   return [foundNode, nodeIdx];
 };
 
@@ -180,11 +177,8 @@ const genNodeIndex = (state) => {
   state.flow.nodes.map((node, idx) => {
     state.flow.nodeIndex = { ...state.flow.nodeIndex, [node.id]: idx };
   });
-
-  console.log("state.flow.nodeIndex", state.flow.nodeIndex);
 };
 
-//console.log(current(state)); //จะดูค่าใน state ต้องใช้ current(state)
 export const createDiagramSlice = createSlice({
   name: "createDiagram",
   initialState,
@@ -206,8 +200,6 @@ export const createDiagramSlice = createSlice({
 
     setNodes: (state, action) => {
       const { changes } = action.payload;
-
-      console.log("Node CHANGE : ", changes);
 
       state.flow.nodes = applyNodeChanges(changes, current(state).flow.nodes);
 
@@ -282,31 +274,25 @@ export const createDiagramSlice = createSlice({
       genNodeIndex(state);
     },
     toggleRightPanel: (state, action) => {
-      console.log("current isShowRightPanel", state.flowState.isShowRightPanel);
       if (action?.payload?.force) state.flowState.isShowRightPanel = true;
       else state.flowState.isShowRightPanel = !state.flowState.isShowRightPanel;
     },
     setSettingItem: (state, action) => {
-      console.log("action", action);
       if (action.payload?.itemProps) {
         const node = state.flow.nodes.find((n) => {
           return n.id === action.payload?.itemProps?.id;
         });
         state.flowState.settingItem = node;
-
-        console.log("node", node);
       } // else state.flowState.settingItem = {};
     },
     setNodeName: (state, action) => {
       const { nodeIdx, name } = action.payload;
 
-      console.log("action.payload", action.payload);
       state.flow.nodes[nodeIdx].data.name = name;
     },
     setAction: (state, action) => {
       const { nodeIdx, actionIdx, newAction } = action.payload;
 
-      console.log("action.payload", action.payload);
       state.flow.nodes[nodeIdx].data.actions[actionIdx] = { ...newAction };
     },
     setActionButtonStyle: (state, action) => {
@@ -315,7 +301,7 @@ export const createDiagramSlice = createSlice({
     },
     setActionButtonIcon: (state, action) => {
       const { nodeIdx, actionIdx, icon_name } = action.payload;
-      console.log("setActionButtonIcon", action.payload);
+
       state.flow.nodes[nodeIdx].data.actions[actionIdx].icon_name = icon_name;
     },
   },
@@ -332,7 +318,7 @@ export const getActionsByNodeId =
   ({ nodeId }) =>
   (state) => {
     const [foundNode, nodeIdx] = findNode(state.createDiagram, nodeId);
-    // console.log("getActionsByNodeId", nodeId, foundNode);
+
     return [foundNode?.data?.actions, nodeIdx, foundNode];
   };
 

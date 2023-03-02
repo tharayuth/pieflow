@@ -251,13 +251,6 @@ function Flow() {
           });
         })
       ).then(() => {
-        console.log(
-          "changes",
-          changes,
-          markedNodesIDArray,
-          markedNodesID.current
-        );
-
         dispatch(setNodes({ changes }));
       });
     });

@@ -35,7 +35,6 @@ function RightPanel() {
   const isShowRightPanel = useSelector(getIsShowRightPanel);
 
   useEffect(() => {
-    console.log("settingItem", settingItem);
     if (settingItem?.id) {
       dispatch(toggleRightPanel({ force: true }));
     } else {

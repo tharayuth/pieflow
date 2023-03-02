@@ -47,9 +47,7 @@ function ActionNode(props) {
       }}
       onMouseEnter={() => setToolbarVisible(true)}
       onMouseLeave={() => setToolbarVisible(false)}
-      onClick={() => {
-        console.log("CLICK : ", "ActionNode", id);
-      }}
+      onClick={() => {}}
     >
       <div
         className="node-title1"
@@ -100,7 +98,7 @@ function ActionNode(props) {
           // style={{ background: "blue" }}
         >
           {/* <div style={{ background: "blue" }}>sss</div> */}
-          {console.log("data", data)}
+
           {data?.actions && Array(data?.actions) && data?.actions.length > 0
             ? data?.actions.map((action, actionIdx) => {
                 return (
@@ -111,22 +109,22 @@ function ActionNode(props) {
                       padding: 5,
                     }}
                   >
-                    <Popover
+                    {/* <Popover
                       placement="left"
                       trigger="hover"
                       style={{ border: "1px solid black" }}
                       // title={"text"}
                       content={<div>{action?.info}</div>}
                       // trigger="click"
+                    > */}
+                    <ButtonDynamic
+                      className={action?.styleName}
+                      size="small"
+                      icon_name={action?.icon_name}
                     >
-                      <ButtonDynamic
-                        className={action?.styleName}
-                        size="small"
-                        icon_name={action?.icon_name}
-                      >
-                        {action.label}
-                      </ButtonDynamic>
-                    </Popover>
+                      {action.label}
+                    </ButtonDynamic>
+                    {/* </Popover> */}
                     {/* <Button
                         className={action?.styleName}
                         size={"small"}

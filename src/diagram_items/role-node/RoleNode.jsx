@@ -33,7 +33,6 @@ function RoleNode(props) {
       //   border: props?.selected ? "1.5px solid #98DEE6" : "1px solid #0f548c",
       // }}
       onClick={() => {
-        console.log("CLICK : ", "RoleNode", id);
         // dispatch(setSettingItem({ itemProps: props }));
       }}
       onMouseEnter={() => setToolbarVisible(true)}

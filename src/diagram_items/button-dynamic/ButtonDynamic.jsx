@@ -28,7 +28,6 @@ function ButtonDynamic(props) {
 
   return (
     <Button {...props} icon={icon}>
-      {/* {console.log("action.icon_name", action.icon_name)} */}
       {/* {action.label} */}
     </Button>
   );

@@ -42,13 +42,9 @@ function SubNode(props) {
 
   useMemo(() => {
     setDiffXY({ x: position.x - xPos, y: position.y - yPos });
+  }, [xPos, yPos]);
 
-    console.log("diffXY", diffXY);
-  }, []);
-
-  useMemo(() => {
-    console.log("diffXY", diffXY);
-  }, [diffXY]);
+  useMemo(() => {}, [diffXY]);
 
   useEffect(() => {
     dispatch(
@@ -59,7 +55,7 @@ function SubNode(props) {
     );
   }, [position]);
 
-  return <div>sub node : {props.data.parent}</div>;
+  return <div>sub node </div>;
 }
 
 export default SubNode;

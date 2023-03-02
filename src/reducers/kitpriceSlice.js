@@ -34,11 +34,9 @@ const initialState = {
 const saveStateToLocal = (state) => {
   try {
     const serializedState = JSON.stringify(current(state));
-    
+
     localStorage.setItem("save_state", serializedState);
-  } catch (e) {
-    
-  }
+  } catch (e) {}
 };
 
 export const kitpriceSlice = createSlice({
@@ -46,7 +44,7 @@ export const kitpriceSlice = createSlice({
   initialState,
   reducers: {
     // increment: (state) => {
-    //     console.log(current(state)); //จะดูค่าใน state ต้องใช้ current(state)
+
     //     state.value += 1;
     // },
     setProductCalValue: (state, action) => {
@@ -84,7 +82,7 @@ export const kitpriceSlice = createSlice({
         return c ? c : false;
       });
       state.compareTabs[tabIdx].calValuesSorted = calValuesSorted;
-      
+
       state.compareTabs[tabIdx].bestPrice = Math.max(...calValuesArray);
       // if (!current(state).needSave) state.needSave = true;
     },
@@ -126,7 +124,6 @@ export const kitpriceSlice = createSlice({
     setProductPriceDetail: (state, action) => {
       const { tabIdx, idx, priceDetailObj } = action.payload;
       state.compareTabs[tabIdx].products[idx].priceDetail = priceDetailObj;
-      
 
       if (!current(state).needSave) state.needSave = true;
     },
@@ -134,7 +131,6 @@ export const kitpriceSlice = createSlice({
     selectTab: (state, action) => {
       const { tabIdx } = action.payload;
       state.selectingTab = tabIdx;
-      // console.log("state.selectingTab", current(state).selectingTab);
     },
 
     setTabTitle: (state, action) => {
@@ -189,10 +185,7 @@ export const kitpriceSlice = createSlice({
         const serializedState = localStorage.getItem("save_state");
         state.selectingTab = 0;
         state.compareTabs = JSON.parse(serializedState).compareTabs;
-        // console.log(JSON.parse(serializedState));
-      } catch (e) {
-        
-      }
+      } catch (e) {}
     },
   },
 });

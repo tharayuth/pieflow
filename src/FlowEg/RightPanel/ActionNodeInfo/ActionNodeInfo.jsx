@@ -111,8 +111,6 @@ function ActionNodeInfo() {
   const iconComponents = (actionIdx) => {
     const iconComponentsLocal = [];
     Object.entries(iconList).forEach(([key, value]) => {
-      // console.log("value", key, value);
-
       iconComponentsLocal.push(
         <div
           style={{ margin: "1px" }}
@@ -244,7 +242,6 @@ function ActionNodeInfo() {
       >
         {Array.isArray(actions) &&
           actions.map((action, actionIdx) => {
-            // console.log("action-", action);
             return (
               <div
                 key={actionIdx}
@@ -357,7 +354,7 @@ function ActionNodeInfo() {
                       (iconComponent) => iconComponent
                     )}
                     {/* {(Object.entries(iconList).forEach(([key, value]) => {
-                    console.log("value", key, value);
+
 
                     return <CheckboxChecked24Regular />;
                   })} */}
@@ -373,7 +370,6 @@ function ActionNodeInfo() {
                       }}
                       value={action.label}
                       onChange={(e) => {
-                        // console.log("e", e);
                         handleChange(e, actionIdx, "label");
                       }}
                     />

@@ -49,7 +49,6 @@ function StateNode(props) {
         paddingRight: 10,
       }}
       onClick={() => {
-        console.log("CLICK : ", "StateNode", id);
         // dispatch(setSettingItem({ itemProps: props }));
       }}
       onMouseEnter={() => setToolbarVisible(true)}
@@ -73,19 +72,6 @@ function StateNode(props) {
                 }
               }
             >
-              <Tooltip
-                content="เลือก sub ทั้งหมด"
-                relationship="description"
-                withArrow
-              >
-                <ToolbarButton
-                  appearance="primary"
-                  aria-label="Highlight"
-                  icon={<TextBold24Regular />}
-                  onClick={() => globalFunc.current.selectAll(props.id)}
-                />
-              </Tooltip>
-
               <Tooltip
                 content="เลือก sub ทั้งหมด"
                 relationship="description"
