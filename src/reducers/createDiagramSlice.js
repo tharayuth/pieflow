@@ -70,7 +70,7 @@ const initialState = {
         position: { x: 234, y: 353 },
         data: {
           title: "บันทึก",
-          parent: "node-2",
+          parent: "node-1",
           name: "Action",
           actions: [
             {
@@ -220,6 +220,12 @@ export const createDiagramSlice = createSlice({
 
       if (removeOrAdd) genNodeIndex(state);
     },
+
+    setNodePositionByNodeId: (state, action) => {
+      const { nodeId, position } = action.payload;
+      const [foundNode, nodeIdx] = findNode(state, nodeId);
+      state.flow.nodes[nodeIdx].position = { ...position };
+    },
     setEdges: (state, action) => {
       const { changes, params } = action.payload;
       if (!params) {
@@ -330,6 +336,18 @@ export const getActionsByNodeId =
     return [foundNode?.data?.actions, nodeIdx, foundNode];
   };
 
+export const getSelectByNodeID =
+  ({ nodeId }) =>
+  (state) =>
+    state.createDiagram.flow.nodes[state.createDiagram.flow.nodeIndex[nodeId]]
+      ?.selected;
+
+export const getPositionByNodeID =
+  ({ nodeId }) =>
+  (state) =>
+    state.createDiagram.flow.nodes[state.createDiagram.flow.nodeIndex[nodeId]]
+      ?.position;
+
 export const {
   setNodes,
   setEdges,
@@ -343,5 +361,6 @@ export const {
   setActionButtonIcon,
   setNodeName,
   createNodeIndex,
+  setNodePositionByNodeId,
 } = createDiagramSlice.actions;
 export default createDiagramSlice.reducer;
