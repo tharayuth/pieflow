@@ -72,13 +72,14 @@ const initialState = {
             {
               type: "button",
               label: "Approve",
+              styleName: "action-style3",
               info: "อนุมัติ",
             },
             {
               type: "button",
               label: "Not Approve",
               info: "ไม่อนุมัติ",
-              styleName: "action-style1",
+              styleName: "action-style4",
               iconName: null,
             },
           ],

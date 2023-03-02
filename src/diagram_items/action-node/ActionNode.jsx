@@ -2,20 +2,21 @@ import { useCallback, useState, useContext } from "react";
 import { Handle, Position, NodeToolbar } from "reactflow";
 import { useDispatch, useSelector } from "react-redux";
 
-import { FluentProvider, teamsLightTheme } from "@fluentui/react-components";
-import {
-  bundleIcon,
-  CalendarMonthFilled,
-  CalendarMonthRegular,
-} from "@fluentui/react-icons";
-import {
-  makeStyles,
-  shorthands,
-  useId,
-  Input,
-  Label,
-  Button,
-} from "@fluentui/react-components";
+// import {
+//   bundleIcon,
+//   CalendarMonthFilled,
+//   CalendarMonthRegular,
+// } from "@fluentui/react-icons";
+// import {
+//   makeStyles,
+//   shorthands,
+//   useId,
+//   Input,
+//   Label,
+//   Button,
+// } from "@fluentui/react-components";
+
+import { Popover } from "antd";
 
 import ButtonDynamic from "../button-dynamic/ButtonDynamic";
 
@@ -50,26 +51,39 @@ function ActionNode(props) {
         props?.selected ? "node-selected" : ""
       } shadow8 action-node`}
       style={{
-        display: "flex",
-        // backgroundColor: "yellow",
-        justifyContent: "center",
-        alignItems: "center",
-        paddingLeft: 10,
-        paddingRight: 10,
+        // display: "flex",
+        // background: "yellow",
+        padding: 0,
       }}
       onMouseEnter={() => setToolbarVisible(true)}
       onMouseLeave={() => setToolbarVisible(false)}
       onClick={() => {
         console.log("CLICK : ", "ActionNode", id);
-        // dispatch(setSettingItem({ itemProps: props }));
       }}
     >
-      {" "}
-      <FluentProvider theme={teamsLightTheme}>
+      <div
+        style={{
+          display: "flex",
+          // background: "black",
+          border: "1px solid black",
+        }}
+      >
+        sss
+      </div>
+      <div
+        style={{
+          display: "flex",
+          // backgroundColor: "yellow",
+          justifyContent: "center",
+          alignItems: "center",
+          paddingLeft: 10,
+          paddingRight: 10,
+        }}
+      >
         <NodeToolbar isVisible={toolbarVisible} position={Position.Top}>
           <div style={{ position: "absolute", bottom: -13, left: 50 }}>
             <button onClick={() => globalFunc.current.selectAll(props.id)}>
-              se
+              Se
             </button>
           </div>
         </NodeToolbar>
@@ -95,7 +109,9 @@ function ActionNode(props) {
           onClick={() => {
             // dispatch(setTest());
           }}
+          // style={{ background: "blue" }}
         >
+          {/* <div style={{ background: "blue" }}>sss</div> */}
           {data?.actions && Array(data?.actions) && data?.actions.length > 0
             ? actions.map((action, actionIdx) => {
                 return (
@@ -106,13 +122,22 @@ function ActionNode(props) {
                         padding: 5,
                       }}
                     >
-                      <ButtonDynamic
-                        className={action?.styleName}
-                        size="small"
-                        iconName={action?.iconName}
+                      <Popover
+                        placement="left"
+                        trigger="hover"
+                        style={{ border: "1px solid black" }}
+                        // title={"text"}
+                        content={<div>{action?.info}</div>}
+                        // trigger="click"
                       >
-                        {action.label}
-                      </ButtonDynamic>
+                        <ButtonDynamic
+                          className={action?.styleName}
+                          size="small"
+                          iconName={action?.iconName}
+                        >
+                          {action.label}
+                        </ButtonDynamic>
+                      </Popover>
                       {/* <Button
                         className={action?.styleName}
                         size={"small"}
@@ -126,6 +151,7 @@ function ActionNode(props) {
               })
             : data?.title}
         </div>
+
         <SourceHandle
           type="source"
           position={Position.Right}
@@ -157,7 +183,7 @@ function ActionNode(props) {
           isConnectable={isConnectable}
           id="bottom"
         />
-      </FluentProvider>
+      </div>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { useState, useCallback, useRef, useContext } from "react";
 
-import { Button, Space, Input, Collapse } from "antd";
+import { Button, Space, Input, Collapse, Popover } from "antd";
 
 import { useDispatch, useSelector } from "react-redux";
 // import { DefaultButton, PrimaryButton } from "@fluentui/react";
@@ -52,6 +52,7 @@ import {
   CloseCircleOutlined,
   CheckCircleOutlined,
   MenuOutlined,
+  InfoCircleOutlined,
 } from "@ant-design/icons";
 
 const { Panel } = Collapse;
@@ -330,7 +331,8 @@ function ActionNodeInfo() {
                   {/* <span style={{ color: "blue" }}>
                     Action{actionIdx + 1} :{" "}
                   </span> */}
-                  <MenuOutlined style={{ marginRight: 5 }} /> {action?.info}
+                  <InfoCircleOutlined style={{ marginRight: 5 }} />{" "}
+                  {action?.info}
                 </div>
                 {/* <div style={{ height: "15px" }}></div> */}
               </div>
