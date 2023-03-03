@@ -25,18 +25,12 @@ const handleStyle = { left: 10 };
 function ActionNode(props) {
   const { id, data, isConnectable } = props;
   const onChange = useCallback((evt) => {}, []);
-  const [toolbarVisible, setToolbarVisible] = useState(false);
   const dispatch = useDispatch();
-  // const selectingTab = useSelector(getSelectingTab);
-  // const needSave = useSelector(getNeedSave);
-  const globalFunc = useContext(GlobalFuncontext);
 
-  const [actions, nodeIdx] = useSelector(
-    getActionsByNodeId({ nodeId: props.id })
-  );
+  const [isMouseOver, setIsMouseOver] = useState(false);
 
   return (
-    <MainNode>
+    <MainNode id={id} data={data} setIsMouseOver={setIsMouseOver}>
       <div
         className={`${
           props?.selected ? "node-selected" : ""
@@ -47,8 +41,6 @@ function ActionNode(props) {
           // background: "yellow",
           padding: 0,
         }}
-        onMouseEnter={() => setToolbarVisible(true)}
-        onMouseLeave={() => setToolbarVisible(false)}
         onClick={() => {}}
       >
         <div
@@ -68,26 +60,30 @@ function ActionNode(props) {
             paddingRight: 10,
           }}
         >
-          <NodeToolbar isVisible={toolbarVisible} position={Position.Top}>
+          {/* <NodeToolbar isVisible={toolbarVisible} position={Position.Top}>
             <div style={{ position: "absolute", bottom: -13, left: 50 }}>
               <button onClick={() => globalFunc.current.selectAll(props.id)}>
                 Se
               </button>
             </div>
-          </NodeToolbar>
+          </NodeToolbar> */}
           <Handle
             type="target"
             id="left"
             position={Position.Left}
             isConnectable={isConnectable}
-            style={{
-              height: 12,
-              width: 0,
-              // left: -6,
-              borderRadius: 0,
-              backgroundColor: "#0f548c",
-              borderColor: "#0f548c",
-            }}
+            style={
+              isMouseOver
+                ? {
+                    height: 12,
+                    width: 0,
+                    // left: -6,
+                    borderRadius: 0,
+                    backgroundColor: "#0f548c",
+                    borderColor: "#0f548c",
+                  }
+                : { background: "none", border: "none" }
+            }
           />
           {/* <div>
         <label htmlFor="text">Text:</label>
@@ -145,15 +141,19 @@ function ActionNode(props) {
             position={Position.Right}
             id="right"
             isConnectable={isConnectable}
-            style={{
-              height: 12,
-              width: 0,
-              // right: -6,
-              borderRadius: 0,
-              backgroundColor: "#0f548c",
-              border: "1px solid #0f548c",
-              borderColor: "#0f548c",
-            }}
+            style={
+              isMouseOver
+                ? {
+                    height: 12,
+                    width: 0,
+                    // right: -6,
+                    borderRadius: 0,
+                    backgroundColor: "#0f548c",
+                    border: "1px solid #0f548c",
+                    borderColor: "#0f548c",
+                  }
+                : { background: "none", border: "none" }
+            }
             nodeId={props.id}
             nodeType={props.type}
             xPos={props.xPos}
@@ -161,11 +161,13 @@ function ActionNode(props) {
           />
           <Handle
             type="source"
+            style={isMouseOver ? {} : { background: "none", border: "none" }}
             position={Position.Top}
             isConnectable={isConnectable}
             id="top"
           />
           <Handle
+            style={isMouseOver ? {} : { background: "none", border: "none" }}
             type="source"
             position={Position.Bottom}
             isConnectable={isConnectable}

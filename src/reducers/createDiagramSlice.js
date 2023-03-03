@@ -1,4 +1,5 @@
 import { createSlice, current } from "@reduxjs/toolkit";
+import { ActionNodeInit, ActionSubNodeInit } from "./initNode";
 
 import ReactFlow, {
   applyEdgeChanges,
@@ -64,57 +65,9 @@ const initialState = {
     nodes: [
       stateNode,
       roleNode,
-      {
-        id: "node-subnode-1",
-        type: "SubNode",
-        position: { x: 234, y: 353 },
-        data: {
-          title: "บันทึก",
-          parent: "node-1",
-          name: "Action",
-          actions: [
-            {
-              type: "button",
-              label: "Approve",
-              styleName: "action-style3",
-              info: "อนุมัติ",
-            },
-            {
-              type: "button",
-              label: "Not Approve",
-              info: "ไม่อนุมัติ",
-              styleName: "action-style4",
-              icon_name: null,
-            },
-          ],
-          value: 123,
-        },
-      },
-      {
-        id: "node-2",
-        type: "ActionNode",
-        position: { x: 400, y: 100 },
-        data: {
-          title: "บันทึก",
-          name: "Action",
-          actions: [
-            {
-              type: "button",
-              label: "Approve",
-              styleName: "action-style3",
-              info: "อนุมัติ",
-            },
-            {
-              type: "button",
-              label: "Not Approve",
-              info: "ไม่อนุมัติ",
-              styleName: "action-style4",
-              icon_name: null,
-            },
-          ],
-          value: 123,
-        },
-      },
+      ActionNodeInit(crypto.randomUUID(), 400, 100),
+      ActionNodeInit(crypto.randomUUID(), 500, 200),
+      ActionSubNodeInit("node-1"),
       {
         id: "node-3",
         type: "StateNode",
@@ -179,22 +132,27 @@ const genNodeIndex = (state) => {
   });
 };
 
+const addActionNode = (state) => {
+  // state.flow.nodeIndex = {}
+  // state.flow.nodes.map((node, idx) => {
+  //   state.flow.nodeIndex = { ...state.flow.nodeIndex, [node.id]: idx };
+  // });
+};
+
+const addSubNodeLocal = (state, parent, subNodeType) => {
+  // state.flow.nodeIndex = {}
+  // state.flow.nodes.map((node, idx) => {
+  //   state.flow.nodeIndex = { ...state.flow.nodeIndex, [node.id]: idx };
+  // });
+};
+
 export const createDiagramSlice = createSlice({
   name: "createDiagram",
   initialState,
   reducers: {
-    // setCalTxt: (state, action) => {
-    //   const { tabIdx, idx, calTxt } = action.payload;
-    //   state.compareTabs[tabIdx].products[idx].calTxt = calTxt;
-    // },
-
-    // setFlowInstance: (state, action) => {
-    //   const { reactFlowInstance } = action.payload;
-    //   state.flow.flowInstance = reactFlowInstance;
-    // },
+    addSubNode: (state, action) => {},
 
     createNodeIndex: (state, action) => {
-      // const { changes } = action.payload;
       genNodeIndex(state);
     },
 
@@ -304,6 +262,20 @@ export const createDiagramSlice = createSlice({
 
       state.flow.nodes[nodeIdx].data.actions[actionIdx].icon_name = icon_name;
     },
+    createActionNode: (state, action) => {
+      const { id, x, y } = action.payload;
+
+      state.flow.nodes = [
+        ...current(state.flow.nodes),
+        ActionNodeInit(id, x, y),
+      ];
+      genNodeIndex(state);
+    },
+    createActionSubNode: (state, action) => {
+      const { nodeIdx, actionIdx, icon_name } = action.payload;
+      state.flow.nodes[nodeIdx].data.actions[actionIdx].icon_name = icon_name;
+      genNodeIndex(state);
+    },
   },
 });
 
@@ -348,5 +320,6 @@ export const {
   setNodeName,
   createNodeIndex,
   setNodePositionByNodeId,
+  createActionNode,
 } = createDiagramSlice.actions;
 export default createDiagramSlice.reducer;

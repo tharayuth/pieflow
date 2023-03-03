@@ -17,6 +17,7 @@ import ReactFlow, {
   useEdgesState,
   useKeyPress,
   Panel,
+  ReactFlowProvider,
 } from "reactflow";
 import "reactflow/dist/style.css";
 
@@ -36,6 +37,7 @@ import {
   toggleRightPanel,
   getIsShowRightPanel,
   createNodeIndex,
+  createActionNode,
 } from "../reducers/createDiagramSlice";
 
 import { GlobalFuncontext } from "../utils/GlobalFuncontext";
@@ -72,6 +74,9 @@ function Flow() {
   const nodes = useSelector(getNodes);
   const edges = useSelector(getEdges);
   // const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+
+  const reactFlowWrapper = useRef(null);
+  const [reactFlowInstance, setReactFlowInstance] = useState(null);
 
   const globalFunc = useContext(GlobalFuncontext);
 
@@ -286,98 +291,166 @@ function Flow() {
   );
 
   const onInit = (reactFlowInstance) => {
+    setReactFlowInstance(reactFlowInstance);
     flow1.current = reactFlowInstance;
-
-    flow1.current.test = () => {
-      alert("his");
-    };
   };
 
   useEffect(() => {
     globalFunc.current = { ...globalFunc.current, selectAll };
   }, []);
 
+  const onDragStart = (event, nodeType) => {
+    event.dataTransfer.setData("application/reactflow", nodeType);
+    event.dataTransfer.effectAllowed = "move";
+
+    console.log(nodeType, event);
+  };
+
+  const onDragOver = useCallback((event) => {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+  }, []);
+
+  const onDrop = useCallback(
+    async (event) => {
+      event.preventDefault();
+
+      const reactFlowBounds = reactFlowWrapper.current.getBoundingClientRect();
+      const type = event.dataTransfer.getData("application/reactflow");
+
+      // check if the dropped element is valid
+      if (typeof type === "undefined" || !type) {
+        return;
+      }
+
+      const position = reactFlowInstance.project({
+        x: event.clientX - reactFlowBounds.left,
+        y: event.clientY - reactFlowBounds.top,
+      });
+      // const newNode = {
+      //   id: "node-action-" + crypto.randomUUID(),
+      //   type,
+      //   position,
+      //   data: { label: `${type} node` },
+      // };
+
+      console.log("newNode", {
+        id: "node-action-" + crypto.randomUUID(),
+        x: position.x,
+        y: position.y,
+      });
+
+      dispatch(
+        createActionNode({
+          id: "node-action-" + crypto.randomUUID(),
+          x: position.x,
+          y: position.y,
+        })
+      );
+
+      // let nodeProps = {
+      //   id: "node-action-" + crypto.randomUUID(),
+      //   type: "ActionNode",
+      //   position,
+      //   data: {
+      //     // value: 123,
+      //     title: "Action",
+      //   },
+      // };
+
+      // await reactFlowInstance.addNodes(nodeProps);
+      // setNodes((nds) => nds.concat(newNode));
+    },
+    [reactFlowInstance]
+  );
+
   return (
-    <div style={{ height: "100%", width: "100%" }}>
-      <ReactFlow
-        // fitView
-        nodes={nodes}
-        edges={edges}
-        onEdgesChange={onEdgesChangeLocal}
-        onNodesChange={onNodesChange}
-        onConnect={onConnect}
-        nodeTypes={nodeTypes}
-        edgeTypes={edgeTypes}
-        proOptions={{ hideAttribution: true }}
-        defaultEdgeOptions={defaultEdgeOptions}
-        snapToGrid={true}
-        snapGrid={snapGrid}
-        onInit={onInit}
-      >
-        <FluentProvider theme={teamsLightTheme}>
-          <Background />
-          <Controls />
-          <div style={{ position: "absolute", left: 10, top: 10, zIndex: 4 }}>
-            <div>
-              <label htmlFor="ishidden">
-                isHidden
-                <input
-                  id="ishidden"
-                  type="checkbox"
-                  // checked={hidden}
-                  // onChange={(event) => setHidden(event.target.checked)}
-                  className="react-flow__ishidden"
-                />
-                <button
-                  onClick={() => {
-                    console.log("getEdges1", flow1.current.getEdges());
-                  }}
-                >
-                  getEdges
-                </button>
-                <button
-                  onClick={() => {
-                    console.log("getNodes", flow1.current.getNodes());
-                  }}
-                >
-                  getNodes
-                </button>
-                <Button
-                  appearance="primary"
-                  size="small"
-                  onClick={() => {
-                    console.log("Message from client2");
-                    messageService.create({
-                      text: "Message from client2",
-                    });
-                  }}
-                >
-                  Save
-                </Button>
-                <Button
-                  appearance="primary"
-                  size="small"
-                  onClick={() => {
-                    selectAll();
-                  }}
-                >
-                  Sub
-                </Button>
-              </label>
-            </div>
-          </div>{" "}
-          {/* <Panel position="top-right">
-            <div
-              // style={{ border: "1px solid blue", width: 100, height: "50%" }}
-              onClick={() => {
-                dispatch(toggleRightPanel());
-              }}
+    <div style={{ height: "100%", width: "100%", userSelect: "none" }}>
+      <div className="dndflow">
+        <ReactFlowProvider>
+          <div className="reactflow-wrapper" ref={reactFlowWrapper}>
+            <ReactFlow
+              // fitView
+              nodes={nodes}
+              edges={edges}
+              onEdgesChange={onEdgesChangeLocal}
+              onNodesChange={onNodesChange}
+              onConnect={onConnect}
+              nodeTypes={nodeTypes}
+              edgeTypes={edgeTypes}
+              proOptions={{ hideAttribution: true }}
+              defaultEdgeOptions={defaultEdgeOptions}
+              snapToGrid={true}
+              snapGrid={snapGrid}
+              onInit={onInit}
+              onDrop={onDrop}
+              onDragOver={onDragOver}
             >
-              Haha
-            </div>
-          </Panel> */}
-        </FluentProvider>
-      </ReactFlow>
+              {/* <FluentProvider theme={teamsLightTheme}> */}
+              <Background />
+              <Controls />
+              <Panel position="top-left">
+                <div style={{ display: "flex", alignItems: "center" }}>
+                  {/* isHidden
+              <input
+                id="ishidden"
+                type="checkbox"
+                // checked={hidden}
+                // onChange={(event) => setHidden(event.target.checked)}
+                className="react-flow__ishidden"
+              /> */}
+                  <button
+                    onClick={() => {
+                      console.log("getEdges1", flow1.current.getEdges());
+                    }}
+                  >
+                    getEdges
+                  </button>
+                  <button
+                    onClick={() => {
+                      console.log("getNodes", flow1.current.getNodes());
+                    }}
+                  >
+                    getNodes
+                  </button>
+                  <Button
+                    appearance="primary"
+                    size="small"
+                    onClick={() => {
+                      console.log("Message from client2");
+                      messageService.create({
+                        text: "Message from client2",
+                      });
+                    }}
+                  >
+                    Save
+                  </Button>
+                  {/* <Button
+                appearance="primary"
+                size="small"
+                onClick={() => {
+                  selectAll();
+                }}
+              >
+                Sub
+              </Button> */}
+                  <div
+                    style={{ border: "1px solid blue" }}
+                    onDragStart={(event) => onDragStart(event, "Action")}
+                    draggable
+                  >
+                    Action
+                  </div>
+                </div>
+              </Panel>
+              <div
+                style={{ position: "absolute", left: 10, top: 10, zIndex: 4 }}
+              ></div>{" "}
+              {/* </FluentProvider> */}
+            </ReactFlow>
+          </div>
+        </ReactFlowProvider>
+      </div>
     </div>
   );
 }
