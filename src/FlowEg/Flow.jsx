@@ -23,8 +23,10 @@ import "reactflow/dist/style.css";
 
 import "../css/reactflow.css";
 
+import { Button, Space, Input, Collapse, Popover } from "antd";
+
 import { FluentProvider, teamsLightTheme } from "@fluentui/react-components";
-import { Button } from "@fluentui/react-components";
+// import { Button } from "@fluentui/react-components";
 
 import {
   setNodes,
@@ -38,6 +40,7 @@ import {
   getIsShowRightPanel,
   createNodeIndex,
   createActionNode,
+  getFlow,
 } from "../reducers/createDiagramSlice";
 
 import { GlobalFuncontext } from "../utils/GlobalFuncontext";
@@ -73,6 +76,7 @@ function Flow() {
   const dispatch = useDispatch();
   const nodes = useSelector(getNodes);
   const edges = useSelector(getEdges);
+  const flow = useSelector(getFlow);
   // const [edges, setEdges, onEdgesChange] = useEdgesState([]);
 
   const reactFlowWrapper = useRef(null);
@@ -85,12 +89,13 @@ function Flow() {
   // const cmdAndVPressed = useKeyPress(["Meta+v", "Strg+v"]);
   // const messageService2 = useRef();
 
-  // const socket = io("http://localhost:3030");
-  // const fclient = feathers();
-  // fclient.configure(socketio(socket));
-  // fclient.configure(authentication());
-  // const messageService = fclient.service("messages");
-
+  const socket = io("http://localhost:3030");
+  const fclient = feathers();
+  fclient.configure(socketio(socket));
+  fclient.configure(authentication());
+  const messageService = fclient.service("messages");
+  const workflowService = fclient.service("workflow");
+  const authen = fclient.service("authentication");
   // useEffect(() => {
   //   // if(globalFunc.fclient)
   //   // if (globalFunc?.fclient) {
@@ -133,6 +138,39 @@ function Flow() {
     console.log("Allnode", nodes);
     dispatch(createNodeIndex());
   }, []);
+
+  useEffect(() => {
+    reAuthenticate();
+  }, []);
+
+  const reAuthenticate = async () => {
+    console.log("reAuthenticate");
+    console.log(
+      "getAccessToken",
+      await fclient.authentication.getAccessToken()
+    );
+    try {
+      await fclient.authentication.reAuthenticate();
+
+      console.log("reAuthenticate1");
+    } catch (e) {
+      console.log("reAuthenticate", e);
+    }
+  };
+  const login = async () => {
+    try {
+      // Authenticate with the local email/password strategy
+      await fclient.authentication.authenticate({
+        strategy: "local",
+        email: "kai@gmail.com",
+        password: "12345",
+      });
+      // Show e.g. logged in dashboard page
+    } catch (e) {
+      // Show login page (potentially with `e.message`)
+      console.error("Authentication error", e);
+    }
+  };
 
   const findMessage = async () => {
     const findMessage = await messageService.find({ query: {} });
@@ -394,18 +432,69 @@ function Flow() {
                 className="react-flow__ishidden"
               /> */}
                   <button onClick={() => {}}>getEdges</button>
-                  <button onClick={() => {}}>getNodes</button>
+                  <button onClick={() => {}}>getNodes</button>{" "}
                   <Button
                     appearance="primary"
                     size="small"
                     onClick={() => {
-                      messageService.create({
-                        text: "Message from client2",
+                      console.log("login");
+                      login();
+                    }}
+                  >
+                    Login
+                  </Button>
+                  <Button
+                    appearance="primary"
+                    size="small"
+                    onClick={async () => {
+                      console.log("reAuthenticate");
+                      try {
+                        await fclient.authentication.reAuthenticate();
+
+                        console.log("reAuthenticate1");
+                      } catch (e) {
+                        console.log("reAuthenticate2", e);
+                      }
+                    }}
+                  >
+                    ReAuthen
+                  </Button>
+                  <Button
+                    appearance="primary"
+                    size="small"
+                    onClick={async () => {
+                      console.log(
+                        "getAccessToken",
+                        await fclient.authentication.getAccessToken()
+                      );
+                    }}
+                  >
+                    Show Token
+                  </Button>
+                  <Button
+                    appearance="primary"
+                    size="small"
+                    onClick={async () => {
+                      workflowService.on("created", (message) => {
+                        console.log("create", message);
+                      });
+                    }}
+                  >
+                    On Create
+                  </Button>
+                  <Button
+                    appearance="primary"
+                    size="small"
+                    onClick={() => {
+                      console.log("create");
+                      workflowService.create({
+                        flow,
                       });
                     }}
                   >
                     Save
                   </Button>
+                  -----
                   {/* <Button
                 appearance="primary"
                 size="small"

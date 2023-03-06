@@ -3,6 +3,8 @@ import { useState, useCallback, useRef, useContext } from "react";
 
 import { Button, Space, Input, Collapse, Popover } from "antd";
 
+import { Handle, Position, useReactFlow, NodeToolbar } from "reactflow";
+
 import { useDispatch, useSelector } from "react-redux";
 // import { DefaultButton, PrimaryButton } from "@fluentui/react";
 
@@ -43,6 +45,8 @@ import {
   setActionButtonStyle,
   setActionButtonIcon,
   setNodeName,
+  actionNodeAddAction,
+  actionNodeRemoveAction,
 } from "../../../reducers/createDiagramSlice";
 
 import { GlobalFuncontext } from "../../../utils/GlobalFuncontext";
@@ -56,7 +60,9 @@ import {
   InfoCircleOutlined,
   ThunderboltOutlined,
   EditOutlined,
+  PlusOutlined,
 } from "@ant-design/icons";
+import DeleteButton from "./DeleteButton";
 
 const { Panel } = Collapse;
 const { TextArea } = Input;
@@ -232,10 +238,6 @@ function ActionNodeInfo() {
       </div>
       <div
         style={{
-          // height: 200,
-          // border: "1px solid #424242",
-          // background: "#115ea3",
-          // color: "white",
           fontSize: "0.9em",
           padding: 5,
         }}
@@ -256,12 +258,6 @@ function ActionNodeInfo() {
                   // border: actionIdx == editingStyle ? "1px dashed grey" : null,
                 }}
               >
-                {/* <Divider
-                  style={{
-                    marginBottom: 10,
-                  }}
-                >{`${action.info}`}</Divider> */}
-
                 <div
                   style={{
                     width: "100%",
@@ -284,13 +280,6 @@ function ActionNodeInfo() {
                   >
                     {action.label}
                   </ButtonDynamic>
-                  {/* <Button
-                    // style={{ ...action?.style }}
-                    className={action?.styleName}
-                    icon={action?.icon_name ? iconList24[action.icon_name] : null}
-                  >
-                    {action.label}
-                  </Button> */}
                 </div>
                 {/* <div className="hide-wrapper"> */}
                 <div
@@ -404,9 +393,39 @@ function ActionNodeInfo() {
                   {action?.info}
                 </div>
                 {/* <div style={{ height: "15px" }}></div> */}
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "flex-end",
+                    paddingTop: 5,
+                  }}
+                >
+                  <DeleteButton
+                    size="small"
+                    className="action-style4"
+                    type="primary"
+                    style={{ fontSize: "0.9em" }}
+                    danger
+                    onClick={() => {
+                      dispatch(actionNodeRemoveAction({ nodeIdx, actionIdx }));
+                    }}
+                  />
+                </div>
               </div>
             );
           })}
+
+        <Button
+          size="small"
+          icon={<PlusOutlined />}
+          style={{ alignItems: "center" }}
+          onClick={() => {
+            dispatch(actionNodeAddAction({ nodeIdx }));
+            // const reactFlowInstance = useReactFlow();
+          }}
+        >
+          Add action
+        </Button>
       </div>
     </>
   );

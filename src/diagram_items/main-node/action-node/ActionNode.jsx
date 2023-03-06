@@ -1,4 +1,4 @@
-import { useCallback, useState, useContext } from "react";
+import { useCallback, useState, useContext, useRef, useEffect } from "react";
 import { Handle, Position, NodeToolbar } from "reactflow";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -11,6 +11,7 @@ import { ThunderboltOutlined } from "@ant-design/icons";
 import {
   setSettingItem,
   getActionsByNodeId,
+  actionNodeAddAction,
 } from "../../../reducers/createDiagramSlice";
 import "./action-node.css";
 import "../../../css/fluent.css";
@@ -19,15 +20,41 @@ import "../../../css/global.css";
 import SourceHandle from "../../node-handle/SourceHandle";
 import { GlobalFuncontext } from "../../../utils/GlobalFuncontext";
 import MainNode from "../MainNode";
+import CustomHandle from "./CustomHandle";
 
 const handleStyle = { left: 10 };
 
 function ActionNode(props) {
   const { id, data, isConnectable } = props;
+
+  // const [localData, setLocalData] = useState(null);
+  const [arrayHandles, setArrayHandles] = useState(null);
   const onChange = useCallback((evt) => {}, []);
   const dispatch = useDispatch();
 
+  const [divH, setDivH] = useState(null);
+
+  const nodeDivRef = useRef(null);
+
   const [isMouseOver, setIsMouseOver] = useState(false);
+
+  useEffect(() => {
+    if (data?.actions) {
+      setDivH(null);
+      setTimeout(() => {
+        setDivH(nodeDivRef.current?.clientHeight);
+      }, 100);
+    }
+  }, [data]);
+
+  // useEffect(() => {
+  //   setTimeout(() => {
+  //     if (data?.actions?.length > 0) {
+  //     } else {
+  //       if (data?.actions) dispatch(actionNodeAddAction({ nodeIdx: id }));
+  //     }
+  //   }, 1000);
+  // }, []);
 
   return (
     <MainNode
@@ -35,8 +62,10 @@ function ActionNode(props) {
       data={data}
       nodeProps={props}
       setIsMouseOver={setIsMouseOver}
+      nodeDivRef={nodeDivRef}
     >
       <div
+        ref={nodeDivRef}
         className={`shadow8 action-node`}
         style={{
           position: "relative",
@@ -49,7 +78,7 @@ function ActionNode(props) {
       >
         <div
           className="node-title1"
-          style={{ position: "absolute", top: -30, background: "white" }}
+          style={{ position: "absolute", top: -20, background: "white" }}
         >
           <ThunderboltOutlined />
           {data?.name}
@@ -139,8 +168,27 @@ function ActionNode(props) {
                 })
               : data?.title}
           </div>
+          <>
+            {data.actions.map((action, idx) => (
+              <CustomHandle
+                type="source"
+                position={Position.Right}
+                id={`action-${idx}`}
+                style={{
+                  top:
+                    Math.round(
+                      (35 * data.actions.length) / data.actions.length
+                    ) *
+                      idx +
+                    18,
+                  // background: "#555",
+                }}
+                isConnectable={true}
+              />
+            ))}
+          </>
 
-          <SourceHandle
+          {/* <SourceHandle
             type="source"
             position={Position.Right}
             id="right"
@@ -155,14 +203,16 @@ function ActionNode(props) {
                     backgroundColor: "#0f548c",
                     border: "1px solid #0f548c",
                     borderColor: "#0f548c",
+                    top: "auto",
                   }
-                : { background: "none", border: "none" }
+                : { background: "none", border: "none", top: "auto" }
             }
-            nodeId={props.id}
-            nodeType={props.type}
-            xPos={props.xPos}
-            yPos={props.yPos}
-          />
+            // nodeId={props.id}
+            // nodeType={props.type}
+            // xPos={props.xPos}
+            // yPos={props.yPos}
+          /> */}
+
           <Handle
             type="source"
             style={isMouseOver ? {} : { background: "none", border: "none" }}

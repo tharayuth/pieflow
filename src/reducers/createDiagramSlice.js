@@ -1,5 +1,5 @@
 import { createSlice, current } from "@reduxjs/toolkit";
-import { ActionNodeInit, ActionSubNodeInit } from "./initNode";
+import { ActionNodeInit, ActionSubNodeInit, ActionInit } from "./initNode";
 
 import ReactFlow, {
   applyEdgeChanges,
@@ -90,15 +90,6 @@ const initialState = {
           },
         },
       },
-      {
-        id: "node-4",
-        type: "ActionNode",
-        position: { x: 800, y: 100 },
-        data: {
-          value: 123,
-          title: "อนุมัติ",
-        },
-      },
     ],
     edges: [],
   },
@@ -130,13 +121,6 @@ const genNodeIndex = (state) => {
   state.flow.nodes.map((node, idx) => {
     state.flow.nodeIndex = { ...current(state).flow.nodeIndex, [node.id]: idx };
   });
-};
-
-const addSubNodeLocal = (state, parent, subNodeType) => {
-  // state.flow.nodeIndex = {}
-  // state.flow.nodes.map((node, idx) => {
-  //   state.flow.nodeIndex = { ...state.flow.nodeIndex, [node.id]: idx };
-  // });
 };
 
 export const createDiagramSlice = createSlice({
@@ -278,9 +262,29 @@ export const createDiagramSlice = createSlice({
       state.flow.nodes[nodeIdx].data.actions[actionIdx].icon_name = icon_name;
       genNodeIndex(state);
     },
+    actionNodeAddAction: (state, action) => {
+      let { nodeIdx } = action.payload;
+
+      const currentActions = current(state).flow.nodes[nodeIdx].data.actions;
+
+      state.flow.nodes[nodeIdx].data.actions = [
+        ...currentActions,
+        ActionInit("action-" + crypto.randomUUID()),
+      ];
+    },
+
+    actionNodeRemoveAction: (state, action) => {
+      let { nodeIdx, actionIdx } = action.payload;
+
+      let currentActions = [...current(state).flow.nodes[nodeIdx].data.actions];
+      currentActions.splice(actionIdx, 1);
+
+      state.flow.nodes[nodeIdx].data.actions = [...currentActions];
+    },
   },
 });
 
+export const getFlow = (state) => state.createDiagram.flow;
 export const getNodes = (state) => state.createDiagram.flow.nodes;
 export const getEdges = (state) => state.createDiagram.flow.edges;
 export const getSettingItem = (state) =>
@@ -323,5 +327,7 @@ export const {
   createNodeIndex,
   setNodePositionByNodeId,
   createActionNode,
+  actionNodeAddAction,
+  actionNodeRemoveAction,
 } = createDiagramSlice.actions;
 export default createDiagramSlice.reducer;

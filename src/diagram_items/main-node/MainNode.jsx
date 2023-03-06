@@ -15,6 +15,8 @@ function MainNode(props) {
   const { data, isConnectable, id, nodeProps } = props;
   // const nodeId = useNodeId();
 
+  const [localData, setLocalData] = useState(null);
+
   // const reactFlowInstance = useReactFlow();
   const [toolbarVisible, setToolbarVisible] = useState(false);
 
@@ -23,16 +25,15 @@ function MainNode(props) {
   const onChange = useCallback((evt) => {}, []);
 
   const dispatch = useDispatch();
-  // const selectingTab = useSelector(getSelectingTab);
-  // const needSave = useSelector(getNeedSave);
 
   // useEffect(() => {
-  //
-  // }, [props]);
+  //   setLocalData(null);
+  //   setTimeout(() => {
+  //     setLocalData(data);
+  //   }, 100);
+  // }, [data]);
 
-  const showNodeInfo = () => {
-    console.log("Node Info :", id, data);
-  };
+  const showNodeInfo = () => {};
 
   return (
     <div
