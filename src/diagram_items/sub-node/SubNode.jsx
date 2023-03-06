@@ -41,18 +41,19 @@ function SubNode(props) {
   const position = useSelector(getPositionByNodeID({ nodeId: data.parent }));
 
   useMemo(() => {
-    setDiffXY({ x: position.x - xPos, y: position.y - yPos });
+    setDiffXY({ x: position?.x - xPos, y: position?.y - yPos });
   }, [xPos, yPos]);
 
   useMemo(() => {}, [diffXY]);
 
   useEffect(() => {
-    dispatch(
-      setNodePositionByNodeId({
-        nodeId: id,
-        position: { x: position.x - diffXY.x, y: position.y - diffXY.y },
-      })
-    );
+    // if (position)
+    //   dispatch(
+    //     setNodePositionByNodeId({
+    //       nodeId: id,
+    //       position: { x: position?.x - diffXY.x, y: position?.y - diffXY.y },
+    //     })
+    //   );
   }, [position]);
 
   return <div>sub node </div>;

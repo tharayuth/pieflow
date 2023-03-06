@@ -97,7 +97,7 @@ function Flow() {
   //   // messageService = globalFunc.fclient.service("messages");
 
   //   messageService.on("created", (message) =>
-  //     console.log("Created a messageB", message)
+
   //   );
 
   //   messageService.create({
@@ -108,7 +108,6 @@ function Flow() {
 
   //   fclient.io.on("disconnect", (reason) => {
   //     // Show offline message
-  //     console.log("disconnect", reason);
   //   });
   //   // }
   // }, []);
@@ -183,7 +182,6 @@ function Flow() {
 
   useMemo(() => {
     if (flow1.current?.getEdges()) {
-      console.log("getEdges1", flow1.current.getEdges());
     }
   }, [edges]);
 
@@ -216,8 +214,6 @@ function Flow() {
   };
 
   const selectAll = async (clickedNodeId) => {
-    console.log("getNodes", flow1.current.getNodes());
-
     // const clickedNode = flow1.current.getNode(clickedNodeId);
 
     await flow1.current.setNodes(
@@ -302,8 +298,6 @@ function Flow() {
   const onDragStart = (event, nodeType) => {
     event.dataTransfer.setData("application/reactflow", nodeType);
     event.dataTransfer.effectAllowed = "move";
-
-    console.log(nodeType, event);
   };
 
   const onDragOver = useCallback((event) => {
@@ -399,25 +393,12 @@ function Flow() {
                 // onChange={(event) => setHidden(event.target.checked)}
                 className="react-flow__ishidden"
               /> */}
-                  <button
-                    onClick={() => {
-                      console.log("getEdges1", flow1.current.getEdges());
-                    }}
-                  >
-                    getEdges
-                  </button>
-                  <button
-                    onClick={() => {
-                      console.log("getNodes", flow1.current.getNodes());
-                    }}
-                  >
-                    getNodes
-                  </button>
+                  <button onClick={() => {}}>getEdges</button>
+                  <button onClick={() => {}}>getNodes</button>
                   <Button
                     appearance="primary"
                     size="small"
                     onClick={() => {
-                      console.log("Message from client2");
                       messageService.create({
                         text: "Message from client2",
                       });

@@ -12,11 +12,10 @@ import { setSettingItem } from "../../reducers/createDiagramSlice";
 import { GlobalFuncontext } from "../../utils/GlobalFuncontext";
 
 function MainNode(props) {
-  const { data, isConnectable, id } = props;
-  // console.log("render MainNode", id);
+  const { data, isConnectable, id, nodeProps } = props;
   // const nodeId = useNodeId();
 
-  const reactFlowInstance = useReactFlow();
+  // const reactFlowInstance = useReactFlow();
   const [toolbarVisible, setToolbarVisible] = useState(false);
 
   const globalFunc = useContext(GlobalFuncontext);
@@ -37,6 +36,7 @@ function MainNode(props) {
 
   return (
     <div
+      className={`${nodeProps?.selected ? "node-selected" : ""} `}
       style={{ position: "relative", fontSize: "0.9em" }}
       onClick={showNodeInfo}
       onMouseEnter={() => {

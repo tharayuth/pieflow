@@ -25,11 +25,14 @@ function StateNode(props) {
   const [isMouseOver, setIsMouseOver] = useState(false);
 
   return (
-    <MainNode id={id} data={data} setIsMouseOver={setIsMouseOver}>
+    <MainNode
+      id={id}
+      data={data}
+      nodeProps={props}
+      setIsMouseOver={setIsMouseOver}
+    >
       <div
-        className={`${
-          props?.selected ? "node-selected" : ""
-        } shadow8 state-node`}
+        className={`shadow8 state-node`}
         style={{
           display: "flex",
           // backgroundColor: "yellow",

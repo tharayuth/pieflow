@@ -30,16 +30,20 @@ function ActionNode(props) {
   const [isMouseOver, setIsMouseOver] = useState(false);
 
   return (
-    <MainNode id={id} data={data} setIsMouseOver={setIsMouseOver}>
+    <MainNode
+      id={id}
+      data={data}
+      nodeProps={props}
+      setIsMouseOver={setIsMouseOver}
+    >
       <div
-        className={`${
-          props?.selected ? "node-selected" : ""
-        } shadow8 action-node`}
+        className={`shadow8 action-node`}
         style={{
           position: "relative",
           // display: "flex",
           // background: "yellow",
-          padding: 0,
+          paddingTop: 5,
+          paddingButtom: 5,
         }}
         onClick={() => {}}
       >

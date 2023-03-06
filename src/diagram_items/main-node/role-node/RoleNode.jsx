@@ -26,12 +26,17 @@ function RoleNode(props) {
 
   const dispatch = useDispatch();
 
+  const [isMouseOver, setIsMouseOver] = useState(false);
+
   return (
-    <MainNode id={id} data={data}>
+    <MainNode
+      id={id}
+      data={data}
+      nodeProps={props}
+      setIsMouseOver={setIsMouseOver}
+    >
       <div
-        className={`${
-          props?.selected ? "node-selected" : ""
-        } shadow8 role-node`}
+        className={`shadow8 role-node`}
         // style={{
         //   border: props?.selected ? "1.5px solid #98DEE6" : "1px solid #0f548c",
         // }}

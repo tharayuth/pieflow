@@ -65,9 +65,9 @@ const initialState = {
     nodes: [
       stateNode,
       roleNode,
-      ActionNodeInit(crypto.randomUUID(), 400, 100),
-      ActionNodeInit(crypto.randomUUID(), 500, 200),
-      ActionSubNodeInit("node-1"),
+      // ActionNodeInit(crypto.randomUUID(), 400, 100),
+      // ActionNodeInit(crypto.randomUUID(), 500, 200),
+      // ActionSubNodeInit("xccxxc", "node-1", 433, 255),
       {
         id: "node-3",
         type: "StateNode",
@@ -128,15 +128,8 @@ const findNode = (state, nodeId) => {
 const genNodeIndex = (state) => {
   // state.flow.nodeIndex = {}
   state.flow.nodes.map((node, idx) => {
-    state.flow.nodeIndex = { ...state.flow.nodeIndex, [node.id]: idx };
+    state.flow.nodeIndex = { ...current(state).flow.nodeIndex, [node.id]: idx };
   });
-};
-
-const addActionNode = (state) => {
-  // state.flow.nodeIndex = {}
-  // state.flow.nodes.map((node, idx) => {
-  //   state.flow.nodeIndex = { ...state.flow.nodeIndex, [node.id]: idx };
-  // });
 };
 
 const addSubNodeLocal = (state, parent, subNodeType) => {
@@ -173,8 +166,10 @@ export const createDiagramSlice = createSlice({
 
     setNodePositionByNodeId: (state, action) => {
       const { nodeId, position } = action.payload;
-      const [foundNode, nodeIdx] = findNode(state, nodeId);
-      state.flow.nodes[nodeIdx].position = { ...position };
+      if (position) {
+        const [foundNode, nodeIdx] = findNode(state, nodeId);
+        state.flow.nodes[nodeIdx].position = { ...position };
+      }
     },
     setEdges: (state, action) => {
       const { changes, params } = action.payload;
@@ -266,10 +261,17 @@ export const createDiagramSlice = createSlice({
       const { id, x, y } = action.payload;
 
       state.flow.nodes = [
-        ...current(state.flow.nodes),
+        ...current(state).flow.nodes,
         ActionNodeInit(id, x, y),
       ];
       genNodeIndex(state);
+
+      // state.flow.nodes = [
+      //   ...current(state).flow.nodes,
+      //   ActionSubNodeInit("node-action-" + crypto.randomUUID(), id, x, y - 20),
+      // ];
+
+      // genNodeIndex(state);
     },
     createActionSubNode: (state, action) => {
       const { nodeIdx, actionIdx, icon_name } = action.payload;

@@ -1,6 +1,6 @@
 export const ActionNodeInit = (id, x, y) => {
   return {
-    id: "node-action-" + id,
+    id,
     type: "ActionNode",
     position: { x, y },
     data: {
@@ -25,16 +25,16 @@ export const ActionNodeInit = (id, x, y) => {
   };
 };
 
-export const ActionSubNodeInit = (parent) => {
+export const ActionSubNodeInit = (id, parent, x, y) => {
   return {
-    id: "node-action-subnode" + crypto.randomUUID(),
+    id,
     type: "SubNode",
-    position: { x: 100, y: 200 },
+    position: { x, y },
     data: {
       subNodeType: "action-name",
-      title: "บันทึก",
+      title: "name",
       parent: parent,
-      name: "ActionSubNode",
+      name: "name",
     },
   };
 };
