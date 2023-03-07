@@ -30,15 +30,6 @@ import "../../../css/global.css";
 import ButtonDynamic from "../../../diagram_items/button-dynamic/ButtonDynamic";
 
 import {
-  setNodes,
-  getNodes,
-  setEdges,
-  getEdges,
-  setFlowInstance,
-  copyNodeToClipboard,
-  pasteNodeFromClipboard,
-  toggleRightPanel,
-  getIsShowRightPanel,
   getSettingItem,
   getActionsByNodeId,
   setAction,
@@ -47,6 +38,7 @@ import {
   setNodeName,
   actionNodeAddAction,
   actionNodeRemoveAction,
+  toggleEditingAction,
 } from "../../../reducers/createDiagramSlice";
 
 import { Clock24Regular } from "@fluentui/react-icons";
@@ -92,7 +84,7 @@ function ActionNodeInfo() {
 
   const settingItem = useSelector(getSettingItem);
 
-  const [editingStyle, setEditingStyle] = useState(false);
+  // const [action?.editingAction, setEditingStyle] = useState(false);
   const [editingName, setEditingName] = useState(false);
 
   const [actions, nodeIdx, node] = useSelector(
@@ -246,13 +238,13 @@ function ActionNodeInfo() {
                 key={actionIdx}
                 style={{
                   border: `2px solid ${
-                    editingStyle === actionIdx ? "#71afe5" : "#E5E5E5"
+                    action?.editingAction ? "#71afe5" : "#E5E5E5"
                   }`,
                   borderRadius: 5,
                   padding: 10,
                   marginBottom: 10,
-                  background: `${editingStyle === actionIdx ? "#ebf3fc" : ""}`,
-                  // border: actionIdx == editingStyle ? "1px dashed grey" : null,
+                  background: `${action?.editingAction ? "#ebf3fc" : ""}`,
+                  // border: actionIdx == action?.editingAction ? "1px dashed grey" : null,
                 }}
               >
                 <div
@@ -269,9 +261,10 @@ function ActionNodeInfo() {
                     className={action?.styleName}
                     icon_name={action?.icon_name}
                     onClick={() => {
-                      if (actionIdx !== editingStyle)
-                        setEditingStyle(actionIdx);
-                      else setEditingStyle(null);
+                      // if (actionIdx !== action?.editingAction)
+                      //   setEditingStyle(actionIdx);
+                      // else setEditingStyle(null);
+                      dispatch(toggleEditingAction({ nodeIdx, actionIdx }));
                     }}
                     // icon={action?.icon_name ? iconList24[action.icon_name] : null}
                   >
@@ -280,9 +273,9 @@ function ActionNodeInfo() {
                 </div>
                 {/* <div className="hide-wrapper"> */}
                 <div
-                  className={editingStyle !== actionIdx ? "hide" : "unhide"}
+                  className={action?.editingAction ? "unhide" : "hide"}
                   // style={{
-                  //   display: editingStyle !== actionIdx ? "none" : "",
+                  //   display: action?.editingAction !== actionIdx ? "none" : "",
                   //   marginTop: 20,
                   // }}
                 >
@@ -378,7 +371,7 @@ function ActionNodeInfo() {
                 <div
                   style={{
                     // border: "1px dashed grey",
-                    display: editingStyle === actionIdx ? "none" : null,
+                    display: action?.editingAction ? "none" : null,
                     marginTop: "5px",
                     padding: 2,
                   }}
@@ -392,7 +385,7 @@ function ActionNodeInfo() {
                 {/* <div style={{ height: "15px" }}></div> */}
                 <div
                   style={{
-                    display: "flex",
+                    display: action?.editingAction ? "flex" : "none",
                     justifyContent: "flex-end",
                     paddingTop: 5,
                   }}

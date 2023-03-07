@@ -2,31 +2,39 @@ import { useState, useRef, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import ReactFlow, { ReactFlowProvider, useReactFlow } from "reactflow";
 
-import reactLogo from "./assets/react.svg";
-import "./App.css";
-import "./css/reactflow.css";
+// import reactLogo from "./assets/react.svg";
+// import "./App.css";
+// import "./css/reactflow.css";
 
 import io from "socket.io-client";
 import { feathers } from "@feathersjs/feathers";
 import socketio from "@feathersjs/socketio-client";
 import authentication from "@feathersjs/authentication-client";
 
-const socket = io("http://localhost:3030");
-// const fclient = feathers();
-// fclient.configure(socketio(socket));
-// fclient.configure(authentication());
+import workflow from "./workflow";
 
-// const messageService = fclient.service("messages");
-// const workflowService = fclient.service("workflow");
-// const authen = fclient.service("authentication");
+const socket = io("http://localhost:3030");
 
 function FeatherConn({ g }) {
   const [isConnected, setIsConnected] = useState(false);
 
   const fclient = useRef();
-  fclient.current = feathers();
-  fclient.current.configure(socketio(socket));
-  fclient.current.configure(authentication());
+  let client = fclient.current;
+  client = feathers();
+  client.configure(socketio(socket));
+  client.configure(authentication());
+
+  const messageService = client.service("messages");
+  const workflowService = client.service("workflow");
+  const authen = client.service("authentication");
+
+  g.current = {
+    ...g.current,
+    fclient: client,
+    db: { workflow: workflow(client) },
+  };
+
+  // console.log("workflow", workflow(client));
 
   useEffect(() => {
     const connection = socket.connected;
@@ -48,12 +56,24 @@ function FeatherConn({ g }) {
 
   useEffect(() => {
     console.log("isConnected", isConnected);
-    if (isConnected) reAuthenticate();
+    if (isConnected) {
+      reAuthenticate();
+    }
   }, [isConnected]);
+
+  useEffect(() => {
+    const createdListener = (message) => {
+      console.log("on create", message);
+    };
+    workflowService.on("created", createdListener);
+    return () => {
+      workflowService.off("created", createdListener);
+    };
+  }, []);
 
   const reAuthenticate = async () => {
     try {
-      await fclient.current.authentication.reAuthenticate();
+      await client.authentication.reAuthenticate();
       console.log("reAuthenticate done");
     } catch (e) {
       console.error("reAuthenticate error", e);

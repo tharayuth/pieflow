@@ -12,6 +12,7 @@ import {
   setSettingItem,
   getActionsByNodeId,
   actionNodeAddAction,
+  toggleEditingAction,
 } from "../../../reducers/createDiagramSlice";
 import "./action-node.css";
 import "../../../css/fluent.css";
@@ -50,7 +51,7 @@ function ActionNode(props) {
   //   setTimeout(() => {
   //     if (data?.actions?.length > 0) {
   //     } else {
-  //       if (data?.actions) dispatch(actionNodeAddAction({ nodeIdx: id }));
+  //       if (data?.actions) dispatch(actionNodeAddAction({id: id }));
   //     }
   //   }, 1000);
   // }, []);
@@ -151,6 +152,9 @@ function ActionNode(props) {
                         className={action?.styleName}
                         size="small"
                         icon_name={action?.icon_name}
+                        onClick={() => {
+                          dispatch(toggleEditingAction({ id: id, actionIdx }));
+                        }}
                       >
                         {action.label}
                       </ButtonDynamic>

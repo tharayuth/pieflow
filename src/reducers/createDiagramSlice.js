@@ -127,7 +127,10 @@ export const createDiagramSlice = createSlice({
   name: "createDiagram",
   initialState,
   reducers: {
-    addSubNode: (state, action) => {},
+    loadFlow: (state, action) => {
+      const { flow } = action.payload;
+      state.flow = { ...flow };
+    },
 
     createNodeIndex: (state, action) => {
       genNodeIndex(state);
@@ -281,6 +284,24 @@ export const createDiagramSlice = createSlice({
 
       state.flow.nodes[nodeIdx].data.actions = [...currentActions];
     },
+
+    toggleEditingAction: (state, action) => {
+      let { nodeIdx, id, actionIdx } = action.payload;
+
+      if (id) [, nodeIdx] = findNode(state, id);
+
+      console.log("nodeIdx", nodeIdx);
+
+      let currentActions = [...current(state).flow.nodes[nodeIdx].data.actions];
+      currentActions[actionIdx] = {
+        ...currentActions[actionIdx],
+        editingAction: currentActions[actionIdx]?.editingAction ? false : true,
+      };
+
+      console.log("currentActions[actionIdx]", currentActions[actionIdx]);
+
+      state.flow.nodes[nodeIdx].data.actions = [...currentActions];
+    },
   },
 });
 
@@ -329,5 +350,7 @@ export const {
   createActionNode,
   actionNodeAddAction,
   actionNodeRemoveAction,
+  loadFlow,
+  toggleEditingAction,
 } = createDiagramSlice.actions;
 export default createDiagramSlice.reducer;

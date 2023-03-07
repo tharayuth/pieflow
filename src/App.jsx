@@ -15,7 +15,7 @@ import {
 } from "./reducers/createDiagramSlice";
 import RightPanel from "./FlowEg/RightPanel/RightPanel";
 import { FluentProvider, teamsLightTheme } from "@fluentui/react-components";
-import FeatherConn from "./FeatherConn";
+import FeatherConn from "./FeatherConn/FeatherConn";
 
 function App() {
   const g = useRef();

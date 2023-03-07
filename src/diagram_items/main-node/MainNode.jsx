@@ -30,7 +30,9 @@ function MainNode(props) {
   //   }, 100);
   // }, [data]);
 
-  const showNodeInfo = () => {};
+  const showNodeInfo = () => {
+    console.log("nodeProps", nodeProps);
+  };
 
   return (
     <div

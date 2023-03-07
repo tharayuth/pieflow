@@ -20,8 +20,7 @@ import "../css/reactflow.css";
 
 import { Button, Space, Input, Collapse, Popover } from "antd";
 
-import { FluentProvider, teamsLightTheme } from "@fluentui/react-components";
-// import { Button } from "@fluentui/react-components";
+import { G } from "../utils/GlobalFuntionContext";
 
 import {
   setNodes,
@@ -36,6 +35,7 @@ import {
   createNodeIndex,
   createActionNode,
   getFlow,
+  loadFlow,
 } from "../reducers/createDiagramSlice";
 
 import StateNode from "../diagram_items/main-node/state-node/StateNode";
@@ -77,12 +77,8 @@ function Flow() {
 
   // const spacePressed = useKeyPress("Space");
   const cmdAndCPressed = useKeyPress(["Meta+c", "Strg+c"]);
-  // const cmdAndVPressed = useKeyPress(["Meta+v", "Strg+v"]);
-  // const messageService2 = useRef();
 
-  // useEffect(() => {
-
-  // }, [third])
+  const g = useContext(G);
 
   useEffect(() => {
     if (cmdAndCPressed) {
@@ -91,91 +87,10 @@ function Flow() {
     }
   }, [cmdAndCPressed]);
 
-  // useEffect(() => {
-  //   if (cmdAndVPressed) {
-  //     dispatch(pasteNodeFromClipboard({}));
-  //   }
-  // }, [cmdAndVPressed]);
-
   useEffect(() => {
     console.log("Allnode", nodes);
     dispatch(createNodeIndex());
   }, []);
-
-  // useEffect(() => {
-  //   reAuthenticate();
-  // }, []);
-
-  // const reAuthenticate = async () => {
-  //   console.log("reAuthenticate");
-  //   console.log(
-  //     "getAccessToken",
-  //     await fclient.authentication.getAccessToken()
-  //   );
-  //   try {
-  //     await fclient.authentication.reAuthenticate();
-
-  //     console.log("reAuthenticate done");
-  //   } catch (e) {
-  //     console.error("reAuthenticate error", e);
-  //   }
-  // };
-  // const login = async () => {
-  //   try {
-  //     // Authenticate with the local email/password strategy
-  //     await fclient.authentication
-  //       .authenticate({
-  //         strategy: "local",
-  //         email: "kai@gmail.com",
-  //         password: "12345",
-  //       })
-  //       .then((result) => {
-  //         console.log("Authenticated!", result);
-  //       })
-  //       .catch((error) => {
-  //         console.error("Error authenticating!", error);
-  //       });
-
-  //     // Show e.g. logged in dashboard page
-  //   } catch (e) {
-  //     // Show login page (potentially with `e.message`)
-  //     console.error("Authentication error", e);
-  //   }
-  // };
-
-  // const findMessage = async () => {
-  //   const findMessage = await messageService.find({ query: {} });
-  //   console.log("FIND message", findMessage);
-  // };
-
-  // const getMessage = async () => {
-  //   const getMessage = await messageService.get("63ff8d197b1526be0260b7c5");
-  //   console.log("GET message", getMessage);
-  // };
-
-  // const removeMessage = async () => {
-  //   const removeMessage = await messageService.remove(
-  //     "63ff8d197b1526be0260b7c5",
-  //     {}
-  //   );
-  //   console.log("REMOVE message", removeMessage);
-  // };
-
-  // const updateMessage = async () => {
-  //   const updateMessage = await messageService.update(
-  //     "63ff8d197b1526be0260b7c5",
-  //     { text: "read" }
-  //   );
-  //   console.log("UPDATE message", updateMessage);
-  // };
-
-  // const patchMessage = async () => {
-  //   const patchMessage = await messageService.patch(
-  //     "63ff8d197b1526be0260b7c5",
-  //     { text: "read" }
-  //   );
-  //   console.log("PATCH message", patchMessage);
-  // };
 
   const onNodesChange = useCallback((changes) => {
     dispatch(setNodes({ changes }));
@@ -414,77 +329,30 @@ function Flow() {
                     appearance="primary"
                     size="small"
                     onClick={async () => {
-                      // console.log("reAuthenticate");
-                      // try {
-                      //   await fclient.authentication.reAuthenticate();
-                      //   console.log("reAuthenticate1");
-                      // } catch (e) {
-                      //   console.log("reAuthenticate2", e);
-                      // }
+                      const loadData = await g.current.db.workflow.getList10();
+                      console.log(loadData);
+
+                      dispatch(loadFlow({ flow: loadData.data[0].flow }));
+                      console.log("loadData  done");
                     }}
                   >
-                    ReAuthen
+                    Load Last
                   </Button>
                   <Button
                     appearance="primary"
                     size="small"
                     onClick={async () => {
-                      // console.log(
-                      //   "getAccessToken",
-                      //   await fclient.authentication.getAccessToken()
-                      // );
-                    }}
-                  >
-                    Show Token
-                  </Button>
-                  <Button
-                    appearance="primary"
-                    size="small"
-                    onClick={async () => {
-                      workflowService.on("created", (message) => {
-                        console.log("create", message);
-                      });
-                    }}
-                  >
-                    On Create
-                  </Button>
-                  <Button
-                    appearance="primary"
-                    size="small"
-                    onClick={async () => {
-                      // console.log("create");
-                      // const token =
-                      //   await fclient.authentication.getAccessToken();
-                      // console.log("token", token);
-                      // await fclient.authentication.setAccessToken(token);
-                      // workflowService.create({
-                      //   flow,
-                      // });
-                      // try {
-                      //   await fclient.authentication.reAuthenticate();
-                      //   workflowService.create({
-                      //     flow,
-                      //   });
-                      // } catch (e) {
-                      //   console.error("reAuthenticate error", e);
-                      // }
-                      // workflowService
-                      //   .create(
-                      //     {
-                      //       flow,
-                      //     },
-                      //     {
-                      //       headers: {
-                      //         Authorization: `Bearer ${token}`,
-                      //       },
-                      //     }
-                      //   )
-                      //   .then((result) => {
-                      //     console.log("Workflow created!", result);
-                      //   })
-                      //   .catch((error) => {
-                      //     console.error("Error creating workflow!", error);
-                      //   });
+                      try {
+                        console.log(
+                          await g.current.db.workflow.create({
+                            flow,
+                          })
+                        );
+
+                        console.log("workflow create done");
+                      } catch (e) {
+                        console.error("workflow create error", e);
+                      }
                     }}
                   >
                     Save
