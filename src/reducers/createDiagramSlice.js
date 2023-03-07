@@ -292,13 +292,16 @@ export const createDiagramSlice = createSlice({
 
       console.log("nodeIdx", nodeIdx);
 
-      let currentActions = [...current(state).flow.nodes[nodeIdx].data.actions];
-      currentActions[actionIdx] = {
-        ...currentActions[actionIdx],
-        editingAction: currentActions[actionIdx]?.editingAction ? false : true,
-      };
-
-      console.log("currentActions[actionIdx]", currentActions[actionIdx]);
+      let currentActions = current(state).flow.nodes[nodeIdx].data.actions.map(
+        (action, idx) => {
+          if (actionIdx !== idx) return { ...action, editingAction: false };
+          else
+            return {
+              ...action,
+              editingAction: action?.editingAction ? false : true,
+            };
+        }
+      );
 
       state.flow.nodes[nodeIdx].data.actions = [...currentActions];
     },
