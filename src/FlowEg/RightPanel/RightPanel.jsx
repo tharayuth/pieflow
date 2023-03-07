@@ -24,13 +24,10 @@ import {
   getSettingItem,
 } from "../../reducers/createDiagramSlice";
 
-import { GlobalFuncontext } from "../../utils/GlobalFuncontext";
-
 function RightPanel() {
   const dispatch = useDispatch();
 
   const settingItem = useSelector(getSettingItem);
-  const globalFunc = useContext(GlobalFuncontext);
 
   const isShowRightPanel = useSelector(getIsShowRightPanel);
 

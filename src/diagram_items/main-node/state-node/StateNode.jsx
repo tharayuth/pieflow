@@ -6,7 +6,6 @@ import { setSettingItem } from "../../../reducers/createDiagramSlice";
 import "./state-node.css";
 import "../../../css/fluent.css";
 import SourceHandle from "../../node-handle/SourceHandle";
-import { GlobalFuncontext } from "../../../utils/GlobalFuncontext";
 import MainNode from "../MainNode";
 
 function StateNode(props) {
@@ -15,8 +14,6 @@ function StateNode(props) {
 
   const reactFlowInstance = useReactFlow();
   const [toolbarVisible, setToolbarVisible] = useState(false);
-
-  const globalFunc = useContext(GlobalFuncontext);
 
   const onChange = useCallback((evt) => {}, []);
 

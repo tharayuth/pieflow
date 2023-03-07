@@ -18,7 +18,6 @@ import "../../../css/fluent.css";
 import "../../../css/global.css";
 
 import SourceHandle from "../../node-handle/SourceHandle";
-import { GlobalFuncontext } from "../../../utils/GlobalFuncontext";
 import MainNode from "../MainNode";
 
 const handleStyle = { left: 10 };

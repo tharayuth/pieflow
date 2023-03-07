@@ -12,20 +12,6 @@ import "../../../css/action-styles.css";
 import "../../../css/antd-custom.css";
 import "../../../css/global.css";
 
-import ButtonDynamic from "../../../diagram_items/button-dynamic/ButtonDynamic";
-
-import {
-  setNodeName,
-  actionNodeAddAction,
-  actionNodeRemoveAction,
-} from "../../../reducers/createDiagramSlice";
-
-import { GlobalFuncontext } from "../../../utils/GlobalFuncontext";
-
-import { Clock24Regular } from "@fluentui/react-icons";
-
-import { CloseCircleOutlined, CheckCircleOutlined } from "@ant-design/icons";
-
 function DeleteButton(props) {
   const { onClick } = props;
   const [open, setOpen] = useState(false);

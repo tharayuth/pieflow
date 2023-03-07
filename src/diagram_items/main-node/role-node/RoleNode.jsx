@@ -10,7 +10,6 @@ import { setSettingItem } from "../../../reducers/createDiagramSlice";
 import "./role-node.css";
 import "../../../css/fluent.css";
 
-import { GlobalFuncontext } from "../../../utils/GlobalFuncontext";
 import MainNode from "../MainNode";
 
 function RoleNode(props) {
@@ -19,8 +18,6 @@ function RoleNode(props) {
 
   const reactFlowInstance = useReactFlow();
   // const [toolbarVisible, setToolbarVisible] = useState(false);
-
-  const globalFunc = useContext(GlobalFuncontext);
 
   const onChange = useCallback((evt) => {}, []);
 
@@ -48,9 +45,7 @@ function RoleNode(props) {
       >
         {/* <NodeToolbar isVisible={toolbarVisible} position={Position.Top}>
         <div style={{ position: "absolute", bottom: -13 }}>
-          <button onClick={() => globalFunc.current.selectAll(props.id)}>
-            select
-          </button>
+
         </div>
       </NodeToolbar> */}
         <Handle

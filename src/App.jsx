@@ -1,7 +1,7 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import ReactFlow, { ReactFlowProvider, useReactFlow } from "reactflow";
-import { GlobalFuncontext } from "./utils/GlobalFuncontext";
+import { G } from "./utils/GlobalFuntionContext";
 
 import reactLogo from "./assets/react.svg";
 import "./App.css";
@@ -9,25 +9,21 @@ import "./css/reactflow.css";
 
 import Flow from "./FlowEg/Flow";
 
-
-
 import {
   getIsShowRightPanel,
   toggleRightPanel,
 } from "./reducers/createDiagramSlice";
 import RightPanel from "./FlowEg/RightPanel/RightPanel";
 import { FluentProvider, teamsLightTheme } from "@fluentui/react-components";
+import FeatherConn from "./FeatherConn";
 
 function App() {
-  const globalFunc = useRef();
-
-  const dispatch = useDispatch();
-
-  globalFunc.current = { test: () => alert("test") };
+  const g = useRef();
+  g.current = { test: () => alert("test") };
 
   return (
     <ReactFlowProvider>
-      <GlobalFuncontext.Provider value={globalFunc}>
+      <G.Provider value={g}>
         <div
           style={{
             display: "flex",
@@ -39,7 +35,7 @@ function App() {
           <div
             style={{ display: "flex", height: 20, backgroundColor: "#bdbdbd" }}
           >
-            TOP
+            <FeatherConn g={g} />
           </div>
           <div style={{ display: "flex", height: "100%", width: "100%" }}>
             <div style={{ display: "flex", height: "100%", width: "100%" }}>
@@ -50,7 +46,7 @@ function App() {
             </FluentProvider>
           </div>
         </div>
-      </GlobalFuncontext.Provider>
+      </G.Provider>
     </ReactFlowProvider>
   );
 }

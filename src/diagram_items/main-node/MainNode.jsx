@@ -9,7 +9,6 @@ import { setSettingItem } from "../../reducers/createDiagramSlice";
 // import "./state-node.css";
 // import "../../../css/fluent.css";
 // import SourceHandle from "../../node-handle/SourceHandle";
-import { GlobalFuncontext } from "../../utils/GlobalFuncontext";
 
 function MainNode(props) {
   const { data, isConnectable, id, nodeProps } = props;
@@ -19,8 +18,6 @@ function MainNode(props) {
 
   // const reactFlowInstance = useReactFlow();
   const [toolbarVisible, setToolbarVisible] = useState(false);
-
-  const globalFunc = useContext(GlobalFuncontext);
 
   const onChange = useCallback((evt) => {}, []);
 
@@ -60,7 +57,7 @@ function MainNode(props) {
       >
         <Button
           size="small"
-          onClick={() => globalFunc.current.selectAll(props.id)}
+          // onClick={() => globalFunc.current.selectAll(props.id)}
           icon={<PartitionOutlined size="small" />}
         ></Button>
       </div>

@@ -21,8 +21,6 @@ import {
 } from "../../reducers/createDiagramSlice";
 import "./sub-node.css";
 import "../../css/fluent.css";
-import SourceHandle from "../node-handle/SourceHandle";
-import { GlobalFuncontext } from "../../utils/GlobalFuncontext";
 
 function SubNode(props) {
   const { data, isConnectable, id, xPos, yPos } = props;
@@ -30,8 +28,6 @@ function SubNode(props) {
 
   const reactFlowInstance = useReactFlow();
   const [toolbarVisible, setToolbarVisible] = useState(false);
-
-  const globalFunc = useContext(GlobalFuncontext);
 
   const onChange = useCallback((evt) => {}, []);
 

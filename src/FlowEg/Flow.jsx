@@ -1,11 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { useState, useCallback, useRef, useContext } from "react";
 
-import io from "socket.io-client";
-import { feathers } from "@feathersjs/feathers";
-import socketio from "@feathersjs/socketio-client";
-import authentication from "@feathersjs/authentication-client";
-
 import { useDispatch, useSelector } from "react-redux";
 import ReactFlow, {
   Controls,
@@ -42,8 +37,6 @@ import {
   createActionNode,
   getFlow,
 } from "../reducers/createDiagramSlice";
-
-import { GlobalFuncontext } from "../utils/GlobalFuncontext";
 
 import StateNode from "../diagram_items/main-node/state-node/StateNode";
 import ActionNode from "../diagram_items/main-node/action-node/ActionNode";
@@ -82,40 +75,10 @@ function Flow() {
   const reactFlowWrapper = useRef(null);
   const [reactFlowInstance, setReactFlowInstance] = useState(null);
 
-  const globalFunc = useContext(GlobalFuncontext);
-
   // const spacePressed = useKeyPress("Space");
   const cmdAndCPressed = useKeyPress(["Meta+c", "Strg+c"]);
   // const cmdAndVPressed = useKeyPress(["Meta+v", "Strg+v"]);
   // const messageService2 = useRef();
-
-  const socket = io("http://localhost:3030");
-  const fclient = feathers();
-  fclient.configure(socketio(socket));
-  fclient.configure(authentication());
-  const messageService = fclient.service("messages");
-  const workflowService = fclient.service("workflow");
-  const authen = fclient.service("authentication");
-  // useEffect(() => {
-  //   // if(globalFunc.fclient)
-  //   // if (globalFunc?.fclient) {
-  //   // messageService = globalFunc.fclient.service("messages");
-
-  //   messageService.on("created", (message) =>
-
-  //   );
-
-  //   messageService.create({
-  //     text: "Message from client2",
-  //   });
-
-  //   getMessage();
-
-  //   fclient.io.on("disconnect", (reason) => {
-  //     // Show offline message
-  //   });
-  //   // }
-  // }, []);
 
   // useEffect(() => {
 
@@ -139,72 +102,80 @@ function Flow() {
     dispatch(createNodeIndex());
   }, []);
 
-  useEffect(() => {
-    reAuthenticate();
-  }, []);
+  // useEffect(() => {
+  //   reAuthenticate();
+  // }, []);
 
-  const reAuthenticate = async () => {
-    console.log("reAuthenticate");
-    console.log(
-      "getAccessToken",
-      await fclient.authentication.getAccessToken()
-    );
-    try {
-      await fclient.authentication.reAuthenticate();
+  // const reAuthenticate = async () => {
+  //   console.log("reAuthenticate");
+  //   console.log(
+  //     "getAccessToken",
+  //     await fclient.authentication.getAccessToken()
+  //   );
+  //   try {
+  //     await fclient.authentication.reAuthenticate();
 
-      console.log("reAuthenticate1");
-    } catch (e) {
-      console.log("reAuthenticate", e);
-    }
-  };
-  const login = async () => {
-    try {
-      // Authenticate with the local email/password strategy
-      await fclient.authentication.authenticate({
-        strategy: "local",
-        email: "kai@gmail.com",
-        password: "12345",
-      });
-      // Show e.g. logged in dashboard page
-    } catch (e) {
-      // Show login page (potentially with `e.message`)
-      console.error("Authentication error", e);
-    }
-  };
+  //     console.log("reAuthenticate done");
+  //   } catch (e) {
+  //     console.error("reAuthenticate error", e);
+  //   }
+  // };
+  // const login = async () => {
+  //   try {
+  //     // Authenticate with the local email/password strategy
+  //     await fclient.authentication
+  //       .authenticate({
+  //         strategy: "local",
+  //         email: "kai@gmail.com",
+  //         password: "12345",
+  //       })
+  //       .then((result) => {
+  //         console.log("Authenticated!", result);
+  //       })
+  //       .catch((error) => {
+  //         console.error("Error authenticating!", error);
+  //       });
 
-  const findMessage = async () => {
-    const findMessage = await messageService.find({ query: {} });
-    console.log("FIND message", findMessage);
-  };
+  //     // Show e.g. logged in dashboard page
+  //   } catch (e) {
+  //     // Show login page (potentially with `e.message`)
+  //     console.error("Authentication error", e);
+  //   }
+  // };
 
-  const getMessage = async () => {
-    const getMessage = await messageService.get("63ff8d197b1526be0260b7c5");
-    console.log("GET message", getMessage);
-  };
+  // const findMessage = async () => {
+  //   const findMessage = await messageService.find({ query: {} });
+  //   console.log("FIND message", findMessage);
+  // };
 
-  const removeMessage = async () => {
-    const removeMessage = await messageService.remove(
-      "63ff8d197b1526be0260b7c5",
-      {}
-    );
-    console.log("REMOVE message", removeMessage);
-  };
+  // const getMessage = async () => {
+  //   const getMessage = await messageService.get("63ff8d197b1526be0260b7c5");
+  //   console.log("GET message", getMessage);
+  // };
 
-  const updateMessage = async () => {
-    const updateMessage = await messageService.update(
-      "63ff8d197b1526be0260b7c5",
-      { text: "read" }
-    );
-    console.log("UPDATE message", updateMessage);
-  };
+  // const removeMessage = async () => {
+  //   const removeMessage = await messageService.remove(
+  //     "63ff8d197b1526be0260b7c5",
+  //     {}
+  //   );
+  //   console.log("REMOVE message", removeMessage);
+  // };
 
-  const patchMessage = async () => {
-    const patchMessage = await messageService.patch(
-      "63ff8d197b1526be0260b7c5",
-      { text: "read" }
-    );
-    console.log("PATCH message", patchMessage);
-  };
+  // const updateMessage = async () => {
+  //   const updateMessage = await messageService.update(
+  //     "63ff8d197b1526be0260b7c5",
+  //     { text: "read" }
+  //   );
+  //   console.log("UPDATE message", updateMessage);
+  // };
+
+  // const patchMessage = async () => {
+  //   const patchMessage = await messageService.patch(
+  //     "63ff8d197b1526be0260b7c5",
+  //     { text: "read" }
+  //   );
+  //   console.log("PATCH message", patchMessage);
+  // };
 
   const onNodesChange = useCallback((changes) => {
     dispatch(setNodes({ changes }));
@@ -329,10 +300,6 @@ function Flow() {
     flow1.current = reactFlowInstance;
   };
 
-  useEffect(() => {
-    globalFunc.current = { ...globalFunc.current, selectAll };
-  }, []);
-
   const onDragStart = (event, nodeType) => {
     event.dataTransfer.setData("application/reactflow", nodeType);
     event.dataTransfer.effectAllowed = "move";
@@ -447,14 +414,13 @@ function Flow() {
                     appearance="primary"
                     size="small"
                     onClick={async () => {
-                      console.log("reAuthenticate");
-                      try {
-                        await fclient.authentication.reAuthenticate();
-
-                        console.log("reAuthenticate1");
-                      } catch (e) {
-                        console.log("reAuthenticate2", e);
-                      }
+                      // console.log("reAuthenticate");
+                      // try {
+                      //   await fclient.authentication.reAuthenticate();
+                      //   console.log("reAuthenticate1");
+                      // } catch (e) {
+                      //   console.log("reAuthenticate2", e);
+                      // }
                     }}
                   >
                     ReAuthen
@@ -463,10 +429,10 @@ function Flow() {
                     appearance="primary"
                     size="small"
                     onClick={async () => {
-                      console.log(
-                        "getAccessToken",
-                        await fclient.authentication.getAccessToken()
-                      );
+                      // console.log(
+                      //   "getAccessToken",
+                      //   await fclient.authentication.getAccessToken()
+                      // );
                     }}
                   >
                     Show Token
@@ -485,11 +451,40 @@ function Flow() {
                   <Button
                     appearance="primary"
                     size="small"
-                    onClick={() => {
-                      console.log("create");
-                      workflowService.create({
-                        flow,
-                      });
+                    onClick={async () => {
+                      // console.log("create");
+                      // const token =
+                      //   await fclient.authentication.getAccessToken();
+                      // console.log("token", token);
+                      // await fclient.authentication.setAccessToken(token);
+                      // workflowService.create({
+                      //   flow,
+                      // });
+                      // try {
+                      //   await fclient.authentication.reAuthenticate();
+                      //   workflowService.create({
+                      //     flow,
+                      //   });
+                      // } catch (e) {
+                      //   console.error("reAuthenticate error", e);
+                      // }
+                      // workflowService
+                      //   .create(
+                      //     {
+                      //       flow,
+                      //     },
+                      //     {
+                      //       headers: {
+                      //         Authorization: `Bearer ${token}`,
+                      //       },
+                      //     }
+                      //   )
+                      //   .then((result) => {
+                      //     console.log("Workflow created!", result);
+                      //   })
+                      //   .catch((error) => {
+                      //     console.error("Error creating workflow!", error);
+                      //   });
                     }}
                   >
                     Save

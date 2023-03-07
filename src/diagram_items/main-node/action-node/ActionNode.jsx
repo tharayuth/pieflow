@@ -18,7 +18,6 @@ import "../../../css/fluent.css";
 import "../../../css/global.css";
 
 import SourceHandle from "../../node-handle/SourceHandle";
-import { GlobalFuncontext } from "../../../utils/GlobalFuncontext";
 import MainNode from "../MainNode";
 import CustomHandle from "./CustomHandle";
 
@@ -95,7 +94,7 @@ function ActionNode(props) {
         >
           {/* <NodeToolbar isVisible={toolbarVisible} position={Position.Top}>
             <div style={{ position: "absolute", bottom: -13, left: 50 }}>
-              <button onClick={() => globalFunc.current.selectAll(props.id)}>
+              <button onClick={() => {}}>
                 Se
               </button>
             </div>

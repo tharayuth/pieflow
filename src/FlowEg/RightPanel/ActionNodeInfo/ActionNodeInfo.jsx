@@ -49,8 +49,6 @@ import {
   actionNodeRemoveAction,
 } from "../../../reducers/createDiagramSlice";
 
-import { GlobalFuncontext } from "../../../utils/GlobalFuncontext";
-
 import { Clock24Regular } from "@fluentui/react-icons";
 
 import {
@@ -93,7 +91,6 @@ function ActionNodeInfo() {
   const daysComboOptions = ["hours", "days"];
 
   const settingItem = useSelector(getSettingItem);
-  const globalFunc = useContext(GlobalFuncontext);
 
   const [editingStyle, setEditingStyle] = useState(false);
   const [editingName, setEditingName] = useState(false);
