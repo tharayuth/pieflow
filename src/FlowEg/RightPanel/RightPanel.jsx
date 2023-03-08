@@ -23,6 +23,7 @@ import {
   getIsShowRightPanel,
   getSettingItem,
 } from "../../reducers/createDiagramSlice";
+import StateNodeInfo from "./StateNodeInfojsx/StateNodeInfo";
 
 function RightPanel() {
   const dispatch = useDispatch();
@@ -58,7 +59,7 @@ function RightPanel() {
       <div style={{ height: "100%", width: "100%" }}>
         {settingItem?.type === "ActionNode" ? (
           <ActionNodeInfo />
-        ) : (
+        ) : settingItem?.type === "StateNode" ?  <StateNodeInfo/>: (
           settingItem?.id
         )}
       </div>

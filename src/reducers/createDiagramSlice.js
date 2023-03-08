@@ -324,6 +324,13 @@ export const getActionsByNodeId =
     return [foundNode?.data?.actions, nodeIdx, foundNode];
   };
 
+  export const getStateNodeByNodeId =
+  ({ nodeId }) =>
+  (state) => {
+    const [foundNode, nodeIdx] = findNode(state.createDiagram, nodeId);
+    return [nodeIdx, foundNode];
+  };
+
 export const getSelectByNodeID =
   ({ nodeId }) =>
   (state) =>

@@ -47,6 +47,12 @@ function ActionNode(props) {
     }
   }, [data]);
 
+  useEffect(() => {
+    return () => {
+      console.log("return");
+    };
+  }, []);
+
   // useEffect(() => {
   //   setTimeout(() => {
   //     if (data?.actions?.length > 0) {

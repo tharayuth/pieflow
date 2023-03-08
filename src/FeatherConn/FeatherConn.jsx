@@ -28,13 +28,30 @@ function FeatherConn({ g }) {
   const workflowService = client.service("workflow");
   const authen = client.service("authentication");
 
+  // Login function
+  async function login() {
+    try {
+      // Attempt to log in with provided credentials
+      await client.authentication.authenticate({
+        strategy: "local",
+        email: "kai@gmail.com",
+        password: "12345",
+      });
+      console.log("login success");
+      // If successful, redirect to home page or do something else
+      // window.location.href = "/home";
+    } catch (error) {
+      // Handle error (e.g. display message to user)
+      console.error(error);
+    }
+  }
+
   g.current = {
     ...g.current,
     fclient: client,
+    login: login,
     db: { workflow: workflow(client) },
   };
-
-  // console.log("workflow", workflow(client));
 
   useEffect(() => {
     const connection = socket.connected;
@@ -62,12 +79,11 @@ function FeatherConn({ g }) {
   }, [isConnected]);
 
   useEffect(() => {
-    const createdListener = (message) => {
+    workflowService.on("created", (message) => {
       console.log("on create", message);
-    };
-    workflowService.on("created", createdListener);
+    });
     return () => {
-      workflowService.off("created", createdListener);
+      workflowService.off("created");
     };
   }, []);
 
@@ -81,7 +97,14 @@ function FeatherConn({ g }) {
   };
 
   return (
-    <div style={{ position: "relative", top: 0 }}>
+    <div
+      style={{
+        display: "flex",
+        flex: 1,
+        top: 0,
+        background: isConnected ? "" : "red",
+      }}
+    >
       {isConnected ? "online" : "offline"}
     </div>
   );

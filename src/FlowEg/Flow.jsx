@@ -320,7 +320,7 @@ function Flow() {
                     size="small"
                     onClick={() => {
                       console.log("login");
-                      login();
+                      g.current.login();
                     }}
                   >
                     Login

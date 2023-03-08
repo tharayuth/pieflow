@@ -79,9 +79,6 @@ const useStyles = makeStyles({
 function ActionNodeInfo() {
   const dispatch = useDispatch();
 
-  const daysComboId = useId("combo-default");
-  const daysComboOptions = ["hours", "days"];
-
   const settingItem = useSelector(getSettingItem);
 
   // const [action?.editingAction, setEditingStyle] = useState(false);

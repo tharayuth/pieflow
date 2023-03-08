@@ -74,7 +74,7 @@ function SourceHandle(props) {
       isConnectable={isConnectable}
       style={style}
       onClick={async (d) => {
-        newNode();
+        // newNode();
       }}
     />
   );
