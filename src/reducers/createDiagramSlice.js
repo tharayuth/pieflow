@@ -103,7 +103,6 @@ const initialState = {
       },
     ],
     nodeIndex: {
-      "node-1": 0,
       "role-node-1": 0,
       "node-3": 1,
       "node-action-6198e4e8-9e12-47fa-8692-05d204cbe27a": 1,
@@ -131,6 +130,28 @@ const initialState = {
           y: 540,
         },
         data: {
+          value: 123,
+          title: "Roles",
+        },
+        width: 118,
+        height: 164,
+        selected: false,
+        positionAbsolute: {
+          x: -290,
+          y: 540,
+        },
+        dragging: false,
+      },
+      {
+        id: "subnode-1",
+        type: "SubNode",
+        position: {
+          x: -200,
+          y: 500,
+        },
+
+        data: {
+          parent: "role-node-1",
           value: 123,
           title: "Roles",
         },
@@ -605,7 +626,7 @@ const findNode = (state, nodeId) => {
 };
 
 const genNodeIndex = (state) => {
-  // state.flow.nodeIndex = {}
+  state.flow.nodeIndex = {};
   state.flow.nodes.map((node, idx) => {
     state.flow.nodeIndex = { ...current(state).flow.nodeIndex, [node.id]: idx };
   });
@@ -848,9 +869,18 @@ export const getSelectByNodeID =
 
 export const getPositionByNodeID =
   ({ nodeId }) =>
-  (state) =>
-    state.createDiagram.flow.nodes[state.createDiagram.flow.nodeIndex[nodeId]]
-      ?.position;
+  (state) => {
+    console.log(
+      "getPositionByNodeID",
+      nodeId,
+      state.createDiagram.flow.nodeIndex,
+      state.createDiagram.flow.nodes[state.createDiagram.flow.nodeIndex[nodeId]]
+        ?.position
+    );
+    return state.createDiagram.flow.nodes[
+      state.createDiagram.flow.nodeIndex[nodeId]
+    ]?.position;
+  };
 
 export const {
   setNodes,

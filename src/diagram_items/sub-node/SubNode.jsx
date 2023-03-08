@@ -43,13 +43,14 @@ function SubNode(props) {
   useMemo(() => {}, [diffXY]);
 
   useEffect(() => {
-    // if (position)
-    //   dispatch(
-    //     setNodePositionByNodeId({
-    //       nodeId: id,
-    //       position: { x: position?.x - diffXY.x, y: position?.y - diffXY.y },
-    //     })
-    //   );
+    console.log("position", position);
+    if (position)
+      dispatch(
+        setNodePositionByNodeId({
+          nodeId: id,
+          position: { x: position?.x - diffXY?.x, y: position?.y - diffXY?.y },
+        })
+      );
   }, [position]);
 
   return <div>sub node </div>;

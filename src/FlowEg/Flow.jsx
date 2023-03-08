@@ -39,6 +39,7 @@ import {
   loadFlow,
 } from "../reducers/createDiagramSlice";
 
+import NoteNode from "../diagram_items/main-node/note-node/NoteNode";
 import StateNode from "../diagram_items/main-node/state-node/StateNode";
 import ActionNode from "../diagram_items/main-node/action-node/ActionNode";
 import RoleNode from "../diagram_items/main-node/role-node/RoleNode";
@@ -46,7 +47,7 @@ import RoleEdge from "../diagram_items/custom-edges/RoleEdge";
 import SubNode from "../diagram_items/sub-node/SubNode";
 import NodeDragDrop from "./NodeDragDrop";
 
-const nodeTypes = { StateNode, ActionNode, RoleNode, SubNode };
+const nodeTypes = { StateNode, ActionNode, RoleNode, SubNode, NoteNode };
 const edgeTypes = { RoleEdge };
 
 const defaultEdgeOptions = {
@@ -95,6 +96,7 @@ function Flow() {
   }, []);
 
   const onNodesChange = useCallback((changes) => {
+    console.log("changes", changes);
     dispatch(setNodes({ changes }));
   }, []);
 

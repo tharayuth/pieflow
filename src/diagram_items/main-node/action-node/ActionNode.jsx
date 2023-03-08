@@ -84,7 +84,7 @@ function ActionNode(props) {
       >
         <div
           className="node-title1"
-          style={{ position: "absolute", top: -20, background: "white" }}
+          style={{ position: "absolute", top: -23, background: "white" }}
         >
           <ThunderboltOutlined />
           {data?.name}
