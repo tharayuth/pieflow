@@ -6,8 +6,19 @@ const showError = (e) => {
 
 export default (client) => {
   const create = (data) => {
+    console.log("workflow.js create");
     try {
       return client.service(service_name).create(data);
+    } catch (e) {
+      showError(e);
+      return { e };
+    }
+  };
+
+  const update = (id, data) => {
+    console.log("workflow.js update", id, data);
+    try {
+      return client.service(service_name).update(id, data);
     } catch (e) {
       showError(e);
       return { e };
@@ -30,6 +41,7 @@ export default (client) => {
 
   return {
     create,
+    update,
     getList10,
   };
 };

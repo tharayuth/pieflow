@@ -12,6 +12,7 @@ import socketio from "@feathersjs/socketio-client";
 import authentication from "@feathersjs/authentication-client";
 
 import workflow from "./workflow";
+import revision from "./revision";
 
 const socket = io("http://localhost:3030");
 
@@ -26,6 +27,7 @@ function FeatherConn({ g }) {
 
   const messageService = client.service("messages");
   const workflowService = client.service("workflow");
+  const revisionService = client.service("revision");
   const authen = client.service("authentication");
 
   // Login function
@@ -46,12 +48,16 @@ function FeatherConn({ g }) {
     }
   }
 
-  g.current = {
-    ...g.current,
-    fclient: client,
-    login: login,
-    db: { workflow: workflow(client) },
-  };
+  useEffect(() => {
+    g.current = {
+      ...g.current,
+      fclient: client,
+      login: login,
+      db: { workflow: workflow(client), revision: revision(client) },
+    };
+  }, []);
+
+  console.log("g.current");
 
   useEffect(() => {
     const connection = socket.connected;

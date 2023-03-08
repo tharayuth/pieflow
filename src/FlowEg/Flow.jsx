@@ -73,6 +73,8 @@ function Flow() {
   const nodes = useSelector(getNodes);
   const edges = useSelector(getEdges);
   const flow = useSelector(getFlow);
+
+  // const [createdId, setCreatedId] = useState();
   // const [edges, setEdges, onEdgesChange] = useEdgesState([]);
 
   const reactFlowWrapper = useRef(null);
@@ -326,8 +328,15 @@ function Flow() {
                   <Button
                     appearance="primary"
                     size="small"
+                    style={{ marginLeft: 5 }}
                     onClick={async () => {
-                      const loadData = await g.current.db.workflow.getList10();
+                      console.log(
+                        "Load",
+                        localStorage.getItem("save_fixed_id")
+                      );
+                      const loadData = await g.current.db.revision.getLatest(
+                        localStorage.getItem("save_fixed_id")
+                      );
                       console.log(loadData);
 
                       dispatch(loadFlow({ flow: loadData.data[0].flow }));
@@ -337,10 +346,20 @@ function Flow() {
                     Load Last
                   </Button>
                   <Button
+                    style={{ marginLeft: 5 }}
                     appearance="primary"
                     size="small"
                     onClick={async () => {
                       try {
+                        console.log("flow.js create");
+                        const cid = await g.current.db.workflow.create({
+                          flow,
+                        });
+
+                        localStorage.setItem("save_fixed_id", cid._id);
+                        // console.log("cid", cid._id);
+                        // setCreatedId(cid._id);
+
                         console.log(
                           await g.current.db.workflow.create({
                             flow,
@@ -353,7 +372,28 @@ function Flow() {
                       }
                     }}
                   >
-                    Save
+                    Create
+                  </Button>
+                  <Button
+                    style={{ marginLeft: 5 }}
+                    appearance="primary"
+                    size="small"
+                    onClick={async () => {
+                      try {
+                        const updatedId = await g.current.db.workflow.update(
+                          localStorage.getItem("save_fixed_id"),
+                          {
+                            flow,
+                          }
+                        )?._id;
+
+                        console.log("workflow update done");
+                      } catch (e) {
+                        console.error("workflow update error", e);
+                      }
+                    }}
+                  >
+                    Update
                   </Button>
                   {/* <Button
                 appearance="primary"
