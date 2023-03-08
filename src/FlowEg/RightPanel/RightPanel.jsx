@@ -56,13 +56,17 @@ function RightPanel() {
           Panel
         </button>
       </div>
-      <div style={{ height: "100%", width: "100%" }}>
-        {settingItem?.type === "ActionNode" ? (
-          <ActionNodeInfo />
-        ) : settingItem?.type === "StateNode" ?  <StateNodeInfo/>: (
-          settingItem?.id
-        )}
-      </div>
+      {isShowRightPanel && (
+        <div style={{ height: "100%", width: "100%" }}>
+          {settingItem?.type === "ActionNode" ? (
+            <ActionNodeInfo />
+          ) : settingItem?.type === "StateNode" ? (
+            <StateNodeInfo />
+          ) : (
+            settingItem?.id
+          )}
+        </div>
+      )}
     </div>
   );
 }

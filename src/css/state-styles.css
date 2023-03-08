@@ -1,0 +1,86 @@
+/* { border: "1px solid #d1d1d1" }, */
+
+.state-style1 {
+    user-select: none;
+    font-size: 0.9em;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border: 1px dashed black;
+    background: white !important;
+    color: black !important;
+}
+
+.state-style2 {
+    user-select: none;
+    font-size: 0.9em;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border: 1px solid black;
+    background: white !important;
+    color: black !important;
+}
+
+
+.state-style3 {
+    user-select: none;
+    font-size: 0.9em;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border: 1px solid rgb(115, 113, 113);
+    background: rgb(163, 162, 162) !important;
+    color: white !important;
+}
+
+.state-style4 {
+    user-select: none;
+    font-size: 0.9em;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border: 1px solid rgb(1, 75, 1);
+    background: green !important;
+    color: white !important;
+}
+
+.state-style5 {
+    user-select: none;
+    font-size: 0.9em;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border: 1px solid rgb(186, 1, 1);
+    background: red !important;
+    color: white !important;
+}
+.state-style6 {
+    user-select: none;
+    font-size: 0.9em;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border: 1px solid rgb(218, 203, 95);
+    background: yellow !important;
+    color: black !important;
+}
+
+.state-style7 {
+    user-select: none;
+    font-size: 0.9em;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border: 1px solid rgb(188, 131, 24);
+    background: orange !important;
+    color: black !important;
+}
+  

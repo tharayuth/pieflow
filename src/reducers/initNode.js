@@ -49,3 +49,29 @@ export const ActionSubNodeInit = (id, parent, x, y) => {
     },
   };
 };
+
+export const StateNodeInit = (id, x, y) => {
+  return {
+    id,
+    type: "StateNode",
+    position: { x, y },
+    data: {
+      value: 123,
+      title: "กรอกแบบฟอร์ม",
+      status: {
+        text: "state text",
+        // style: {
+        //   position: "absolute",
+        //   bottom: -30,
+        //   border: "1px dashed gray",
+        //   backgroundColor: "white",
+        //   fontSize: "0.8em",
+        //   color: "black",
+        //   paddingLeft: 5,
+        //   paddingRight: 5,
+        // },
+        styleName: "state-style1",
+      },
+    },
+  };
+};

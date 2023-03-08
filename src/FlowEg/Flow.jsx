@@ -34,6 +34,7 @@ import {
   getIsShowRightPanel,
   createNodeIndex,
   createActionNode,
+  createStateNode,
   getFlow,
   loadFlow,
 } from "../reducers/createDiagramSlice";
@@ -43,6 +44,7 @@ import ActionNode from "../diagram_items/main-node/action-node/ActionNode";
 import RoleNode from "../diagram_items/main-node/role-node/RoleNode";
 import RoleEdge from "../diagram_items/custom-edges/RoleEdge";
 import SubNode from "../diagram_items/sub-node/SubNode";
+import NodeDragDrop from "./NodeDragDrop";
 
 const nodeTypes = { StateNode, ActionNode, RoleNode, SubNode };
 const edgeTypes = { RoleEdge };
@@ -241,12 +243,6 @@ function Flow() {
         x: event.clientX - reactFlowBounds.left,
         y: event.clientY - reactFlowBounds.top,
       });
-      // const newNode = {
-      //   id: "node-action-" + crypto.randomUUID(),
-      //   type,
-      //   position,
-      //   data: { label: `${type} node` },
-      // };
 
       console.log("newNode", {
         id: "node-action-" + crypto.randomUUID(),
@@ -254,26 +250,26 @@ function Flow() {
         y: position.y,
       });
 
-      dispatch(
-        createActionNode({
-          id: "node-action-" + crypto.randomUUID(),
-          x: position.x,
-          y: position.y,
-        })
-      );
-
-      // let nodeProps = {
-      //   id: "node-action-" + crypto.randomUUID(),
-      //   type: "ActionNode",
-      //   position,
-      //   data: {
-      //     // value: 123,
-      //     title: "Action",
-      //   },
-      // };
-
-      // await reactFlowInstance.addNodes(nodeProps);
-      // setNodes((nds) => nds.concat(newNode));
+      switch (type) {
+        case "Action":
+          dispatch(
+            createActionNode({
+              id: "node-action-" + crypto.randomUUID(),
+              x: position.x,
+              y: position.y,
+            })
+          );
+          break;
+        case "State":
+          dispatch(
+            createStateNode({
+              id: "node-state-" + crypto.randomUUID(),
+              x: position.x,
+              y: position.y,
+            })
+          );
+          break;
+      }
     },
     [reactFlowInstance]
   );
@@ -357,7 +353,6 @@ function Flow() {
                   >
                     Save
                   </Button>
-                  -----
                   {/* <Button
                 appearance="primary"
                 size="small"
@@ -367,13 +362,7 @@ function Flow() {
               >
                 Sub
               </Button> */}
-                  <div
-                    style={{ border: "1px solid blue" }}
-                    onDragStart={(event) => onDragStart(event, "Action")}
-                    draggable
-                  >
-                    Action
-                  </div>
+                  <NodeDragDrop onDragStart={onDragStart} />
                 </div>
               </Panel>
               <div

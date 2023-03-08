@@ -4,9 +4,12 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { setSettingItem } from "../../../reducers/createDiagramSlice";
 import "./state-node.css";
-import "../../../css/fluent.css";
+// import "../../../css/fluent.css";
+import "../../../css/state-styles.css";
+
 import SourceHandle from "../../node-handle/SourceHandle";
 import MainNode from "../MainNode";
+import StateText from "./StateText";
 
 function StateNode(props) {
   const { data, isConnectable, id } = props;
@@ -60,30 +63,27 @@ function StateNode(props) {
         <input id="text" name="text" onChange={onChange} className="nodrag" />
       </div> */}
         <div
-          onClick={() => {
-            // dispatch(setTest());
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            alignItems: "center",
+            padding: 5,
           }}
         >
-          {data?.title}
-        </div>
-        {data?.status?.text && (
           <div
-            style={
-              data?.status?.style || {
-                position: "absolute",
-                bottom: -30,
-                border: "1px solid green",
-                backgroundColor: "white",
-                fontSize: "0.8em",
-                // color: "green",
-                paddingLeft: 5,
-                paddingRight: 5,
-              }
-            }
+            onClick={() => {
+              // dispatch(setTest());
+            }}
           >
-            {data?.status?.text}
+            {data?.title}
           </div>
-        )}
+          {data?.status?.text && (
+            <div style={{ display: "flex", marginTop: 10 }}>
+              <StateText data={data} />
+            </div>
+          )}
+        </div>
         <SourceHandle
           type="source"
           position={Position.Right}

@@ -53,6 +53,7 @@ import {
   PlusOutlined,
 } from "@ant-design/icons";
 import DeleteButton from "./DeleteButton";
+import ColorSelect from "./ColorSelect";
 
 const { Panel } = Collapse;
 const { TextArea } = Input;
@@ -276,42 +277,7 @@ function ActionNodeInfo() {
                   //   marginTop: 20,
                   // }}
                 >
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "center",
-                      marginTop: 10,
-                      marginBottom: 10,
-                    }}
-                  >
-                    {[1, 2, 3, 4, 5, 6, 7].map((i) => {
-                      return (
-                        <div
-                          className={`action-style${i}`}
-                          style={{
-                            display: "flex",
-                            justifyContent: "center",
-                            width: 20,
-                            height: 20,
-                            borderRadius: 4,
-                            cursor: "pointer",
-                            // ...sty,
-                          }}
-                          onClick={() => {
-                            dispatch(
-                              setActionButtonStyle({
-                                nodeIdx,
-                                actionIdx,
-                                styleName: `action-style${i}`,
-                              })
-                            );
-                          }}
-                        >
-                          A
-                        </div>
-                      );
-                    })}
-                  </div>
+                  <ColorSelect nodeIdx={nodeIdx} actionIdx={actionIdx} />
                   <div
                     style={{
                       // width: "50%",
