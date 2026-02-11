@@ -1,0 +1,40 @@
+.form-builder-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.form-builder-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-bottom: 1px solid #e8e8e8;
+  background: #fafafa;
+  z-index: 10;
+}
+
+.form-builder-toolbar .form-name {
+  font-size: 16px;
+  font-weight: 600;
+  flex: 1;
+}
+
+.form-builder-canvas {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.form-builder-canvas .fjs-container {
+  height: 100%;
+  width: 100%;
+}
+
+.form-builder-canvas .fjs-editor-container {
+  height: 100%;
+}
+
+.form-preview-modal .fjs-container {
+  min-height: 300px;
+}

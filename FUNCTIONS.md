@@ -116,6 +116,21 @@
 
 ---
 
+## [2.1] Drag & Drop Form Builder
+
+### FN-014: Form Management Module — CRUD + Visual Form Builder
+- **Prompt:** เพิ่มเมนู Forms สำหรับจัดการฟอร์ม — ตาราง CRUD + visual form builder/designer ใช้ @bpmn-io/form-js พร้อม preview
+- **Status:** done
+- **Details:**
+  - Backend: Form model (id, name, description, schema JSON), REST API (GET/POST/PATCH/DELETE /api/forms)
+  - FormsPage: Ant Design Table with CRUD, Add Form → modal → create → navigate to builder
+  - FormBuilderPage: @bpmn-io/form-js-editor visual designer, Save/Preview/Back, navigation guard (dirty state)
+  - Preview: Modal with @bpmn-io/form-js-viewer rendering saved schema
+  - Sidebar: Forms menu item with FormOutlined icon
+  - Tests: 20 test cases (API 5, Forms Page 6, Edit/Delete 3, Builder 5, Navigation 1)
+
+---
+
 ## [Testing]
 
 ### FN-009: Playwright E2E Tests

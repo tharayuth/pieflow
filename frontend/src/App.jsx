@@ -8,6 +8,8 @@ import Sidebar from "./components/Sidebar/Sidebar";
 import FlowEditorPage from "./pages/FlowEditorPage";
 import OrgChartPage from "./pages/OrgChartPage";
 import StaffPage from "./pages/StaffPage";
+import FormsPage from "./pages/FormsPage";
+import FormBuilderPage from "./pages/FormBuilderPage";
 import "./App.css";
 
 function Layout() {
@@ -28,6 +30,8 @@ const router = createBrowserRouter([
       { path: "/flow-editor", element: <FlowEditorPage /> },
       { path: "/org-chart", element: <OrgChartPage /> },
       { path: "/staff", element: <StaffPage /> },
+      { path: "/forms", element: <FormsPage /> },
+      { path: "/forms/:id", element: <FormBuilderPage /> },
       { path: "*", element: <Navigate to="/flow-editor" replace /> },
     ],
   },

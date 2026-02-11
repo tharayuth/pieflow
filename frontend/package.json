@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@ant-design/icons": "^5.0.1",
+    "@bpmn-io/form-js-editor": "^1.19.0",
+    "@bpmn-io/form-js-viewer": "^1.19.0",
     "@feathersjs/authentication-client": "^5.0.0",
     "@feathersjs/feathers": "^5.0.0",
     "@feathersjs/socketio-client": "^5.0.0",

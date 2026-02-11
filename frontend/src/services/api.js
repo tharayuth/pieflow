@@ -53,6 +53,36 @@ export const orgApi = {
   },
 };
 
+export const formsApi = {
+  async getForms() {
+    const res = await fetch(`${BASE}/forms`);
+    return res.json();
+  },
+  async getForm(id) {
+    const res = await fetch(`${BASE}/forms/${id}`);
+    return res.json();
+  },
+  async createForm(data) {
+    const res = await fetch(`${BASE}/forms`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    return res.json();
+  },
+  async updateForm(id, data) {
+    const res = await fetch(`${BASE}/forms/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    return res.json();
+  },
+  async deleteForm(id) {
+    await fetch(`${BASE}/forms/${id}`, { method: "DELETE" });
+  },
+};
+
 export const staffApi = {
   async getStaff() {
     const res = await fetch(`${BASE}/staff`);

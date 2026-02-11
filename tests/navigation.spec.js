@@ -10,6 +10,7 @@ test.describe("Navigation & Sidebar", () => {
     await page.goto("/org-chart");
     await expect(page.locator(".ant-menu-item").filter({ hasText: "Org Chart" })).toBeVisible();
     await expect(page.locator(".ant-menu-item").filter({ hasText: "Staff" })).toBeVisible();
+    await expect(page.locator(".ant-menu-item").filter({ hasText: "Forms" })).toBeVisible();
     await expect(page.locator(".ant-menu-item").filter({ hasText: "Flow Editor" })).toBeVisible();
   });
 

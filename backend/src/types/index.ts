@@ -27,6 +27,18 @@ export interface UpdateStaffBody {
   roles?: string[];
 }
 
+export interface CreateFormBody {
+  name: string;
+  description?: string;
+  schema?: unknown;
+}
+
+export interface UpdateFormBody {
+  name?: string;
+  description?: string;
+  schema?: unknown;
+}
+
 export interface IdParams {
   id: string;
 }
