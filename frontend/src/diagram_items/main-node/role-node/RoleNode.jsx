@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, useContext } from "react";
 import { Handle, Position, useReactFlow, NodeToolbar } from "reactflow";
 import { useDispatch, useSelector } from "react-redux";
 
-import { Card } from "@fluentui/react-components/unstable";
+import { Card } from "@fluentui/react-components";
 
 import { ClipboardTextEdit24Regular, Eye24Filled } from "@fluentui/react-icons";
 
