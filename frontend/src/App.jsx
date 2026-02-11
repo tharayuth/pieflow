@@ -1,53 +1,23 @@
-import { useState, useRef, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import ReactFlow, { ReactFlowProvider, useReactFlow } from "reactflow";
-import { G } from "./utils/GlobalFuntionContext";
-
-import reactLogo from "./assets/react.svg";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Sidebar from "./components/Sidebar/Sidebar";
+import FlowEditorPage from "./pages/FlowEditorPage";
+import OrgChartPage from "./pages/OrgChartPage";
 import "./App.css";
-import "./css/reactflow.css";
-
-import Flow from "./FlowEg/Flow";
-
-import {
-  getIsShowRightPanel,
-  toggleRightPanel,
-} from "./reducers/createDiagramSlice";
-import RightPanel from "./FlowEg/RightPanel/RightPanel";
-import { FluentProvider, teamsLightTheme } from "@fluentui/react-components";
-import FeatherConn from "./FeatherConn/FeatherConn";
 
 function App() {
-  const g = useRef();
-  g.current = { test: () => alert("test") };
-
   return (
-    <ReactFlowProvider>
-      <G.Provider value={g}>
-        <div
-          style={{
-            display: "flex",
-            height: "100%",
-            width: "100%",
-            flexDirection: "column",
-          }}
-        >
-          <div
-            style={{ display: "flex", height: 20, backgroundColor: "#bdbdbd" }}
-          >
-            <FeatherConn g={g} />
-          </div>
-          <div style={{ display: "flex", height: "100%", width: "100%" }}>
-            <div style={{ display: "flex", height: "100%", width: "100%" }}>
-              <Flow />
-            </div>
-            <FluentProvider theme={teamsLightTheme}>
-              <RightPanel />
-            </FluentProvider>
-          </div>
+    <BrowserRouter>
+      <div style={{ display: "flex", height: "100%", width: "100%" }}>
+        <Sidebar />
+        <div style={{ flex: 1, overflow: "hidden" }}>
+          <Routes>
+            <Route path="/flow-editor" element={<FlowEditorPage />} />
+            <Route path="/org-chart" element={<OrgChartPage />} />
+            <Route path="*" element={<Navigate to="/flow-editor" replace />} />
+          </Routes>
         </div>
-      </G.Provider>
-    </ReactFlowProvider>
+      </div>
+    </BrowserRouter>
   );
 }
 

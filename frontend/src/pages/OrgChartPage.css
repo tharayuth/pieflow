@@ -1,0 +1,17 @@
+.org-chart-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+.org-chart-toolbar {
+  padding: 8px 12px;
+  background: #fafafa;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.org-chart-canvas {
+  flex: 1;
+  width: 100%;
+}

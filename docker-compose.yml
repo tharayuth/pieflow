@@ -1,4 +1,41 @@
 services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pieflow-postgres
+    ports:
+      - "5454:5432"
+    environment:
+      POSTGRES_USER: pieflow
+      POSTGRES_PASSWORD: pieflow123
+      POSTGRES_DB: pieflow
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pieflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pieflow-backend
+    ports:
+      - "3737:3737"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://pieflow:pieflow123@postgres:5432/pieflow?schema=public
+      - PORT=3737
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
   frontend:
     build:
       context: ./frontend
@@ -12,32 +49,11 @@ services:
       - /app/node_modules
     environment:
       - NODE_ENV=development
+    depends_on:
+      - backend
     restart: unless-stopped
     stdin_open: true
     tty: true
 
-  # Backend service (uncomment when ready)
-  # backend:
-  #   build:
-  #     context: ./backend
-  #     dockerfile: Dockerfile
-  #   container_name: pieflow-backend
-  #   ports:
-  #     - "3000:3000"
-  #   volumes:
-  #     - ./backend:/app
-  #     - /app/node_modules
-  #   environment:
-  #     - NODE_ENV=development
-  #   restart: unless-stopped
-
-  # Uncomment for production build
-  # frontend-prod:
-  #   build:
-  #     context: ./frontend
-  #     dockerfile: Dockerfile
-  #     target: production
-  #   container_name: pieflow-frontend-prod
-  #   ports:
-  #     - "8080:80"
-  #   restart: unless-stopped
+volumes:
+  postgres_data:
