@@ -4,6 +4,7 @@ import { Menu } from "antd";
 import {
   ApartmentOutlined,
   NodeIndexOutlined,
+  TeamOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
 } from "@ant-design/icons";
@@ -11,6 +12,7 @@ import "./Sidebar.css";
 
 const items = [
   { key: "/org-chart", icon: <ApartmentOutlined />, label: "Org Chart" },
+  { key: "/staff", icon: <TeamOutlined />, label: "Staff" },
   { key: "/flow-editor", icon: <NodeIndexOutlined />, label: "Flow Editor" },
 ];
 

@@ -29,3 +29,37 @@ export const orgApi = {
     await fetch(`${BASE}/roles/${id}`, { method: "DELETE" });
   },
 };
+
+export const staffApi = {
+  async getStaff() {
+    const res = await fetch(`${BASE}/staff`);
+    return res.json();
+  },
+  async createStaff(data) {
+    const res = await fetch(`${BASE}/staff`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    return res.json();
+  },
+  async updateStaff(id, data) {
+    const res = await fetch(`${BASE}/staff/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    return res.json();
+  },
+  async deleteStaff(id) {
+    await fetch(`${BASE}/staff/${id}`, { method: "DELETE" });
+  },
+  async getStaffHierarchy(id) {
+    const res = await fetch(`${BASE}/staff/${id}/hierarchy`);
+    return res.json();
+  },
+  async getBlockHierarchy(blockId) {
+    const res = await fetch(`${BASE}/orgchart/hierarchy/${blockId}`);
+    return res.json();
+  },
+};

@@ -1,5 +1,5 @@
 import { Handle, Position } from "reactflow";
-import { Tag } from "antd";
+import { Tag, Badge } from "antd";
 import {
   BankOutlined,
   TeamOutlined,
@@ -16,6 +16,7 @@ const typeConfig = {
 
 export default function BlockNode({ data }) {
   const cfg = typeConfig[data.type] || typeConfig.department;
+  const staff = data.staff || [];
 
   return (
     <div
@@ -42,6 +43,24 @@ export default function BlockNode({ data }) {
           {data.roles.map((role, i) => (
             <Tag key={i} color="orange" style={{ fontSize: 10, margin: 0 }}>{role}</Tag>
           ))}
+        </div>
+      )}
+      {data.type === "position" && staff.length > 0 && (
+        <div style={{ marginTop: 6, borderTop: "1px dashed #eee", paddingTop: 4 }}>
+          {staff.length === 1 ? (
+            <div style={{ fontSize: 11, color: "#555" }}>
+              <UserOutlined style={{ marginRight: 3 }} />
+              {staff[0].name}
+            </div>
+          ) : (
+            <div
+              onClick={(e) => { e.stopPropagation(); data.onStaffClick?.(); }}
+              style={{ fontSize: 11, color: "#1677ff", cursor: "pointer" }}
+            >
+              <UserOutlined style={{ marginRight: 3 }} />
+              {staff.length} staff
+            </div>
+          )}
         </div>
       )}
       <Handle type="source" position={Position.Bottom} style={{ background: cfg.color }} />

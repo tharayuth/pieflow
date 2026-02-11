@@ -1,0 +1,11 @@
+.staff-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px;
+  overflow: auto;
+}
+
+.staff-toolbar {
+  margin-bottom: 16px;
+}
