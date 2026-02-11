@@ -13,13 +13,15 @@ export default function StaffPage() {
   const [editing, setEditing] = useState(null);
   const [hierarchyMap, setHierarchyMap] = useState({});
   const [blockMap, setBlockMap] = useState({});
+  const [jobTitleMap, setJobTitleMap] = useState({});
 
   const loadData = useCallback(async () => {
     setLoading(true);
     try {
-      const [staff, chart] = await Promise.all([
+      const [staff, chart, jts] = await Promise.all([
         staffApi.getStaff(),
         orgApi.getOrgChart(),
+        orgApi.getJobTitles(),
       ]);
       setStaffList(staff);
 
@@ -27,6 +29,10 @@ export default function StaffPage() {
       const bMap = {};
       nodes.forEach((n) => { bMap[n.id] = n.data; });
       setBlockMap(bMap);
+
+      const jtMap = {};
+      for (const jt of jts) jtMap[jt.id] = jt.name;
+      setJobTitleMap(jtMap);
 
       const hMap = {};
       for (const s of staff) {
@@ -81,7 +87,7 @@ export default function StaffPage() {
         const roles = record.roles || [];
         return (
           <Space size={4} wrap>
-            <Tag color="orange">{block.name}</Tag>
+            <Tag color="orange">{(block.jobTitleId && jobTitleMap[block.jobTitleId]) || block.name}</Tag>
             {roles.map((r) => <Tag key={r}>{r}</Tag>)}
           </Space>
         );

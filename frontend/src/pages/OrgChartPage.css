@@ -15,3 +15,25 @@
   flex: 1;
   width: 100%;
 }
+
+.org-chart-canvas .react-flow__node.selected > div {
+  outline: 3px solid #1677ff;
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.ant-modal .ant-select-focused .ant-select-selector,
+.ant-modal .ant-input:focus,
+.ant-modal .ant-input-focused,
+.ant-modal .ant-select-selector:focus-within,
+.ant-modal .ant-select-open .ant-select-selector,
+.ant-modal .ant-select-focused:not(.ant-select-disabled) .ant-select-selector {
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.1) !important;
+  border-color: #d9d9d9 !important;
+}
+
+.ant-modal .ant-select-selector,
+.ant-modal .ant-input {
+  outline: none !important;
+}

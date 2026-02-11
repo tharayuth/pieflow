@@ -76,6 +76,44 @@
 - **Details:**
   - เพิ่ม deleteKeyCode="Backspace" ใน ReactFlow
 
+### FN-010: แก้ Undo/Redo ทำงานไม่ครบ + Copy Node + Job Title Master
+- **Prompt:** Undo/redo ทำได้ขั้นเดียวหรือไม่ครบ, ทำให้ copy node ได้, Position type ต้องมี Job Title (master data) แสดงแทน Name
+- **Status:** done
+- **Details:**
+  - **Undo/Redo fix:** ใช้ `suppressHistory` ref แทน `skipNextPush`, เพิ่ม `snapshotEqual()` กัน duplicate, undo/redo บันทึก current state ก่อน apply snapshot
+  - **Copy Node:** Ctrl+C copy selected nodes, Ctrl+V paste, ปุ่ม Copy ใน toolbar, multi-select ด้วย Shift
+  - **Job Title:** JobTitle model (master data, CRUD API), Position type ใช้ jobTitle แทน name, AutoComplete ใน BlockModal, BlockNode แสดง jobTitle
+
+### FN-011: Selected Node กรอบชัด + Duplicate + Delete key + Load button
+- **Prompt:** Select node ให้มีกรอบชัด, เปลี่ยน Copy เป็น Duplicate กดแล้ว dup ออกมาเลย, ลบ node ด้วย Del key, เพิ่มปุ่ม Load ข้าง Save กด Load แล้ว Save เคลียร์สี
+- **Status:** done
+- **Details:**
+  - CSS `.react-flow__node.selected > div` outline 3px solid #1677ff
+  - Duplicate: ปุ่ม toolbar + Ctrl+D, สร้าง node ใหม่ offset +40px จากตัวเดิม
+  - Delete: Delete/Backspace key ลบ selected nodes+edges (ReactFlow built-in + pushHistory)
+  - Load button: ข้าง Save, กดแล้ว reload จาก server, dirty=false, history reset
+  - ปุ่ม Delete (ถังขยะ) ใน toolbar สำหรับลบ selected nodes
+
+### FN-012: แก้กรอบสีน้ำเงินใน Modal + Job Title Management Table
+- **Prompt:** Select ของ JobTitle และ Roles มีกรอบสีน้ำเงินแปลก, Job Title ควร Add Edit Delete ง่ายกว่านี้ ทำเป็นปุ่มเปิด table จัดการ
+- **Status:** done
+- **Feature:** 1.1
+- **Details:**
+  - CSS fix: scope selected outline เฉพาะ `.org-chart-canvas`, override Ant Design focus styles ใน modal
+  - JobTitleModal: ตาราง CRUD (Add/Edit inline/Delete with confirm), ปุ่ม "Job Titles" ใน toolbar เปิด modal
+
+### FN-013: แก้กรอบสีน้ำเงินซ้อนใน Modal + Job Title อ้างอิงด้วย ID
+- **Prompt:** กรอบสีน้ำเงินยังซ้อนอยู่ใน Job Title/Role select, Job Title ต้องอ้างอิงด้วย id ถ้า edit ชื่อที่ Master ให้ node Position เปลี่ยนชื่อตาม
+- **Status:** done
+- **Feature:** 1.1
+- **Details:**
+  - เปลี่ยน AutoComplete → Select (showSearch) ทั้ง Job Title และ Role ใน BlockModal แก้ปัญหา focus outline ซ้อน
+  - CSS เพิ่ม selector `.ant-select-open`, `.ant-select-focused:not(.ant-select-disabled)` + border-color override
+  - `data.jobTitle` (name string) → `data.jobTitleId` (ID reference) ทั้งระบบ
+  - `cleanNodes()` เก็บ `jobTitleId`, `BlockNode` รับ `jobTitleName` resolved จาก `jobTitleMap`
+  - `StaffModal` + `StaffPage` โหลด jobTitles แยก แล้ว resolve ชื่อผ่าน `jobTitleMap`
+  - เมื่อ edit ชื่อใน JobTitleModal → node Position แสดงชื่อใหม่ทันที (เพราะ resolve จาก ID)
+
 ---
 
 ## [Testing]

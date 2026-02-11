@@ -17,10 +17,11 @@ test.describe("OrgChart Unsaved Changes Guard", () => {
   test("clicking Stay keeps user on OrgChart", async ({ page }) => {
     await page.goto("/org-chart");
     await page.waitForSelector(".react-flow__renderer", { timeout: 10000 });
+    await page.waitForTimeout(1000);
     await page.getByRole("button", { name: /add block/i }).click();
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(1000);
     await page.locator(".ant-menu-item").filter({ hasText: "Staff" }).click();
-    await page.waitForSelector(".ant-modal-confirm", { timeout: 3000 });
+    await page.waitForSelector(".ant-modal-confirm", { timeout: 5000 });
     await page.locator(".ant-modal-confirm").getByRole("button", { name: "Stay" }).click();
     await page.waitForTimeout(500);
     await expect(page).toHaveURL(/org-chart/);
@@ -29,10 +30,11 @@ test.describe("OrgChart Unsaved Changes Guard", () => {
   test("clicking Leave navigates away", async ({ page }) => {
     await page.goto("/org-chart");
     await page.waitForSelector(".react-flow__renderer", { timeout: 10000 });
+    await page.waitForTimeout(1000);
     await page.getByRole("button", { name: /add block/i }).click();
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(1000);
     await page.locator(".ant-menu-item").filter({ hasText: "Staff" }).click();
-    await page.waitForSelector(".ant-modal-confirm", { timeout: 3000 });
+    await page.waitForSelector(".ant-modal-confirm", { timeout: 5000 });
     await page.locator(".ant-modal-confirm").getByRole("button", { name: "Leave" }).click();
     await page.waitForTimeout(500);
     await expect(page).toHaveURL(/staff/);

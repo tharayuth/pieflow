@@ -7,6 +7,10 @@ export interface CreateRoleBody {
   name: string;
 }
 
+export interface CreateJobTitleBody {
+  name: string;
+}
+
 export interface CreateStaffBody {
   name: string;
   email: string;

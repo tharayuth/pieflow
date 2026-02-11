@@ -23,6 +23,12 @@ model Role {
   createdAt DateTime @default(now())
 }
 
+model JobTitle {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+}
+
 model Staff {
   id        String   @id @default(cuid())
   name      String

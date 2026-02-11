@@ -1,21 +1,30 @@
 import { useState, useEffect } from "react";
 import { Modal, Form, Input, Select } from "antd";
 import { orgApi, staffApi } from "../../services/api";
+import { useMemo } from "react";
 import HierarchyBreadcrumb from "./HierarchyBreadcrumb";
 
 export default function StaffModal({ open, staff, onCancel, onSave }) {
   const [form] = Form.useForm();
   const [blocks, setBlocks] = useState([]);
   const [allNodes, setAllNodes] = useState([]);
+  const [jobTitles, setJobTitles] = useState([]);
   const [selectedBlock, setSelectedBlock] = useState(null);
   const [hierarchy, setHierarchy] = useState([]);
 
+  const jobTitleMap = useMemo(() => {
+    const map = {};
+    for (const jt of jobTitles) map[jt.id] = jt.name;
+    return map;
+  }, [jobTitles]);
+
   useEffect(() => {
     if (!open) return;
-    orgApi.getOrgChart().then((chart) => {
+    Promise.all([orgApi.getOrgChart(), orgApi.getJobTitles()]).then(([chart, jts]) => {
       const nodes = chart.nodes || [];
       setAllNodes(nodes);
       setBlocks(nodes.filter((n) => n.data.type === "position"));
+      setJobTitles(jts);
     });
   }, [open]);
 
@@ -78,7 +87,7 @@ export default function StaffModal({ open, staff, onCancel, onSave }) {
             placeholder="Select position block..."
             onChange={handleBlockChange}
             options={blocks.map((b) => ({
-              label: `${b.data.name} (${b.data.roles?.join(", ") || "no roles"})`,
+              label: `${(b.data.jobTitleId && jobTitleMap[b.data.jobTitleId]) || b.data.name} (${b.data.roles?.join(", ") || "no roles"})`,
               value: b.id,
             }))}
           />

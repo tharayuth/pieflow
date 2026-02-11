@@ -28,9 +28,10 @@ test.describe("OrgChart Page", () => {
   });
 
   test("add block creates a new node", async ({ page }) => {
+    await page.locator(".react-flow__node").first().waitFor({ timeout: 5000 });
     const before = await page.locator(".react-flow__node").count();
     await page.getByRole("button", { name: /add block/i }).click();
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(500);
     const after = await page.locator(".react-flow__node").count();
     expect(after).toBe(before + 1);
   });
@@ -43,33 +44,36 @@ test.describe("OrgChart Page", () => {
   });
 
   test("undo reverts add block", async ({ page }) => {
+    await page.locator(".react-flow__node").first().waitFor({ timeout: 5000 });
     const before = await page.locator(".react-flow__node").count();
     await page.getByRole("button", { name: /add block/i }).click();
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(500);
     expect(await page.locator(".react-flow__node").count()).toBe(before + 1);
     await page.locator("button[title='Undo (Ctrl+Z)']").click();
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(500);
     expect(await page.locator(".react-flow__node").count()).toBe(before);
   });
 
   test("redo restores undone action", async ({ page }) => {
+    await page.locator(".react-flow__node").first().waitFor({ timeout: 5000 });
     const before = await page.locator(".react-flow__node").count();
     await page.getByRole("button", { name: /add block/i }).click();
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(500);
     await page.locator("button[title='Undo (Ctrl+Z)']").click();
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(500);
     expect(await page.locator(".react-flow__node").count()).toBe(before);
     await page.locator("button[title='Redo (Ctrl+Y)']").click();
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(500);
     expect(await page.locator(".react-flow__node").count()).toBe(before + 1);
   });
 
   test("Ctrl+Z triggers undo", async ({ page }) => {
+    await page.locator(".react-flow__node").first().waitFor({ timeout: 5000 });
     const before = await page.locator(".react-flow__node").count();
     await page.getByRole("button", { name: /add block/i }).click();
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(500);
     await page.keyboard.press("Control+z");
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(500);
     expect(await page.locator(".react-flow__node").count()).toBe(before);
   });
 

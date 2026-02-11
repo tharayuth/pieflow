@@ -28,6 +28,29 @@ export const orgApi = {
   async deleteRole(id) {
     await fetch(`${BASE}/roles/${id}`, { method: "DELETE" });
   },
+  async getJobTitles() {
+    const res = await fetch(`${BASE}/job-titles`);
+    return res.json();
+  },
+  async createJobTitle(name) {
+    const res = await fetch(`${BASE}/job-titles`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name }),
+    });
+    return res.json();
+  },
+  async updateJobTitle(id, name) {
+    const res = await fetch(`${BASE}/job-titles/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name }),
+    });
+    return res.json();
+  },
+  async deleteJobTitle(id) {
+    await fetch(`${BASE}/job-titles/${id}`, { method: "DELETE" });
+  },
 };
 
 export const staffApi = {

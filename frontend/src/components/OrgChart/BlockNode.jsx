@@ -1,5 +1,5 @@
 import { Handle, Position } from "reactflow";
-import { Tag, Badge } from "antd";
+import { Tag } from "antd";
 import {
   BankOutlined,
   TeamOutlined,
@@ -17,6 +17,9 @@ const typeConfig = {
 export default function BlockNode({ data }) {
   const cfg = typeConfig[data.type] || typeConfig.department;
   const staff = data.staff || [];
+  const displayName = data.type === "position" && data.jobTitleName
+    ? data.jobTitleName
+    : data.name;
 
   return (
     <div
@@ -34,7 +37,7 @@ export default function BlockNode({ data }) {
     >
       <Handle type="target" position={Position.Top} style={{ background: cfg.color }} />
       <div style={{ fontSize: 18, marginBottom: 4 }}>{cfg.icon}</div>
-      <div style={{ fontWeight: 600, fontSize: 13 }}>{data.name}</div>
+      <div style={{ fontWeight: 600, fontSize: 13 }}>{displayName}</div>
       <Tag color={cfg.color} style={{ marginTop: 4, fontSize: 11 }}>
         {data.type}
       </Tag>

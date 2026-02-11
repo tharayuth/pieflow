@@ -1,8 +1,12 @@
 import { useState, useEffect } from "react";
-import { Modal, Form, Input, Select, Tag, Button, Space, Popconfirm, AutoComplete } from "antd";
+import { Modal, Form, Input, Select, Tag, Button, Space, Popconfirm } from "antd";
 import { PlusOutlined, DeleteOutlined } from "@ant-design/icons";
 
-export default function BlockModal({ open, block, onCancel, onSave, onDelete, allRoles, onCreateRole }) {
+export default function BlockModal({
+  open, block, onCancel, onSave, onDelete,
+  allRoles, onCreateRole,
+  allJobTitles,
+}) {
   const [form] = Form.useForm();
   const [roles, setRoles] = useState([]);
   const [roleInput, setRoleInput] = useState("");
@@ -10,7 +14,11 @@ export default function BlockModal({ open, block, onCancel, onSave, onDelete, al
 
   useEffect(() => {
     if (open && block) {
-      form.setFieldsValue({ name: block.name, type: block.type });
+      form.setFieldsValue({
+        name: block.name,
+        type: block.type,
+        jobTitleId: block.jobTitleId || undefined,
+      });
       setBlockType(block.type);
       setRoles(block.type === "position" ? (block.roles || []) : []);
       setRoleInput("");
@@ -33,17 +41,34 @@ export default function BlockModal({ open, block, onCancel, onSave, onDelete, al
 
   const handleTypeChange = (val) => {
     setBlockType(val);
-    if (val !== "position") setRoles([]);
+    if (val !== "position") {
+      setRoles([]);
+      form.setFieldValue("jobTitleId", undefined);
+    }
   };
 
   const handleOk = async () => {
     const values = await form.validateFields();
-    onSave({ ...values, roles: values.type === "position" ? roles : [] });
+    const isPosition = values.type === "position";
+    const jt = isPosition && values.jobTitleId
+      ? (allJobTitles || []).find((j) => j.id === values.jobTitleId)
+      : null;
+    onSave({
+      ...values,
+      name: isPosition ? (jt?.name || values.name) : values.name,
+      roles: isPosition ? roles : [],
+      jobTitleId: isPosition ? (values.jobTitleId || null) : null,
+    });
   };
+
+  const jobTitleOptions = (allJobTitles || []).map((jt) => ({
+    label: jt.name,
+    value: jt.id,
+  }));
 
   const availableOptions = allRoles
     .filter((r) => !roles.includes(r.name))
-    .map((r) => ({ value: r.name }));
+    .map((r) => ({ value: r.name, label: r.name }));
 
   return (
     <Modal
@@ -66,9 +91,6 @@ export default function BlockModal({ open, block, onCancel, onSave, onDelete, al
       ]}
     >
       <Form form={form} layout="vertical">
-        <Form.Item name="name" label="Name" rules={[{ required: true }]}>
-          <Input />
-        </Form.Item>
         <Form.Item name="type" label="Type" initialValue="department">
           <Select onChange={handleTypeChange}
             options={[
@@ -79,6 +101,23 @@ export default function BlockModal({ open, block, onCancel, onSave, onDelete, al
             ]}
           />
         </Form.Item>
+        {blockType === "position" ? (
+          <Form.Item name="jobTitleId" label="Job Title" rules={[{ required: true, message: "Please select a job title" }]}>
+            <Select
+              showSearch
+              allowClear
+              placeholder="Select job title..."
+              options={jobTitleOptions}
+              filterOption={(input, option) =>
+                option.label.toLowerCase().includes(input.toLowerCase())
+              }
+            />
+          </Form.Item>
+        ) : (
+          <Form.Item name="name" label="Name" rules={[{ required: true }]}>
+            <Input />
+          </Form.Item>
+        )}
       </Form>
       {blockType === "position" && (
         <>
@@ -91,16 +130,23 @@ export default function BlockModal({ open, block, onCancel, onSave, onDelete, al
             ))}
           </div>
           <Space.Compact style={{ width: "100%" }}>
-            <AutoComplete
-              value={roleInput}
-              onChange={setRoleInput}
+            <Select
+              showSearch
+              value={roleInput || undefined}
+              onChange={(val) => {
+                setRoleInput(val);
+                if (val && !roles.includes(val)) {
+                  setRoles([...roles, val]);
+                  setRoleInput("");
+                }
+              }}
               options={availableOptions}
-              placeholder="Select or create role..."
+              placeholder="Select role..."
               filterOption={(input, option) =>
-                option.value.toLowerCase().includes(input.toLowerCase())
+                option.label.toLowerCase().includes(input.toLowerCase())
               }
               style={{ flex: 1 }}
-              onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addRole(); } }}
+              allowClear
             />
             <Button icon={<PlusOutlined />} onClick={addRole} />
           </Space.Compact>

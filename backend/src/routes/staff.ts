@@ -4,7 +4,7 @@ import { CreateStaffBody, UpdateStaffBody, IdParams } from "../types/index.js";
 
 interface OrgNode {
   id: string;
-  data: { name: string; type: string; roles?: string[] };
+  data: { name: string; type: string; roles?: string[]; jobTitleId?: string | null };
 }
 interface OrgEdge {
   source: string;
@@ -22,7 +22,8 @@ function buildHierarchy(
   blockId: string,
   nodes: OrgNode[],
   edges: OrgEdge[],
-  staffByBlock: Map<string, string[]>
+  staffByBlock: Map<string, string[]>,
+  jobTitleMap: Map<string, string>
 ): HierarchyItem[] {
   const nodeMap = new Map(nodes.map((n) => [n.id, n]));
   const chain: HierarchyItem[] = [];
@@ -33,9 +34,13 @@ function buildHierarchy(
     visited.add(current);
     const node = nodeMap.get(current);
     if (!node) break;
+    let displayName = node.data.name;
+    if (node.data.type === "position" && node.data.jobTitleId) {
+      displayName = jobTitleMap.get(node.data.jobTitleId) || node.data.name;
+    }
     const item: HierarchyItem = {
       id: node.id,
-      name: node.data.name,
+      name: displayName,
       type: node.data.type,
     };
     const names = staffByBlock.get(node.id);
@@ -46,6 +51,11 @@ function buildHierarchy(
   }
 
   return chain;
+}
+
+async function getJobTitleMap() {
+  const jts = await prisma.jobTitle.findMany();
+  return new Map(jts.map((jt) => [jt.id, jt.name]));
 }
 
 async function getStaffByBlock() {
@@ -99,7 +109,8 @@ export default async function staffRoutes(app: FastifyInstance) {
     const nodes = chart.nodes as unknown as OrgNode[];
     const edges = chart.edges as unknown as OrgEdge[];
     const staffByBlock = await getStaffByBlock();
-    return buildHierarchy(staff.blockId, nodes, edges, staffByBlock);
+    const jobTitleMap = await getJobTitleMap();
+    return buildHierarchy(staff.blockId, nodes, edges, staffByBlock, jobTitleMap);
   });
 
   app.get("/api/orgchart/hierarchy/:blockId", async (req) => {
@@ -112,6 +123,7 @@ export default async function staffRoutes(app: FastifyInstance) {
     const nodes = chart.nodes as unknown as OrgNode[];
     const edges = chart.edges as unknown as OrgEdge[];
     const staffByBlock = await getStaffByBlock();
-    return buildHierarchy(blockId, nodes, edges, staffByBlock);
+    const jobTitleMap = await getJobTitleMap();
+    return buildHierarchy(blockId, nodes, edges, staffByBlock, jobTitleMap);
   });
 }
