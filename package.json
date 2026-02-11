@@ -1,0 +1,23 @@
+{
+  "name": "pieflow",
+  "version": "1.0.0",
+  "description": "A full-stack application with React frontend and backend services.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@gitlab.com/pieflow/client.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://gitlab.com/pieflow/client/issues"
+  },
+  "homepage": "https://gitlab.com/pieflow/client#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2"
+  }
+}

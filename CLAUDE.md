@@ -62,6 +62,43 @@ Redux Toolkit store in `frontend/src/reducers/`:
 - Mixed UI libraries: Ant Design (icons, some components) + FluentUI (right panel)
 - `GlobalFuntionContext.js` provides shared functions via React Context
 
+## Testing
+
+```bash
+# E2E Tests (Playwright)
+npx playwright test                    # Run all tests
+npx playwright test --reporter=list    # Run with detailed output
+npx playwright test tests/api.spec.js  # Run specific test file
+```
+
 ## Deployment
 - Firebase Hosting configured (project: "pieflow", deploys `dist/`)
 - Docker multi-stage: dev (Node 18 Alpine) and prod (Nginx Alpine)
+
+## Tracking Instructions
+
+**ทุกครั้งที่ได้รับ prompt สั่งงาน ต้องทำสิ่งนี้เสมอ:**
+
+1. **ระบุ Feature** — อ่าน `FEATURES.md` เพื่อจับคู่ว่า prompt ที่สั่งมาเกี่ยวข้องกับ Feature ไหน (ใช้หมายเลข เช่น 1.1, 2.1)
+2. **อัพเดต `FUNCTIONS.md`** — บันทึก function/งานใหม่ที่ได้รับ โดยจัดกลุ่มตาม Feature number จาก FEATURES.md
+3. **อัพเดต `BUGS.md`** — ถ้า prompt เป็นการแจ้ง bug หรือพบ bug ระหว่างทำงาน ให้บันทึกลง BUGS.md โดยระบุ Feature ที่เกี่ยวข้อง
+
+### Format ของ FUNCTIONS.md
+```markdown
+## [Feature Number] Feature Name
+### FN-XXX: Short title
+- **Prompt:** สรุปสิ่งที่สั่ง
+- **Status:** pending | in-progress | done
+- **Details:** รายละเอียด
+```
+
+### Format ของ BUGS.md
+```markdown
+## [Feature Number] Feature Name
+### BUG-XXX: Short title
+- **Reported:** วันที่
+- **Status:** open | fixed | wontfix
+- **Feature:** Feature number
+- **Description:** อาการ
+- **Fix:** วิธีแก้ (หลังแก้แล้ว)
+```
