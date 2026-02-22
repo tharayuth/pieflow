@@ -1,0 +1,3 @@
+export IS_SANDBOX=1; claude --dangerously-skip-permissions
+
+export IS_SANDBOX=1; claude --dangerously-skip-permissions --resume 4b86bfbc-549f-4e97-85bb-2780c3222301
