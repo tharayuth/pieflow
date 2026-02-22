@@ -14,93 +14,80 @@ import authentication from "@feathersjs/authentication-client";
 import workflow from "./workflow";
 import revision from "./revision";
 
-const socket = io("http://localhost:3030");
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "";
+const backendEnabled = !!BACKEND_URL;
+const socket = backendEnabled ? io(BACKEND_URL) : null;
 
 function FeatherConn({ g }) {
   const [isConnected, setIsConnected] = useState(false);
 
   const fclient = useRef();
-  let client = fclient.current;
-  client = feathers();
-  client.configure(socketio(socket));
-  client.configure(authentication());
-
-  const messageService = client.service("messages");
-  const workflowService = client.service("workflow");
-  const revisionService = client.service("revision");
-  const authen = client.service("authentication");
-
-  // Login function
-  async function login() {
-    try {
-      // Attempt to log in with provided credentials
-      await client.authentication.authenticate({
-        strategy: "local",
-        email: "kai@gmail.com",
-        password: "12345",
-      });
-      console.log("login success");
-      // If successful, redirect to home page or do something else
-      // window.location.href = "/home";
-    } catch (error) {
-      // Handle error (e.g. display message to user)
-      console.error(error);
-    }
-  }
 
   useEffect(() => {
+    if (!backendEnabled) {
+      g.current = { ...g.current, fclient: null, login: () => {}, db: {} };
+      return;
+    }
+
+    let client = feathers();
+    client.configure(socketio(socket));
+    client.configure(authentication());
+    fclient.current = client;
+
+    const workflowService = client.service("workflow");
+
+    async function login() {
+      try {
+        await client.authentication.authenticate({
+          strategy: "local",
+          email: "kai@gmail.com",
+          password: "12345",
+        });
+        console.log("login success");
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
     g.current = {
       ...g.current,
       fclient: client,
       login: login,
       db: { workflow: workflow(client), revision: revision(client) },
     };
-  }, []);
 
-  console.log("g.current");
+    const onConnect = () => setIsConnected(true);
+    const onDisconnect = () => setIsConnected(false);
+    setIsConnected(socket.connected);
+    socket.on("connect", onConnect);
+    socket.on("disconnect", onDisconnect);
 
-  useEffect(() => {
-    const connection = socket.connected;
-    setIsConnected(connection);
-
-    socket.on("connect", () => {
-      setIsConnected(true);
-    });
-
-    socket.on("disconnect", () => {
-      setIsConnected(false);
-    });
-
-    return () => {
-      socket.off("connect");
-      socket.off("disconnect");
-    };
-  }, []);
-
-  useEffect(() => {
-    console.log("isConnected", isConnected);
-    if (isConnected) {
-      reAuthenticate();
-    }
-  }, [isConnected]);
-
-  useEffect(() => {
     workflowService.on("created", (message) => {
       console.log("on create", message);
     });
+
     return () => {
+      socket.off("connect", onConnect);
+      socket.off("disconnect", onDisconnect);
       workflowService.off("created");
     };
   }, []);
 
-  const reAuthenticate = async () => {
-    try {
-      await client.authentication.reAuthenticate();
-      console.log("reAuthenticate done");
-    } catch (e) {
-      console.error("reAuthenticate error", e);
+  useEffect(() => {
+    if (isConnected && fclient.current) {
+      fclient.current.authentication.reAuthenticate().catch((e) => {
+        console.error("reAuthenticate error", e);
+      });
     }
-  };
+  }, [isConnected]);
+
+  if (!backendEnabled) {
+    return (
+      <div style={{ display: "flex", flex: 1, top: 0, background: "#666" }}>
+        offline (no backend)
+      </div>
+    );
+  }
 
   return (
     <div

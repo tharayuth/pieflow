@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "mermaid-diagrams": {
+      "type": "sse",
+      "url": "http://192.168.8.38:3849/sse"
+    },
+    "plane": {
+      "command": "uvx",
+      "args": ["plane-mcp-server", "stdio"],
+      "env": {
+        "PLANE_API_KEY": "plane_api_857ea5f659564801adfc84c1846acf77",
+        "PLANE_WORKSPACE_SLUG": "isingleform",
+        "PLANE_BASE_URL": "http://192.168.8.38:8381"
+      }
+    }
+  }
+}

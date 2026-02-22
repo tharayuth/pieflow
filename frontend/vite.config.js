@@ -11,7 +11,7 @@ export default defineConfig({
     },
     proxy: {
       "/api": {
-        target: "http://backend:3737",
+        target: process.env.VITE_API_TARGET || "http://localhost:3737",
         changeOrigin: true,
       },
     },

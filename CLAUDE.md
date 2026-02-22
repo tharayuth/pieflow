@@ -79,9 +79,9 @@ npx playwright test tests/api.spec.js  # Run specific test file
 
 **ทุกครั้งที่ได้รับ prompt สั่งงาน ต้องทำสิ่งนี้เสมอ:**
 
-1. **ระบุ Feature** — อ่าน `FEATURES.md` เพื่อจับคู่ว่า prompt ที่สั่งมาเกี่ยวข้องกับ Feature ไหน (ใช้หมายเลข เช่น 1.1, 2.1)
-2. **อัพเดต `FUNCTIONS.md`** — บันทึก function/งานใหม่ที่ได้รับ โดยจัดกลุ่มตาม Feature number จาก FEATURES.md
-3. **อัพเดต `BUGS.md`** — ถ้า prompt เป็นการแจ้ง bug หรือพบ bug ระหว่างทำงาน ให้บันทึกลง BUGS.md โดยระบุ Feature ที่เกี่ยวข้อง
+1. **ระบุ Feature** — อ่าน `Docs/FEATURES.md` เพื่อจับคู่ว่า prompt ที่สั่งมาเกี่ยวข้องกับ Feature ไหน (ใช้หมายเลข เช่น 1.1, 2.1)
+2. **อัพเดต `Docs/FUNCTIONS.md`** — บันทึก function/งานใหม่ที่ได้รับ โดยจัดกลุ่มตาม Feature number จาก FEATURES.md
+3. **อัพเดต `Docs/BUGS.md`** — ถ้า prompt เป็นการแจ้ง bug หรือพบ bug ระหว่างทำงาน ให้บันทึกลง BUGS.md โดยระบุ Feature ที่เกี่ยวข้อง
 
 ### Format ของ FUNCTIONS.md
 ```markdown
